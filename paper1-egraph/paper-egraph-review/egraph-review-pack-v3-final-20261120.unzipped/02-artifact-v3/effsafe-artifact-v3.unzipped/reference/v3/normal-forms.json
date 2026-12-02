@@ -1,0 +1,224 @@
+{
+  "bodies": [
+    {
+      "body": "p07-1-27",
+      "costs": [
+        "3023"
+      ],
+      "tiger": "3023"
+    },
+    {
+      "body": "p07-2-25",
+      "costs": [
+        "3023"
+      ],
+      "tiger": "3023"
+    },
+    {
+      "body": "p07-3-25",
+      "costs": [
+        "3023"
+      ],
+      "tiger": "3023"
+    },
+    {
+      "body": "p08-1-28",
+      "costs": [
+        "502013"
+      ],
+      "tiger": "502013"
+    },
+    {
+      "body": "p08-1-29",
+      "costs": [
+        "1"
+      ],
+      "tiger": "1"
+    },
+    {
+      "body": "p08-2-25",
+      "costs": [
+        "502013"
+      ],
+      "tiger": "502013"
+    },
+    {
+      "body": "p08-2-26",
+      "costs": [
+        "1"
+      ],
+      "tiger": "1"
+    },
+    {
+      "body": "p08-3-24",
+      "costs": [
+        "2013"
+      ],
+      "tiger": "2013"
+    },
+    {
+      "body": "p08-3-25",
+      "costs": [
+        "1"
+      ],
+      "tiger": "1"
+    },
+    {
+      "body": "p09-1-28",
+      "costs": [
+        "502013"
+      ],
+      "tiger": "502013"
+    },
+    {
+      "body": "p09-1-9",
+      "costs": [
+        "0"
+      ],
+      "tiger": "0"
+    },
+    {
+      "body": "p09-2-25",
+      "costs": [
+        "502013"
+      ],
+      "tiger": "502013"
+    },
+    {
+      "body": "p09-2-9",
+      "costs": [
+        "0"
+      ],
+      "tiger": "0"
+    },
+    {
+      "body": "p09-3-23",
+      "costs": [
+        "2013"
+      ],
+      "tiger": "2013"
+    },
+    {
+      "body": "p09-3-9",
+      "costs": [
+        "0"
+      ],
+      "tiger": "0"
+    },
+    {
+      "body": "p11-1-19",
+      "costs": [
+        "511",
+        "621",
+        "621"
+      ],
+      "tiger": "511"
+    },
+    {
+      "body": "p11-2-12",
+      "costs": [
+        "511"
+      ],
+      "tiger": "511"
+    },
+    {
+      "body": "p11-3-12",
+      "costs": [
+        "511"
+      ],
+      "tiger": "511"
+    },
+    {
+      "body": "p12-1-19",
+      "costs": [
+        "511",
+        "621",
+        "621"
+      ],
+      "tiger": "511"
+    },
+    {
+      "body": "p12-2-12",
+      "costs": [
+        "511"
+      ],
+      "tiger": "511"
+    },
+    {
+      "body": "p12-3-12",
+      "costs": [
+        "511"
+      ],
+      "tiger": "511"
+    },
+    {
+      "body": "p14-1-12",
+      "costs": [
+        "511"
+      ],
+      "tiger": "511"
+    },
+    {
+      "body": "p14-2-12",
+      "costs": [
+        "511"
+      ],
+      "tiger": "511"
+    },
+    {
+      "body": "p14-3-12",
+      "costs": [
+        "511"
+      ],
+      "tiger": "511"
+    },
+    {
+      "body": "p17-1-22",
+      "costs": [
+        "1021",
+        "1121",
+        "1121"
+      ],
+      "tiger": "1021"
+    },
+    {
+      "body": "p17-2-17",
+      "costs": [
+        "1021"
+      ],
+      "tiger": "1021"
+    },
+    {
+      "body": "p17-3-17",
+      "costs": [
+        "1021"
+      ],
+      "tiger": "1021"
+    },
+    {
+      "body": "p21-2-17",
+      "costs": [
+        "511"
+      ],
+      "tiger": "511"
+    },
+    {
+      "body": "p21-3-17",
+      "costs": [
+        "511"
+      ],
+      "tiger": "511"
+    }
+  ],
+  "profiles": {
+    "1": 26,
+    "3": 3
+  },
+  "distinct_price_bodies": 3,
+  "exclusions": {
+    "crosses_subregion_boundary + hashcons_collision + multiple_state_inputs": 30,
+    "crosses_subregion_boundary + hashcons_collision + invalid_arg + multiple_state_inputs": 8,
+    "hashcons_collision + invalid_arg": 6,
+    "crosses_subregion_boundary + multiple_state_inputs": 5
+  }
+}

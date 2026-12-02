@@ -1,0 +1,161 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{8}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Bonamy et~al\mbox{.}(2018)]%
+        {bonamy2018}
+\bibfield{author}{\bibinfo{person}{Marthe Bonamy}, \bibinfo{person}{{\L}ukasz
+  Kowalik}, \bibinfo{person}{Jesper Nederlof}, \bibinfo{person}{Micha{\l}
+  Pilipczuk}, \bibinfo{person}{Arkadiusz Soca{\l}a}, {and}
+  \bibinfo{person}{Marcin Wrochna}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{On Directed Feedback Vertex Set Parameterized by
+  Treewidth}. In \bibinfo{booktitle}{\emph{Graph-Theoretic Concepts in Computer
+  Science}} \emph{(\bibinfo{series}{Lecture Notes in Computer Science},
+  Vol.~\bibinfo{volume}{11159})}. \bibinfo{publisher}{Springer International
+  Publishing}, \bibinfo{address}{Cham, Switzerland}, \bibinfo{pages}{65--78}.
+\newblock
+\href{https://doi.org/10.1007/978-3-030-00256-5_6}{doi:\nolinkurl{10.1007/978-3-030-00256-5_6}}
+
+
+\bibitem[Cheng et~al\mbox{.}(2026)]%
+        {pattern2026}
+\bibfield{author}{\bibinfo{person}{Zi Cheng}, \bibinfo{person}{Mengting Yuan},
+  {and} \bibinfo{person}{Lefei Zhang}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Exact Pattern-Aware Extraction for Equality
+  Saturation via Bounded-Depth Tree Covering}.
+\newblock \bibinfo{journal}{\emph{Algorithms}} \bibinfo{volume}{19},
+  \bibinfo{number}{5}, Article \bibinfo{articleno}{377} (\bibinfo{year}{2026}),
+  \bibinfo{numpages}{22}~pages.
+\newblock
+\href{https://doi.org/10.3390/a19050377}{doi:\nolinkurl{10.3390/a19050377}}
+
+
+\bibitem[{egraphs-good contributors}(2026)]%
+        {egglogeffsafe}
+\bibfield{author}{\bibinfo{person}{{egraphs-good contributors}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Effect-Safe Extraction in {egglog-experimental}}.
+\newblock \bibinfo{howpublished}{Implementation documentation}.
+\newblock
+\urldef\tempurl%
+\url{https://github.com/egraphs-good/egglog-experimental/blob/617437d2204e/docs/effsafe-extract.md}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Flatt et~al\mbox{.}(2026a)]%
+        {flatt2026}
+\bibfield{author}{\bibinfo{person}{Oliver Flatt}, \bibinfo{person}{Anjali Pal},
+  \bibinfo{person}{Yihong Zhang}, \bibinfo{person}{Ryan Tjoa},
+  \bibinfo{person}{Kirsten Graham}, \bibinfo{person}{Alex Fischman},
+  \bibinfo{person}{Chandrakana Nandi}, \bibinfo{person}{Eli Rosenthal},
+  \bibinfo{person}{Zachary Tatlock}, {and} \bibinfo{person}{Haobin Ni}.}
+  \bibinfo{year}{2026}\natexlab{a}.
+\newblock \showarticletitle{Efficient Extraction for Effectful {E-graphs}}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the ACM on Programming
+  Languages}} \bibinfo{volume}{10}, \bibinfo{number}{OOPSLA2}, Article
+  \bibinfo{articleno}{398} (\bibinfo{year}{2026}),
+  \bibinfo{numpages}{28}~pages.
+\newblock
+\href{https://doi.org/10.1145/3839530}{doi:\nolinkurl{10.1145/3839530}}
+
+
+\bibitem[Flatt et~al\mbox{.}(2026b)]%
+        {flatt2026full}
+\bibfield{author}{\bibinfo{person}{Oliver Flatt}, \bibinfo{person}{Anjali Pal},
+  \bibinfo{person}{Yihong Zhang}, \bibinfo{person}{Ryan Tjoa},
+  \bibinfo{person}{Kirsten Graham}, \bibinfo{person}{Alex Fischman},
+  \bibinfo{person}{Chandrakana Nandi}, \bibinfo{person}{Eli Rosenthal},
+  \bibinfo{person}{Zachary Tatlock}, {and} \bibinfo{person}{Haobin Ni}.}
+  \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{Efficient Extraction for Effectful {E-graphs}}.
+\newblock \bibinfo{howpublished}{Extended version, arXiv:2609.31887v2}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2609.31887v2}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Flatt et~al\mbox{.}(2026c)]%
+        {eggccartifact}
+\bibfield{author}{\bibinfo{person}{Oliver Flatt}, \bibinfo{person}{Anjali Pal},
+  \bibinfo{person}{Yihong Zhang}, \bibinfo{person}{Ryan Tjoa},
+  \bibinfo{person}{Kirsten Graham}, \bibinfo{person}{Alex Fischman},
+  \bibinfo{person}{Chandrakana Nandi}, \bibinfo{person}{Eli Rosenthal},
+  \bibinfo{person}{Zachary Tatlock}, {and} \bibinfo{person}{Haobin Ni}.}
+  \bibinfo{year}{2026}\natexlab{c}.
+\newblock \bibinfo{title}{Efficient Extraction for Effectful {E-Graphs}}.
+\newblock \bibinfo{howpublished}{Software artifact, Zenodo}.
+\newblock
+\href{https://doi.org/10.5281/zenodo.21479729}{doi:\nolinkurl{10.5281/zenodo.21479729}}
+
+
+\bibitem[Goharshady et~al\mbox{.}(2024)]%
+        {goharshady2024}
+\bibfield{author}{\bibinfo{person}{Amir~Kafshdar Goharshady},
+  \bibinfo{person}{Chun~Kit Lam}, {and} \bibinfo{person}{Lionel Parreaux}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Fast and Optimal Extraction for Sparse Equality
+  Graphs}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the ACM on Programming
+  Languages}} \bibinfo{volume}{8}, \bibinfo{number}{OOPSLA2}, Article
+  \bibinfo{articleno}{361} (\bibinfo{year}{2024}),
+  \bibinfo{numpages}{27}~pages.
+\newblock
+\href{https://doi.org/10.1145/3689801}{doi:\nolinkurl{10.1145/3689801}}
+
+
+\bibitem[Sun et~al\mbox{.}(2024)]%
+        {sun2024}
+\bibfield{author}{\bibinfo{person}{Glenn Sun}, \bibinfo{person}{Yihong Zhang},
+  {and} \bibinfo{person}{Haobin Ni}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{E-Graphs} as Circuits, and Optimal Extraction via
+  Treewidth}.
+\newblock \bibinfo{howpublished}{arXiv:2408.17042v2}.
+\newblock
+\urldef\tempurl%
+\url{https://arxiv.org/abs/2408.17042v2}
+\showURL{%
+\tempurl}
+
+
+\end{thebibliography}

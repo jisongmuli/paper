@@ -1,0 +1,7 @@
+{
+  "snapshot_root_sets": 96,
+  "default_state_cycle_witnesses": 78,
+  "supplied_decompositions": 9,
+  "exact_dag_witnesses": 27,
+  "native_dag_witnesses": 27
+}

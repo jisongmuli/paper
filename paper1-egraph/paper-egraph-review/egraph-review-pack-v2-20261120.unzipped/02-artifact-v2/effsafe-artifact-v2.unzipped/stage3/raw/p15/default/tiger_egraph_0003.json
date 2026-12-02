@@ -1,0 +1,8214 @@
+{
+  "nodes": {
+    "function-0-IntT": {
+      "op": "IntT",
+      "children": [],
+      "eclass": "BaseType-50",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-BoolT": {
+      "op": "BoolT",
+      "children": [],
+      "eclass": "BaseType-81",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FloatT": {
+      "op": "FloatT",
+      "children": [],
+      "eclass": "BaseType-61",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-StateT": {
+      "op": "StateT",
+      "children": [],
+      "eclass": "BaseType-128",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Base": {
+      "op": "Base",
+      "children": [
+        "function-1-TypeList-ith"
+      ],
+      "eclass": "Type-51",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Base": {
+      "op": "Base",
+      "children": [
+        "function-0-FloatT"
+      ],
+      "eclass": "Type-62",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Base": {
+      "op": "Base",
+      "children": [
+        "function-0-BoolT"
+      ],
+      "eclass": "Type-82",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-Base": {
+      "op": "Base",
+      "children": [
+        "function-4-TypeList-ith"
+      ],
+      "eclass": "Type-188",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TupleT": {
+      "op": "TupleT",
+      "children": [
+        "function-3-TLConcat"
+      ],
+      "eclass": "Type-132",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TupleT": {
+      "op": "TupleT",
+      "children": [
+        "function-2-TLConcat"
+      ],
+      "eclass": "Type-133",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-TupleT": {
+      "op": "TupleT",
+      "children": [
+        "function-1-TLConcat"
+      ],
+      "eclass": "Type-145",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-TupleT": {
+      "op": "TupleT",
+      "children": [
+        "function-0-TLConcat"
+      ],
+      "eclass": "Type-195",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TNil": {
+      "op": "TNil",
+      "children": [],
+      "eclass": "TypeList-129",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TCons": {
+      "op": "TCons",
+      "children": [
+        "function-0-StateT",
+        "function-0-TNil"
+      ],
+      "eclass": "TypeList-130",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TCons": {
+      "op": "TCons",
+      "children": [
+        "function-3-TypeList-ith",
+        "function-2-TLConcat"
+      ],
+      "eclass": "TypeList-131",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-TCons": {
+      "op": "TCons",
+      "children": [
+        "function-5-TypeList-ith",
+        "function-0-TNil"
+      ],
+      "eclass": "TypeList-143",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-TCons": {
+      "op": "TCons",
+      "children": [
+        "function-0-IntT",
+        "function-0-TLConcat"
+      ],
+      "eclass": "TypeList-144",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-24": {
+      "op": "\"DUMMY\"",
+      "children": [],
+      "eclass": "String-24",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-InFunc": {
+      "op": "InFunc",
+      "children": [
+        "primitive-String-24"
+      ],
+      "eclass": "Assumption-48",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-41": {
+      "op": "\"dummy\"",
+      "children": [],
+      "eclass": "String-41",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-InFunc": {
+      "op": "InFunc",
+      "children": [
+        "primitive-String-41"
+      ],
+      "eclass": "Assumption-134",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Arg": {
+      "op": "Arg",
+      "children": [
+        "function-0-TupleT",
+        "function-1-InFunc"
+      ],
+      "eclass": "Expr-135",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Arg": {
+      "op": "Arg",
+      "children": [
+        "function-2-TupleT",
+        "function-1-InFunc"
+      ],
+      "eclass": "Expr-146",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-i64-2": {
+      "op": "2",
+      "children": [],
+      "eclass": "i64-2",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Int": {
+      "op": "Int",
+      "children": [
+        "primitive-i64-2"
+      ],
+      "eclass": "Constant-137",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Const": {
+      "op": "Const",
+      "children": [
+        "function-0-Int",
+        "function-0-TupleT",
+        "function-1-InFunc"
+      ],
+      "eclass": "Expr-138",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Select": {
+      "op": "Select",
+      "children": [],
+      "eclass": "TernaryOp-87",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Bitand": {
+      "op": "Bitand",
+      "children": [],
+      "eclass": "BinaryOp-49",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Add": {
+      "op": "Add",
+      "children": [],
+      "eclass": "BinaryOp-0",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Sub": {
+      "op": "Sub",
+      "children": [],
+      "eclass": "BinaryOp-2",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Div": {
+      "op": "Div",
+      "children": [],
+      "eclass": "BinaryOp-4",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Mul": {
+      "op": "Mul",
+      "children": [],
+      "eclass": "BinaryOp-6",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-LessThan": {
+      "op": "LessThan",
+      "children": [],
+      "eclass": "BinaryOp-8",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-GreaterThan": {
+      "op": "GreaterThan",
+      "children": [],
+      "eclass": "BinaryOp-10",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-LessEq": {
+      "op": "LessEq",
+      "children": [],
+      "eclass": "BinaryOp-12",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-GreaterEq": {
+      "op": "GreaterEq",
+      "children": [],
+      "eclass": "BinaryOp-14",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Eq": {
+      "op": "Eq",
+      "children": [],
+      "eclass": "BinaryOp-16",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Smin": {
+      "op": "Smin",
+      "children": [],
+      "eclass": "BinaryOp-59",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Smax": {
+      "op": "Smax",
+      "children": [],
+      "eclass": "BinaryOp-57",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Shl": {
+      "op": "Shl",
+      "children": [],
+      "eclass": "BinaryOp-100",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Shr": {
+      "op": "Shr",
+      "children": [],
+      "eclass": "BinaryOp-102",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FAdd": {
+      "op": "FAdd",
+      "children": [],
+      "eclass": "BinaryOp-18",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FSub": {
+      "op": "FSub",
+      "children": [],
+      "eclass": "BinaryOp-20",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FDiv": {
+      "op": "FDiv",
+      "children": [],
+      "eclass": "BinaryOp-22",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FMul": {
+      "op": "FMul",
+      "children": [],
+      "eclass": "BinaryOp-24",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FLessThan": {
+      "op": "FLessThan",
+      "children": [],
+      "eclass": "BinaryOp-26",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FGreaterThan": {
+      "op": "FGreaterThan",
+      "children": [],
+      "eclass": "BinaryOp-28",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FLessEq": {
+      "op": "FLessEq",
+      "children": [],
+      "eclass": "BinaryOp-30",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FGreaterEq": {
+      "op": "FGreaterEq",
+      "children": [],
+      "eclass": "BinaryOp-32",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FEq": {
+      "op": "FEq",
+      "children": [],
+      "eclass": "BinaryOp-34",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Fmin": {
+      "op": "Fmin",
+      "children": [],
+      "eclass": "BinaryOp-69",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Fmax": {
+      "op": "Fmax",
+      "children": [],
+      "eclass": "BinaryOp-67",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-And": {
+      "op": "And",
+      "children": [],
+      "eclass": "BinaryOp-36",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Or": {
+      "op": "Or",
+      "children": [],
+      "eclass": "BinaryOp-38",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Load": {
+      "op": "Load",
+      "children": [],
+      "eclass": "BinaryOp-40",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-PtrAdd": {
+      "op": "PtrAdd",
+      "children": [],
+      "eclass": "BinaryOp-42",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Print": {
+      "op": "Print",
+      "children": [],
+      "eclass": "BinaryOp-44",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Free": {
+      "op": "Free",
+      "children": [],
+      "eclass": "BinaryOp-46",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Neg": {
+      "op": "Neg",
+      "children": [],
+      "eclass": "UnaryOp-123",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Abs": {
+      "op": "Abs",
+      "children": [],
+      "eclass": "UnaryOp-121",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Not": {
+      "op": "Not",
+      "children": [],
+      "eclass": "UnaryOp-119",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Top": {
+      "op": "Top",
+      "children": [
+        "function-0-Select",
+        "function-0-Bop",
+        "function-0-TermSubst",
+        "function-7-Bop"
+      ],
+      "eclass": "Expr-154",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Bop": {
+      "op": "Bop",
+      "children": [
+        "function-0-LessThan",
+        "function-5-Get",
+        "function-14-Get"
+      ],
+      "eclass": "Expr-139",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Bop": {
+      "op": "Bop",
+      "children": [
+        "function-0-Add",
+        "function-10-Get",
+        "function-1-Get"
+      ],
+      "eclass": "Expr-148",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Bop": {
+      "op": "Bop",
+      "children": [
+        "function-0-Mul",
+        "function-1-Bop",
+        "function-11-Get"
+      ],
+      "eclass": "Expr-151",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-Bop": {
+      "op": "Bop",
+      "children": [
+        "function-0-Print",
+        "function-0-Top",
+        "function-12-Get"
+      ],
+      "eclass": "Expr-156",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-Bop": {
+      "op": "Bop",
+      "children": [
+        "function-0-Mul",
+        "function-2-Get",
+        "function-7-Get"
+      ],
+      "eclass": "Expr-151",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-Bop": {
+      "op": "Bop",
+      "children": [
+        "function-0-Mul",
+        "function-6-Bop",
+        "function-0-AddContext"
+      ],
+      "eclass": "Expr-512",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-Bop": {
+      "op": "Bop",
+      "children": [
+        "function-0-Add",
+        "function-13-Get",
+        "function-3-AddContext"
+      ],
+      "eclass": "Expr-511",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-Bop": {
+      "op": "Bop",
+      "children": [
+        "function-0-Mul",
+        "function-2-TermSubst",
+        "function-6-Bop"
+      ],
+      "eclass": "Expr-512",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-i64-0": {
+      "op": "0",
+      "children": [],
+      "eclass": "i64-0",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Get": {
+      "op": "Get",
+      "children": [
+        "function-2-AddContext",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-136",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Get": {
+      "op": "Get",
+      "children": [
+        "function-6-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-147",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-i64-1": {
+      "op": "1",
+      "children": [],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Get": {
+      "op": "Get",
+      "children": [
+        "function-1-Arg",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-150",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-Get": {
+      "op": "Get",
+      "children": [
+        "function-0-If",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-154",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-Get": {
+      "op": "Get",
+      "children": [
+        "function-5-SubTuple",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-155",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-Get": {
+      "op": "Get",
+      "children": [
+        "function-4-AddContext",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-136",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-Get": {
+      "op": "Get",
+      "children": [
+        "function-1-AddContext",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-138",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-Get": {
+      "op": "Get",
+      "children": [
+        "function-9-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-148",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-Get": {
+      "op": "Get",
+      "children": [
+        "function-10-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-151",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-Get": {
+      "op": "Get",
+      "children": [
+        "function-11-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-156",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-Get": {
+      "op": "Get",
+      "children": [
+        "function-1-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-147",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-Get": {
+      "op": "Get",
+      "children": [
+        "function-2-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-150",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-Get": {
+      "op": "Get",
+      "children": [
+        "function-7-AddContext",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-155",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-Get": {
+      "op": "Get",
+      "children": [
+        "function-5-AddContext",
+        "primitive-i64-0"
+      ],
+      "eclass": "Expr-136",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-Get": {
+      "op": "Get",
+      "children": [
+        "function-4-TermSubst",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-138",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Single": {
+      "op": "Single",
+      "children": [
+        "function-13-Get"
+      ],
+      "eclass": "Expr-140",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Single": {
+      "op": "Single",
+      "children": [
+        "function-14-Get"
+      ],
+      "eclass": "Expr-141",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Single": {
+      "op": "Single",
+      "children": [
+        "function-7-Get"
+      ],
+      "eclass": "Expr-149",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-Single": {
+      "op": "Single",
+      "children": [
+        "function-4-Bop"
+      ],
+      "eclass": "Expr-152",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-Single": {
+      "op": "Single",
+      "children": [
+        "function-9-Get"
+      ],
+      "eclass": "Expr-157",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-Single": {
+      "op": "Single",
+      "children": [
+        "function-10-Get"
+      ],
+      "eclass": "Expr-250",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-Single": {
+      "op": "Single",
+      "children": [
+        "function-11-Get"
+      ],
+      "eclass": "Expr-251",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-Single": {
+      "op": "Single",
+      "children": [
+        "function-12-Get"
+      ],
+      "eclass": "Expr-253",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-Single": {
+      "op": "Single",
+      "children": [
+        "function-0-Top"
+      ],
+      "eclass": "Expr-153",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Concat": {
+      "op": "Concat",
+      "children": [
+        "function-7-SubTuple",
+        "function-16-SubTuple"
+      ],
+      "eclass": "Expr-142",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Concat": {
+      "op": "Concat",
+      "children": [
+        "function-15-SubTuple",
+        "function-14-SubTuple"
+      ],
+      "eclass": "Expr-135",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Concat": {
+      "op": "Concat",
+      "children": [
+        "function-5-Single",
+        "function-6-Single"
+      ],
+      "eclass": "Expr-146",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-If": {
+      "op": "If",
+      "children": [
+        "function-0-Bop",
+        "function-0-Concat",
+        "function-9-SubTuple",
+        "function-10-SubTuple"
+      ],
+      "eclass": "Expr-153",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-42": {
+      "op": "\"main\"",
+      "children": [],
+      "eclass": "String-42",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Function": {
+      "op": "Function",
+      "children": [
+        "primitive-String-42",
+        "function-0-TupleT",
+        "function-1-TupleT",
+        "function-11-SubTuple"
+      ],
+      "eclass": "Expr-158",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-FunctionHasType": {
+      "op": "FunctionHasType",
+      "children": [
+        "primitive-String-42",
+        "function-0-TupleT",
+        "function-1-TupleT"
+      ],
+      "eclass": "@FunctionHasTypeSort-159",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-0": {
+      "op": "\"Add\"",
+      "children": [],
+      "eclass": "String-0",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-Add",
+        "primitive-String-0"
+      ],
+      "eclass": "@bop>stringSort-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-1": {
+      "op": "\"Sub\"",
+      "children": [],
+      "eclass": "String-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-Sub",
+        "primitive-String-1"
+      ],
+      "eclass": "@bop>stringSort-3",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-2": {
+      "op": "\"Div\"",
+      "children": [],
+      "eclass": "String-2",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-Div",
+        "primitive-String-2"
+      ],
+      "eclass": "@bop>stringSort-5",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-3": {
+      "op": "\"Mul\"",
+      "children": [],
+      "eclass": "String-3",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-Mul",
+        "primitive-String-3"
+      ],
+      "eclass": "@bop>stringSort-7",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-4": {
+      "op": "\"LessThan\"",
+      "children": [],
+      "eclass": "String-4",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-LessThan",
+        "primitive-String-4"
+      ],
+      "eclass": "@bop>stringSort-9",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-5": {
+      "op": "\"GreaterThan\"",
+      "children": [],
+      "eclass": "String-5",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-GreaterThan",
+        "primitive-String-5"
+      ],
+      "eclass": "@bop>stringSort-11",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-6": {
+      "op": "\"LessEq\"",
+      "children": [],
+      "eclass": "String-6",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-LessEq",
+        "primitive-String-6"
+      ],
+      "eclass": "@bop>stringSort-13",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-7": {
+      "op": "\"GreaterEq\"",
+      "children": [],
+      "eclass": "String-7",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-GreaterEq",
+        "primitive-String-7"
+      ],
+      "eclass": "@bop>stringSort-15",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-8": {
+      "op": "\"Eq\"",
+      "children": [],
+      "eclass": "String-8",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-Eq",
+        "primitive-String-8"
+      ],
+      "eclass": "@bop>stringSort-17",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-9": {
+      "op": "\"FAdd\"",
+      "children": [],
+      "eclass": "String-9",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-FAdd",
+        "primitive-String-9"
+      ],
+      "eclass": "@bop>stringSort-19",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-10": {
+      "op": "\"FSub\"",
+      "children": [],
+      "eclass": "String-10",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-FSub",
+        "primitive-String-10"
+      ],
+      "eclass": "@bop>stringSort-21",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-11": {
+      "op": "\"FDiv\"",
+      "children": [],
+      "eclass": "String-11",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-FDiv",
+        "primitive-String-11"
+      ],
+      "eclass": "@bop>stringSort-23",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-12": {
+      "op": "\"FMul\"",
+      "children": [],
+      "eclass": "String-12",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-FMul",
+        "primitive-String-12"
+      ],
+      "eclass": "@bop>stringSort-25",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-13": {
+      "op": "\"FLessThan\"",
+      "children": [],
+      "eclass": "String-13",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-FLessThan",
+        "primitive-String-13"
+      ],
+      "eclass": "@bop>stringSort-27",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-14": {
+      "op": "\"FGreaterThan\"",
+      "children": [],
+      "eclass": "String-14",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-FGreaterThan",
+        "primitive-String-14"
+      ],
+      "eclass": "@bop>stringSort-29",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-15": {
+      "op": "\"FLessEq\"",
+      "children": [],
+      "eclass": "String-15",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-FLessEq",
+        "primitive-String-15"
+      ],
+      "eclass": "@bop>stringSort-31",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-16": {
+      "op": "\"FGreaterEq\"",
+      "children": [],
+      "eclass": "String-16",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-FGreaterEq",
+        "primitive-String-16"
+      ],
+      "eclass": "@bop>stringSort-33",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-17": {
+      "op": "\"FEq\"",
+      "children": [],
+      "eclass": "String-17",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-FEq",
+        "primitive-String-17"
+      ],
+      "eclass": "@bop>stringSort-35",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-18": {
+      "op": "\"And\"",
+      "children": [],
+      "eclass": "String-18",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-And",
+        "primitive-String-18"
+      ],
+      "eclass": "@bop>stringSort-37",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-19": {
+      "op": "\"Or\"",
+      "children": [],
+      "eclass": "String-19",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-Or",
+        "primitive-String-19"
+      ],
+      "eclass": "@bop>stringSort-39",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-20": {
+      "op": "\"Load\"",
+      "children": [],
+      "eclass": "String-20",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-Load",
+        "primitive-String-20"
+      ],
+      "eclass": "@bop>stringSort-41",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-21": {
+      "op": "\"PtrAdd\"",
+      "children": [],
+      "eclass": "String-21",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-PtrAdd",
+        "primitive-String-21"
+      ],
+      "eclass": "@bop>stringSort-43",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-22": {
+      "op": "\"Print\"",
+      "children": [],
+      "eclass": "String-22",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-Print",
+        "primitive-String-22"
+      ],
+      "eclass": "@bop>stringSort-45",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-23": {
+      "op": "\"Free\"",
+      "children": [],
+      "eclass": "String-23",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-bop->string": {
+      "op": "bop->string",
+      "children": [
+        "function-0-Free",
+        "primitive-String-23"
+      ],
+      "eclass": "@bop>stringSort-47",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TermArg": {
+      "op": "TermArg",
+      "children": [],
+      "eclass": "Term-400",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TermConst": {
+      "op": "TermConst",
+      "children": [
+        "function-0-Int"
+      ],
+      "eclass": "Term-397",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TermTop": {
+      "op": "TermTop",
+      "children": [
+        "function-0-Select",
+        "function-0-TermBop",
+        "function-1-TermBop",
+        "function-4-TermBop"
+      ],
+      "eclass": "Term-549",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TermBop": {
+      "op": "TermBop",
+      "children": [
+        "function-0-LessThan",
+        "function-0-TermGet",
+        "function-0-TermConst"
+      ],
+      "eclass": "Term-422",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TermBop": {
+      "op": "TermBop",
+      "children": [
+        "function-0-Add",
+        "function-0-TermGet",
+        "function-0-TermGet"
+      ],
+      "eclass": "Term-423",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-TermBop": {
+      "op": "TermBop",
+      "children": [
+        "function-0-Mul",
+        "function-1-TermBop",
+        "function-1-TermGet"
+      ],
+      "eclass": "Term-444",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-TermBop": {
+      "op": "TermBop",
+      "children": [
+        "function-0-Mul",
+        "function-1-TermGet",
+        "function-1-TermBop"
+      ],
+      "eclass": "Term-508",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-TermBop": {
+      "op": "TermBop",
+      "children": [
+        "function-0-Mul",
+        "function-1-TermBop",
+        "function-0-TermConst"
+      ],
+      "eclass": "Term-545",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-TermBop": {
+      "op": "TermBop",
+      "children": [
+        "function-0-Print",
+        "function-0-TermTop",
+        "function-1-TermGet"
+      ],
+      "eclass": "Term-553",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-TermBop": {
+      "op": "TermBop",
+      "children": [
+        "function-0-Mul",
+        "function-0-TermConst",
+        "function-1-TermBop"
+      ],
+      "eclass": "Term-585",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-0-TermArg",
+        "primitive-i64-0"
+      ],
+      "eclass": "Term-408",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-0-TermArg",
+        "primitive-i64-1"
+      ],
+      "eclass": "Term-409",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-0-TermSingle",
+        "primitive-i64-0"
+      ],
+      "eclass": "Term-428",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-1-TermSingle",
+        "primitive-i64-0"
+      ],
+      "eclass": "Term-447",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-2-TermSingle",
+        "primitive-i64-0"
+      ],
+      "eclass": "Term-448",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-3-TermSingle",
+        "primitive-i64-0"
+      ],
+      "eclass": "Term-471",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-0-TermConcat",
+        "primitive-i64-0"
+      ],
+      "eclass": "Term-472",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-0-TermConcat",
+        "primitive-i64-1"
+      ],
+      "eclass": "Term-473",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-4-TermSingle",
+        "primitive-i64-0"
+      ],
+      "eclass": "Term-485",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-5-TermSingle",
+        "primitive-i64-0"
+      ],
+      "eclass": "Term-561",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-TermGet": {
+      "op": "TermGet",
+      "children": [
+        "function-6-TermSingle",
+        "primitive-i64-0"
+      ],
+      "eclass": "Term-569",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TermSingle": {
+      "op": "TermSingle",
+      "children": [
+        "function-0-TermConst"
+      ],
+      "eclass": "Term-416",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TermSingle": {
+      "op": "TermSingle",
+      "children": [
+        "function-0-TermGet"
+      ],
+      "eclass": "Term-431",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-TermSingle": {
+      "op": "TermSingle",
+      "children": [
+        "function-1-TermGet"
+      ],
+      "eclass": "Term-432",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-TermSingle": {
+      "op": "TermSingle",
+      "children": [
+        "function-1-TermBop"
+      ],
+      "eclass": "Term-455",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-TermSingle": {
+      "op": "TermSingle",
+      "children": [
+        "function-2-TermBop"
+      ],
+      "eclass": "Term-480",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-TermSingle": {
+      "op": "TermSingle",
+      "children": [
+        "function-0-TermTop"
+      ],
+      "eclass": "Term-556",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-TermSingle": {
+      "op": "TermSingle",
+      "children": [
+        "function-5-TermBop"
+      ],
+      "eclass": "Term-564",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TermConcat": {
+      "op": "TermConcat",
+      "children": [
+        "function-1-TermSingle",
+        "function-0-TermSingle"
+      ],
+      "eclass": "Term-458",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TermConcat": {
+      "op": "TermConcat",
+      "children": [
+        "function-1-TermSingle",
+        "function-2-TermSingle"
+      ],
+      "eclass": "Term-459",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TLConcat": {
+      "op": "TLConcat",
+      "children": [
+        "function-0-TNil",
+        "function-0-TLConcat"
+      ],
+      "eclass": "TypeList-143",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TLConcat": {
+      "op": "TLConcat",
+      "children": [
+        "function-2-TCons",
+        "function-0-TLConcat"
+      ],
+      "eclass": "TypeList-144",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-TLConcat": {
+      "op": "TLConcat",
+      "children": [
+        "function-0-TNil",
+        "function-2-TLConcat"
+      ],
+      "eclass": "TypeList-130",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-TLConcat": {
+      "op": "TLConcat",
+      "children": [
+        "function-2-TCons",
+        "function-0-TCons"
+      ],
+      "eclass": "TypeList-131",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TypeList-length": {
+      "op": "TypeList-length",
+      "children": [
+        "function-0-TNil"
+      ],
+      "eclass": "i64-0",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TypeList-length": {
+      "op": "TypeList-length",
+      "children": [
+        "function-2-TLConcat"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-TypeList-length": {
+      "op": "TypeList-length",
+      "children": [
+        "function-0-TLConcat"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-TypeList-length": {
+      "op": "TypeList-length",
+      "children": [
+        "function-1-TCons"
+      ],
+      "eclass": "i64-2",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-TypeList-length": {
+      "op": "TypeList-length",
+      "children": [
+        "function-3-TCons"
+      ],
+      "eclass": "i64-2",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TypeList-ith": {
+      "op": "TypeList-ith",
+      "children": [
+        "function-3-TLConcat",
+        "primitive-i64-0"
+      ],
+      "eclass": "BaseType-50",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TypeList-ith": {
+      "op": "TypeList-ith",
+      "children": [
+        "function-1-TLConcat",
+        "primitive-i64-0"
+      ],
+      "eclass": "BaseType-50",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-TypeList-ith": {
+      "op": "TypeList-ith",
+      "children": [
+        "function-1-TCons",
+        "primitive-i64-1"
+      ],
+      "eclass": "BaseType-128",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-TypeList-ith": {
+      "op": "TypeList-ith",
+      "children": [
+        "function-3-TCons",
+        "primitive-i64-1"
+      ],
+      "eclass": "BaseType-50",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-TypeList-ith": {
+      "op": "TypeList-ith",
+      "children": [
+        "function-0-TCons",
+        "primitive-i64-0"
+      ],
+      "eclass": "BaseType-128",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-TypeList-ith": {
+      "op": "TypeList-ith",
+      "children": [
+        "function-2-TCons",
+        "primitive-i64-0"
+      ],
+      "eclass": "BaseType-50",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-0-AddContext",
+        "function-0-Base"
+      ],
+      "eclass": "@HasTypeSort-160",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-1-Concat",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasTypeSort-168",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-6-SubTuple",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasTypeSort-169",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-6-AddContext",
+        "function-3-Base"
+      ],
+      "eclass": "@HasTypeSort-192",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-1-Single",
+        "function-3-TupleT"
+      ],
+      "eclass": "@HasTypeSort-196",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-3-AddContext",
+        "function-0-Base"
+      ],
+      "eclass": "@HasTypeSort-191",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-1-Get",
+        "function-0-Base"
+      ],
+      "eclass": "@HasTypeSort-193",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-2-Get",
+        "function-0-Base"
+      ],
+      "eclass": "@HasTypeSort-194",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-1-Bop",
+        "function-0-Base"
+      ],
+      "eclass": "@HasTypeSort-204",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-0-Bop",
+        "function-2-Base"
+      ],
+      "eclass": "@HasTypeSort-205",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-0-Single",
+        "function-3-TupleT"
+      ],
+      "eclass": "@HasTypeSort-206",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-8-Get",
+        "function-0-Base"
+      ],
+      "eclass": "@HasTypeSort-212",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-2-Single",
+        "function-3-TupleT"
+      ],
+      "eclass": "@HasTypeSort-213",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-5-AddContext",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasTypeSort-216",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-3-Single",
+        "function-3-TupleT"
+      ],
+      "eclass": "@HasTypeSort-219",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-0-If",
+        "function-3-TupleT"
+      ],
+      "eclass": "@HasTypeSort-220",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-3-Get",
+        "function-0-Base"
+      ],
+      "eclass": "@HasTypeSort-221",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-3-Bop",
+        "function-3-Base"
+      ],
+      "eclass": "@HasTypeSort-222",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-4-Single",
+        "function-1-TupleT"
+      ],
+      "eclass": "@HasTypeSort-223",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-1-SubTuple",
+        "function-3-TupleT"
+      ],
+      "eclass": "@HasTypeSort-365",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-2-SubTuple",
+        "function-3-TupleT"
+      ],
+      "eclass": "@HasTypeSort-366",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-7-Single",
+        "function-1-TupleT"
+      ],
+      "eclass": "@HasTypeSort-367",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-0-TermSubst",
+        "function-0-Base"
+      ],
+      "eclass": "@HasTypeSort-537",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-HasType": {
+      "op": "HasType",
+      "children": [
+        "function-7-Bop",
+        "function-0-Base"
+      ],
+      "eclass": "@HasTypeSort-541",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-10-Get",
+        "function-0-Base",
+        "primitive-String-0"
+      ],
+      "eclass": "@ExpectTypeSort-162",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-7-Get",
+        "function-0-Base",
+        "primitive-String-3"
+      ],
+      "eclass": "@ExpectTypeSort-163",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-11-Get",
+        "function-0-Base",
+        "primitive-String-3"
+      ],
+      "eclass": "@ExpectTypeSort-164",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-3-TermSubst",
+        "function-0-Base",
+        "primitive-String-4"
+      ],
+      "eclass": "@ExpectTypeSort-165",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-2-TermSubst",
+        "function-0-Base",
+        "primitive-String-4"
+      ],
+      "eclass": "@ExpectTypeSort-166",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-31": {
+      "op": "\"If predicate must be boolean\"",
+      "children": [],
+      "eclass": "String-31",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-0-Bop",
+        "function-2-Base",
+        "primitive-String-31"
+      ],
+      "eclass": "@ExpectTypeSort-167",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-34": {
+      "op": "\"Function body had wrong type\"",
+      "children": [],
+      "eclass": "String-34",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-11-SubTuple",
+        "function-1-TupleT",
+        "primitive-String-34"
+      ],
+      "eclass": "@ExpectTypeSort-173",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-String-28": {
+      "op": "\"(Select)\"",
+      "children": [],
+      "eclass": "String-28",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-0-Bop",
+        "function-2-Base",
+        "primitive-String-28"
+      ],
+      "eclass": "@ExpectTypeSort-514",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-0-Get",
+        "function-0-Base",
+        "primitive-String-0"
+      ],
+      "eclass": "@ExpectTypeSort-538",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-6-Bop",
+        "function-0-Base",
+        "primitive-String-3"
+      ],
+      "eclass": "@ExpectTypeSort-539",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-ExpectType": {
+      "op": "ExpectType",
+      "children": [
+        "function-0-Const",
+        "function-0-Base",
+        "primitive-String-3"
+      ],
+      "eclass": "@ExpectTypeSort-540",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-6-Get",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-161",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-2-AddContext",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-170",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-1-Arg",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-171",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-4-Single",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-172",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-0-Bop",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-177",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-5-Get",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-178",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-4-Get",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-179",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-1-Get",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-180",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-2-Get",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-181",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-1-AddContext",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-182",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-1-Bop",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-198",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-2-Bop",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-199",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-9-Get",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-200",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-4-AddContext",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-201",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-4-TermSubst",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-202",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-4-SubTuple",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-203",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-0-Top",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-209",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-9-SubTuple",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-210",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-10-SubTuple",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-211",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-12-SubTuple",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-362",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-13-SubTuple",
+        "function-2-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-363",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-7-AddContext",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-364",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-0-TermSubst",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-518",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-HasArgType": {
+      "op": "HasArgType",
+      "children": [
+        "function-1-TermSubst",
+        "function-0-TupleT"
+      ],
+      "eclass": "@HasArgTypeSort-519",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-Bitand",
+        "function-0-Base"
+      ],
+      "eclass": "@bopoftypeSort-52",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-Add",
+        "function-0-Base"
+      ],
+      "eclass": "@bopoftypeSort-53",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-Sub",
+        "function-0-Base"
+      ],
+      "eclass": "@bopoftypeSort-54",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-Div",
+        "function-0-Base"
+      ],
+      "eclass": "@bopoftypeSort-55",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-Mul",
+        "function-0-Base"
+      ],
+      "eclass": "@bopoftypeSort-56",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-Smax",
+        "function-0-Base"
+      ],
+      "eclass": "@bopoftypeSort-58",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-Smin",
+        "function-0-Base"
+      ],
+      "eclass": "@bopoftypeSort-60",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-FAdd",
+        "function-1-Base"
+      ],
+      "eclass": "@bopoftypeSort-63",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-FSub",
+        "function-1-Base"
+      ],
+      "eclass": "@bopoftypeSort-64",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-FDiv",
+        "function-1-Base"
+      ],
+      "eclass": "@bopoftypeSort-65",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-FMul",
+        "function-1-Base"
+      ],
+      "eclass": "@bopoftypeSort-66",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-Fmax",
+        "function-1-Base"
+      ],
+      "eclass": "@bopoftypeSort-68",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-bop-of-type": {
+      "op": "bop-of-type",
+      "children": [
+        "function-0-Fmin",
+        "function-1-Base"
+      ],
+      "eclass": "@bopoftypeSort-70",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-FLessThan",
+        "function-1-Base"
+      ],
+      "eclass": "@bpredoftypeSort-71",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-FLessEq",
+        "function-1-Base"
+      ],
+      "eclass": "@bpredoftypeSort-72",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-FGreaterThan",
+        "function-1-Base"
+      ],
+      "eclass": "@bpredoftypeSort-73",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-FGreaterEq",
+        "function-1-Base"
+      ],
+      "eclass": "@bpredoftypeSort-74",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-FEq",
+        "function-1-Base"
+      ],
+      "eclass": "@bpredoftypeSort-75",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-LessThan",
+        "function-0-Base"
+      ],
+      "eclass": "@bpredoftypeSort-76",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-LessEq",
+        "function-0-Base"
+      ],
+      "eclass": "@bpredoftypeSort-77",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-GreaterThan",
+        "function-0-Base"
+      ],
+      "eclass": "@bpredoftypeSort-78",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-GreaterEq",
+        "function-0-Base"
+      ],
+      "eclass": "@bpredoftypeSort-79",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-Eq",
+        "function-0-Base"
+      ],
+      "eclass": "@bpredoftypeSort-80",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-And",
+        "function-2-Base"
+      ],
+      "eclass": "@bpredoftypeSort-83",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-bpred-of-type": {
+      "op": "bpred-of-type",
+      "children": [
+        "function-0-Or",
+        "function-2-Base"
+      ],
+      "eclass": "@bpredoftypeSort-84",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-PureBaseType": {
+      "op": "PureBaseType",
+      "children": [
+        "function-0-IntT"
+      ],
+      "eclass": "@PureBaseTypeSort-85",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-PureBaseType": {
+      "op": "PureBaseType",
+      "children": [
+        "function-0-BoolT"
+      ],
+      "eclass": "@PureBaseTypeSort-86",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-PureType": {
+      "op": "PureType",
+      "children": [
+        "function-0-Base"
+      ],
+      "eclass": "@PureTypeSort-174",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-PureType": {
+      "op": "PureType",
+      "children": [
+        "function-2-Base"
+      ],
+      "eclass": "@PureTypeSort-175",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-PureType": {
+      "op": "PureType",
+      "children": [
+        "function-3-TupleT"
+      ],
+      "eclass": "@PureTypeSort-207",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-PureType": {
+      "op": "PureType",
+      "children": [
+        "function-2-TupleT"
+      ],
+      "eclass": "@PureTypeSort-217",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-PureTypeList": {
+      "op": "PureTypeList",
+      "children": [
+        "function-0-TNil"
+      ],
+      "eclass": "@PureTypeListSort-176",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-PureTypeList": {
+      "op": "PureTypeList",
+      "children": [
+        "function-0-TLConcat"
+      ],
+      "eclass": "@PureTypeListSort-197",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-PureTypeList": {
+      "op": "PureTypeList",
+      "children": [
+        "function-1-TLConcat"
+      ],
+      "eclass": "@PureTypeListSort-208",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-11-SubTuple"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-5-SubTuple"
+      ],
+      "eclass": "i64-2",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-0-SubTuple"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-8-SubTuple"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-2-Single"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-3-Single"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-8-Single"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-17-SubTuple"
+      ],
+      "eclass": "i64-2",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-2-Concat"
+      ],
+      "eclass": "i64-2",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-3-SubTuple"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-5-Single"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-tuple-length": {
+      "op": "tuple-length",
+      "children": [
+        "function-6-Single"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-leading-Expr": {
+      "op": "leading-Expr",
+      "children": [
+        "function-0-If"
+      ],
+      "eclass": "@leadingExprSort-224",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-leading-Expr": {
+      "op": "leading-Expr",
+      "children": [
+        "function-0-Concat"
+      ],
+      "eclass": "@leadingExprSort-225",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-leading-Expr": {
+      "op": "leading-Expr",
+      "children": [
+        "function-9-SubTuple"
+      ],
+      "eclass": "@leadingExprSort-226",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-leading-Expr": {
+      "op": "leading-Expr",
+      "children": [
+        "function-10-SubTuple"
+      ],
+      "eclass": "@leadingExprSort-227",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-leading-Expr": {
+      "op": "leading-Expr",
+      "children": [
+        "function-0-Arg"
+      ],
+      "eclass": "@leadingExprSort-228",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-leading-Expr": {
+      "op": "leading-Expr",
+      "children": [
+        "function-6-SubTuple"
+      ],
+      "eclass": "@leadingExprSort-229",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-1-Concat",
+        "function-2-AddContext",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-230",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-1-Arg",
+        "function-2-Concat",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-231",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-4-SubTuple",
+        "function-8-Single",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-232",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-7-SubTuple",
+        "function-15-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-260",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-16-SubTuple",
+        "function-1-Single",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-261",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-2-Single",
+        "function-9-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-262",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-3-Single",
+        "function-10-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-263",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-4-Single",
+        "function-11-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-264",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-1-SubTuple",
+        "function-12-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-289",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-2-SubTuple",
+        "function-13-SubTuple",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-290",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-14-SubTuple",
+        "function-7-Single",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-291",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-5-AddContext",
+        "function-4-TermSubst",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-292",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-5-SubTuple",
+        "function-0-Single",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-318",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-0-Arg",
+        "function-7-AddContext",
+        "primitive-i64-1"
+      ],
+      "eclass": "@AddGetsSort-319",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-17-SubTuple",
+        "function-4-AddContext",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-320",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-0-Concat",
+        "function-1-AddContext",
+        "primitive-i64-1"
+      ],
+      "eclass": "@AddGetsSort-321",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-6-SubTuple",
+        "function-5-Single",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddGetsSort-372",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-Add-Gets": {
+      "op": "Add-Gets",
+      "children": [
+        "function-1-Arg",
+        "function-6-Single",
+        "primitive-i64-1"
+      ],
+      "eclass": "@AddGetsSort-373",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Not-Just-Concat": {
+      "op": "Not-Just-Concat",
+      "children": [
+        "function-1-Concat"
+      ],
+      "eclass": "@NotJustConcatSort-233",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Not-Just-Concat": {
+      "op": "Not-Just-Concat",
+      "children": [
+        "function-2-Concat"
+      ],
+      "eclass": "@NotJustConcatSort-234",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Not-Just-Concat": {
+      "op": "Not-Just-Concat",
+      "children": [
+        "function-0-Bop"
+      ],
+      "eclass": "@NotJustConcatSort-235",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-Not-Just-Concat": {
+      "op": "Not-Just-Concat",
+      "children": [
+        "function-7-Get"
+      ],
+      "eclass": "@NotJustConcatSort-236",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-Not-Just-Concat": {
+      "op": "Not-Just-Concat",
+      "children": [
+        "function-4-Bop"
+      ],
+      "eclass": "@NotJustConcatSort-237",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-Not-Just-Concat": {
+      "op": "Not-Just-Concat",
+      "children": [
+        "function-3-Bop"
+      ],
+      "eclass": "@NotJustConcatSort-238",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-Not-Just-Concat": {
+      "op": "Not-Just-Concat",
+      "children": [
+        "function-0-If"
+      ],
+      "eclass": "@NotJustConcatSort-239",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-Not-Just-Concat": {
+      "op": "Not-Just-Concat",
+      "children": [
+        "function-3-Get"
+      ],
+      "eclass": "@NotJustConcatSort-515",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-Not-Just-Concat": {
+      "op": "Not-Just-Concat",
+      "children": [
+        "function-5-Bop"
+      ],
+      "eclass": "@NotJustConcatSort-573",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-Not-Just-Concat": {
+      "op": "Not-Just-Concat",
+      "children": [
+        "function-6-Bop"
+      ],
+      "eclass": "@NotJustConcatSort-574",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Add-All-Gets": {
+      "op": "Add-All-Gets",
+      "children": [
+        "function-2-AddContext",
+        "function-5-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddAllGetsSort-265",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Add-All-Gets": {
+      "op": "Add-All-Gets",
+      "children": [
+        "function-6-SubTuple",
+        "function-1-Arg",
+        "primitive-i64-0",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddAllGetsSort-266",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Add-All-Gets": {
+      "op": "Add-All-Gets",
+      "children": [
+        "function-4-SubTuple",
+        "function-8-Single",
+        "primitive-i64-0",
+        "primitive-i64-0"
+      ],
+      "eclass": "@AddAllGetsSort-267",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-Add-All-Gets": {
+      "op": "Add-All-Gets",
+      "children": [
+        "function-0-Arg",
+        "function-1-Concat",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "@AddAllGetsSort-293",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-Add-All-Gets": {
+      "op": "Add-All-Gets",
+      "children": [
+        "function-2-Concat",
+        "function-6-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "@AddAllGetsSort-294",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-Add-All-Gets": {
+      "op": "Add-All-Gets",
+      "children": [
+        "function-0-If",
+        "function-4-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "@AddAllGetsSort-295",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-Add-All-Gets": {
+      "op": "Add-All-Gets",
+      "children": [
+        "function-2-AddContext",
+        "function-5-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-2"
+      ],
+      "eclass": "@AddAllGetsSort-322",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-Add-All-Gets": {
+      "op": "Add-All-Gets",
+      "children": [
+        "function-1-Arg",
+        "function-2-Concat",
+        "primitive-i64-0",
+        "primitive-i64-2"
+      ],
+      "eclass": "@AddAllGetsSort-323",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-1-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-398",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-11-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-401",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-7-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-410",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-5-TCPair"
+      ],
+      "eclass": "TermAndCost-417",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-9-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-411",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-0-Smaller",
+        "function-2-TCPair"
+      ],
+      "eclass": "TermAndCost-398",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-6-TCPair"
+      ],
+      "eclass": "TermAndCost-424",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-4-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-433",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-15-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-425",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-6-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-434",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-3-TCPair",
+        "function-2-TCPair"
+      ],
+      "eclass": "TermAndCost-410",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-4-TCPair",
+        "function-2-TCPair"
+      ],
+      "eclass": "TermAndCost-411",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-1-TCPair",
+        "function-2-TCPair"
+      ],
+      "eclass": "TermAndCost-401",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-17-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-445",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-14-TCPair"
+      ],
+      "eclass": "TermAndCost-456",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-15-TCPair"
+      ],
+      "eclass": "TermAndCost-460",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-7-TCPair",
+        "function-2-TCPair"
+      ],
+      "eclass": "TermAndCost-425",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-20-TCPair"
+      ],
+      "eclass": "TermAndCost-481",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-13-Smaller",
+        "function-2-TCPair"
+      ],
+      "eclass": "TermAndCost-445",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-23-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-546",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-20-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-550",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-26-TCPair"
+      ],
+      "eclass": "TermAndCost-557",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-22-ExtractedExpr"
+      ],
+      "eclass": "TermAndCost-554",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-20-Smaller",
+        "function-2-TCPair"
+      ],
+      "eclass": "TermAndCost-550",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-24-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-2-TCPair",
+        "function-28-TCPair"
+      ],
+      "eclass": "TermAndCost-565",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-25-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-22-Smaller",
+        "function-2-TCPair"
+      ],
+      "eclass": "TermAndCost-554",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-26-Smaller": {
+      "op": "Smaller",
+      "children": [
+        "function-19-Smaller",
+        "function-2-TCPair"
+      ],
+      "eclass": "TermAndCost-546",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-8-SubTuple"
+      ],
+      "eclass": "TermAndCost-417",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-14-Get"
+      ],
+      "eclass": "TermAndCost-398",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-0-Bop"
+      ],
+      "eclass": "TermAndCost-424",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-0-SubTuple"
+      ],
+      "eclass": "TermAndCost-433",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-1-SubTuple"
+      ],
+      "eclass": "TermAndCost-433",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-2-SubTuple"
+      ],
+      "eclass": "TermAndCost-434",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-3-SubTuple"
+      ],
+      "eclass": "TermAndCost-434",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-13-Get"
+      ],
+      "eclass": "TermAndCost-410",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-10-Get"
+      ],
+      "eclass": "TermAndCost-410",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-11-Get"
+      ],
+      "eclass": "TermAndCost-411",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-12-Get"
+      ],
+      "eclass": "TermAndCost-411",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-0-Arg"
+      ],
+      "eclass": "TermAndCost-401",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-6-SubTuple"
+      ],
+      "eclass": "TermAndCost-401",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-2-Single"
+      ],
+      "eclass": "TermAndCost-456",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-5-AddContext"
+      ],
+      "eclass": "TermAndCost-460",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-1-Bop"
+      ],
+      "eclass": "TermAndCost-425",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-3-Single"
+      ],
+      "eclass": "TermAndCost-481",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-8-Get"
+      ],
+      "eclass": "TermAndCost-445",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-0-TermSubst"
+      ],
+      "eclass": "TermAndCost-425",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-8-Single"
+      ],
+      "eclass": "TermAndCost-557",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-0-Top"
+      ],
+      "eclass": "TermAndCost-550",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-4-Single"
+      ],
+      "eclass": "TermAndCost-565",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-9-Get"
+      ],
+      "eclass": "TermAndCost-554",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-ExtractedExpr": {
+      "op": "ExtractedExpr",
+      "children": [
+        "function-7-Bop"
+      ],
+      "eclass": "TermAndCost-546",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-0-AddContext",
+        "function-1-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-399",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-1-Concat",
+        "function-11-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-402",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-1-Arg",
+        "function-12-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-403",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-3-AddContext",
+        "function-7-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-412",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-6-AddContext",
+        "function-9-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-413",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-1-Get",
+        "function-8-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-414",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-2-Get",
+        "function-10-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-415",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-16-SubTuple",
+        "function-0-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-418",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-0-Bop",
+        "function-2-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-426",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-7-Get",
+        "function-15-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-427",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-2-TermSubst",
+        "function-8-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-430",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-7-SubTuple",
+        "function-3-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-435",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-12-SubTuple",
+        "function-4-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-436",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-13-SubTuple",
+        "function-5-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-437",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-14-SubTuple",
+        "function-6-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-438",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-2-Bop",
+        "function-17-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-446",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-3-TermSubst",
+        "function-12-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-451",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-10-Get",
+        "function-12-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-452",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-11-Get",
+        "function-13-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-453",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-4-Get",
+        "function-13-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-454",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-9-SubTuple",
+        "function-13-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-457",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-4-TermSubst",
+        "function-14-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-462",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-2-AddContext",
+        "function-16-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-463",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-2-Concat",
+        "function-16-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-464",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-24-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-1-Bop",
+        "function-17-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-477",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-25-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-0-Get",
+        "function-18-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-478",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-26-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-0-Const",
+        "function-19-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-479",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-27-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-10-SubTuple",
+        "function-16-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-482",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-28-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-4-Bop",
+        "function-21-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-487",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-29-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-8-Get",
+        "function-22-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-510",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-30-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-6-Bop",
+        "function-18-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-544",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-31-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-1-TermSubst",
+        "function-23-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-547",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-32-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-3-Get",
+        "function-20-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-551",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-33-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-3-Bop",
+        "function-22-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-555",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-34-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-0-If",
+        "function-19-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-558",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-35-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-0-Top",
+        "function-27-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-563",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-36-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-11-SubTuple",
+        "function-21-ExtractedExpr"
+      ],
+      "eclass": "@PotentialExtractedExprSort-566",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-37-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-9-Get",
+        "function-29-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-571",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-38-PotentialExtractedExpr": {
+      "op": "PotentialExtractedExpr",
+      "children": [
+        "function-5-Bop",
+        "function-30-TCPair"
+      ],
+      "eclass": "@PotentialExtractedExprSort-587",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-0-TermConst",
+        "primitive-i64-1"
+      ],
+      "eclass": "TermAndCost-398",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-0-TermArg",
+        "primitive-i64-1"
+      ],
+      "eclass": "TermAndCost-401",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-i64-2147483648": {
+      "op": "10000000000000000",
+      "children": [],
+      "eclass": "i64-2147483648",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-0-NoTerm",
+        "primitive-i64-2147483648"
+      ],
+      "eclass": "TermAndCost-405",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-0-TermGet",
+        "primitive-i64-1"
+      ],
+      "eclass": "TermAndCost-410",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-1-TermGet",
+        "primitive-i64-1"
+      ],
+      "eclass": "TermAndCost-411",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-0-TermSingle",
+        "primitive-i64-1"
+      ],
+      "eclass": "TermAndCost-417",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-i64-3": {
+      "op": "3",
+      "children": [],
+      "eclass": "i64-3",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-0-TermBop",
+        "primitive-i64-3"
+      ],
+      "eclass": "TermAndCost-424",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-1-TermBop",
+        "primitive-i64-3"
+      ],
+      "eclass": "TermAndCost-425",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-2-TermGet",
+        "primitive-i64-1"
+      ],
+      "eclass": "TermAndCost-429",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-1-TermSingle",
+        "primitive-i64-1"
+      ],
+      "eclass": "TermAndCost-433",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-2-TermSingle",
+        "primitive-i64-1"
+      ],
+      "eclass": "TermAndCost-434",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-i64-5": {
+      "op": "5",
+      "children": [],
+      "eclass": "i64-5",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-2-TermBop",
+        "primitive-i64-5"
+      ],
+      "eclass": "TermAndCost-445",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-3-TermGet",
+        "primitive-i64-1"
+      ],
+      "eclass": "TermAndCost-449",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-4-TermGet",
+        "primitive-i64-1"
+      ],
+      "eclass": "TermAndCost-450",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-3-TermSingle",
+        "primitive-i64-3"
+      ],
+      "eclass": "TermAndCost-456",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-0-TermConcat",
+        "primitive-i64-2"
+      ],
+      "eclass": "TermAndCost-460",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-1-TermConcat",
+        "primitive-i64-2"
+      ],
+      "eclass": "TermAndCost-461",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-5-TermGet",
+        "primitive-i64-3"
+      ],
+      "eclass": "TermAndCost-474",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-6-TermGet",
+        "primitive-i64-2"
+      ],
+      "eclass": "TermAndCost-475",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-7-TermGet",
+        "primitive-i64-2"
+      ],
+      "eclass": "TermAndCost-476",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-4-TermSingle",
+        "primitive-i64-5"
+      ],
+      "eclass": "TermAndCost-481",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-8-TermGet",
+        "primitive-i64-5"
+      ],
+      "eclass": "TermAndCost-486",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-3-TermBop",
+        "primitive-i64-5"
+      ],
+      "eclass": "TermAndCost-509",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-4-TermBop",
+        "primitive-i64-5"
+      ],
+      "eclass": "TermAndCost-546",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-i64-12": {
+      "op": "12",
+      "children": [],
+      "eclass": "i64-12",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-24-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-0-TermTop",
+        "primitive-i64-12"
+      ],
+      "eclass": "TermAndCost-550",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-i64-14": {
+      "op": "14",
+      "children": [],
+      "eclass": "i64-14",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-25-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-5-TermBop",
+        "primitive-i64-14"
+      ],
+      "eclass": "TermAndCost-554",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-26-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-5-TermSingle",
+        "primitive-i64-12"
+      ],
+      "eclass": "TermAndCost-557",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-27-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-9-TermGet",
+        "primitive-i64-12"
+      ],
+      "eclass": "TermAndCost-562",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-28-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-6-TermSingle",
+        "primitive-i64-14"
+      ],
+      "eclass": "TermAndCost-565",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-29-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-10-TermGet",
+        "primitive-i64-14"
+      ],
+      "eclass": "TermAndCost-570",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-30-TCPair": {
+      "op": "TCPair",
+      "children": [
+        "function-6-TermBop",
+        "primitive-i64-5"
+      ],
+      "eclass": "TermAndCost-586",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-NoTerm": {
+      "op": "NoTerm",
+      "children": [],
+      "eclass": "Term-404",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-6-Get"
+      ],
+      "eclass": "@ExprIsResolvedSort-374",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-5-SubTuple"
+      ],
+      "eclass": "@ExprIsResolvedSort-375",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-6-SubTuple"
+      ],
+      "eclass": "@ExprIsResolvedSort-376",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-5-Get"
+      ],
+      "eclass": "@ExprIsResolvedSort-377",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-12-Get"
+      ],
+      "eclass": "@ExprIsResolvedSort-378",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-1-Get"
+      ],
+      "eclass": "@ExprIsResolvedSort-379",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-2-Get"
+      ],
+      "eclass": "@ExprIsResolvedSort-380",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-1-Single"
+      ],
+      "eclass": "@ExprIsResolvedSort-381",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-0-Bop"
+      ],
+      "eclass": "@ExprIsResolvedSort-382",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-7-Get"
+      ],
+      "eclass": "@ExprIsResolvedSort-383",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-15-SubTuple"
+      ],
+      "eclass": "@ExprIsResolvedSort-384",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-5-Single"
+      ],
+      "eclass": "@ExprIsResolvedSort-385",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-6-Single"
+      ],
+      "eclass": "@ExprIsResolvedSort-386",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-7-Single"
+      ],
+      "eclass": "@ExprIsResolvedSort-387",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-2-Bop"
+      ],
+      "eclass": "@ExprIsResolvedSort-388",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-17-SubTuple"
+      ],
+      "eclass": "@ExprIsResolvedSort-389",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-2-Single"
+      ],
+      "eclass": "@ExprIsResolvedSort-390",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-3-Single"
+      ],
+      "eclass": "@ExprIsResolvedSort-391",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-4-SubTuple"
+      ],
+      "eclass": "@ExprIsResolvedSort-392",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-3-Get"
+      ],
+      "eclass": "@ExprIsResolvedSort-393",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-3-Bop"
+      ],
+      "eclass": "@ExprIsResolvedSort-394",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-4-Single"
+      ],
+      "eclass": "@ExprIsResolvedSort-395",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-0-Function"
+      ],
+      "eclass": "@ExprIsResolvedSort-396",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-0-TermSubst"
+      ],
+      "eclass": "@ExprIsResolvedSort-542",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-24-ExprIsResolved": {
+      "op": "ExprIsResolved",
+      "children": [
+        "function-7-Bop"
+      ],
+      "eclass": "@ExprIsResolvedSort-543",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-11-SubTuple",
+        "function-4-Single"
+      ],
+      "eclass": "@BodyContainsExprSort-240",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-9-SubTuple",
+        "function-2-Single"
+      ],
+      "eclass": "@BodyContainsExprSort-241",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-10-SubTuple",
+        "function-3-Single"
+      ],
+      "eclass": "@BodyContainsExprSort-242",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-9-SubTuple",
+        "function-1-Bop"
+      ],
+      "eclass": "@BodyContainsExprSort-268",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-10-SubTuple",
+        "function-4-Bop"
+      ],
+      "eclass": "@BodyContainsExprSort-269",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-11-SubTuple",
+        "function-9-Get"
+      ],
+      "eclass": "@BodyContainsExprSort-270",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-2-Single",
+        "function-10-Get"
+      ],
+      "eclass": "@BodyContainsExprSort-296",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-3-Single",
+        "function-7-Get"
+      ],
+      "eclass": "@BodyContainsExprSort-297",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-4-Single",
+        "function-0-Top"
+      ],
+      "eclass": "@BodyContainsExprSort-298",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-10-SubTuple",
+        "function-11-Get"
+      ],
+      "eclass": "@BodyContainsExprSort-299",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-11-SubTuple",
+        "function-6-AddContext"
+      ],
+      "eclass": "@BodyContainsExprSort-300",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-3-Single",
+        "function-1-Get"
+      ],
+      "eclass": "@BodyContainsExprSort-324",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-9-SubTuple",
+        "function-1-Arg"
+      ],
+      "eclass": "@BodyContainsExprSort-325",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-2-Single",
+        "function-1-SubTuple"
+      ],
+      "eclass": "@BodyContainsExprSort-326",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-10-SubTuple",
+        "function-9-SubTuple"
+      ],
+      "eclass": "@BodyContainsExprSort-327",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-3-Single",
+        "function-2-Concat"
+      ],
+      "eclass": "@BodyContainsExprSort-328",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-10-SubTuple",
+        "function-2-SubTuple"
+      ],
+      "eclass": "@BodyContainsExprSort-329",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-4-Single",
+        "function-8-Single"
+      ],
+      "eclass": "@BodyContainsExprSort-330",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-11-SubTuple",
+        "function-0-Arg"
+      ],
+      "eclass": "@BodyContainsExprSort-331",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-4-Single",
+        "function-7-AddContext"
+      ],
+      "eclass": "@BodyContainsExprSort-332",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-3-Single",
+        "function-12-SubTuple"
+      ],
+      "eclass": "@BodyContainsExprSort-346",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-11-SubTuple",
+        "function-0-Single"
+      ],
+      "eclass": "@BodyContainsExprSort-347",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-2-Single",
+        "function-13-SubTuple"
+      ],
+      "eclass": "@BodyContainsExprSort-348",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-4-Single",
+        "function-0-Bop"
+      ],
+      "eclass": "@BodyContainsExprSort-349",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-24-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-11-SubTuple",
+        "function-0-Concat"
+      ],
+      "eclass": "@BodyContainsExprSort-350",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-25-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-4-Single",
+        "function-13-Get"
+      ],
+      "eclass": "@BodyContainsExprSort-357",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-26-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-11-SubTuple",
+        "function-14-Get"
+      ],
+      "eclass": "@BodyContainsExprSort-358",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-27-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-4-Single",
+        "function-1-AddContext"
+      ],
+      "eclass": "@BodyContainsExprSort-359",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-28-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-9-SubTuple",
+        "function-2-Get"
+      ],
+      "eclass": "@BodyContainsExprSort-360",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-29-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-11-SubTuple",
+        "function-6-Bop"
+      ],
+      "eclass": "@BodyContainsExprSort-516",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-30-BodyContainsExpr": {
+      "op": "BodyContainsExpr",
+      "children": [
+        "function-4-Single",
+        "function-1-TermSubst"
+      ],
+      "eclass": "@BodyContainsExprSort-517",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-0-AddContext"
+      ],
+      "eclass": "@ExprIsPureSort-243",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-3-AddContext"
+      ],
+      "eclass": "@ExprIsPureSort-244",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-10-Get"
+      ],
+      "eclass": "@ExprIsPureSort-245",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-11-Get"
+      ],
+      "eclass": "@ExprIsPureSort-246",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-1-Bop"
+      ],
+      "eclass": "@ExprIsPureSort-271",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-0-Bop"
+      ],
+      "eclass": "@ExprIsPureSort-272",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-5-Single"
+      ],
+      "eclass": "@ExprIsPureSort-273",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-6-Single"
+      ],
+      "eclass": "@ExprIsPureSort-274",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-4-AddContext"
+      ],
+      "eclass": "@ExprIsPureSort-275",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-8-SubTuple"
+      ],
+      "eclass": "@ExprIsPureSort-276",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-8-Get"
+      ],
+      "eclass": "@ExprIsPureSort-301",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-5-AddContext"
+      ],
+      "eclass": "@ExprIsPureSort-302",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-2-Single"
+      ],
+      "eclass": "@ExprIsPureSort-303",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-6-SubTuple"
+      ],
+      "eclass": "@ExprIsPureSort-335",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-10-SubTuple"
+      ],
+      "eclass": "@ExprIsPureSort-336",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-0-If"
+      ],
+      "eclass": "@ExprIsPureSort-353",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-3-Get"
+      ],
+      "eclass": "@ExprIsPureSort-361",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-0-TermSubst"
+      ],
+      "eclass": "@ExprIsPureSort-575",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-ExprIsPure": {
+      "op": "ExprIsPure",
+      "children": [
+        "function-5-Bop"
+      ],
+      "eclass": "@ExprIsPureSort-578",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Add"
+      ],
+      "eclass": "@BinaryOpIsPureSort-89",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Sub"
+      ],
+      "eclass": "@BinaryOpIsPureSort-90",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Mul"
+      ],
+      "eclass": "@BinaryOpIsPureSort-91",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Div"
+      ],
+      "eclass": "@BinaryOpIsPureSort-92",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Eq"
+      ],
+      "eclass": "@BinaryOpIsPureSort-93",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-LessThan"
+      ],
+      "eclass": "@BinaryOpIsPureSort-94",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-GreaterThan"
+      ],
+      "eclass": "@BinaryOpIsPureSort-95",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-LessEq"
+      ],
+      "eclass": "@BinaryOpIsPureSort-96",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-GreaterEq"
+      ],
+      "eclass": "@BinaryOpIsPureSort-97",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Smax"
+      ],
+      "eclass": "@BinaryOpIsPureSort-98",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Smin"
+      ],
+      "eclass": "@BinaryOpIsPureSort-99",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Shl"
+      ],
+      "eclass": "@BinaryOpIsPureSort-101",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Shr"
+      ],
+      "eclass": "@BinaryOpIsPureSort-103",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-FAdd"
+      ],
+      "eclass": "@BinaryOpIsPureSort-104",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-FSub"
+      ],
+      "eclass": "@BinaryOpIsPureSort-105",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-FMul"
+      ],
+      "eclass": "@BinaryOpIsPureSort-106",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-FDiv"
+      ],
+      "eclass": "@BinaryOpIsPureSort-107",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-FEq"
+      ],
+      "eclass": "@BinaryOpIsPureSort-108",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-FLessThan"
+      ],
+      "eclass": "@BinaryOpIsPureSort-109",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-FGreaterThan"
+      ],
+      "eclass": "@BinaryOpIsPureSort-110",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-FLessEq"
+      ],
+      "eclass": "@BinaryOpIsPureSort-111",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-FGreaterEq"
+      ],
+      "eclass": "@BinaryOpIsPureSort-112",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Fmax"
+      ],
+      "eclass": "@BinaryOpIsPureSort-113",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Fmin"
+      ],
+      "eclass": "@BinaryOpIsPureSort-114",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-24-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-And"
+      ],
+      "eclass": "@BinaryOpIsPureSort-115",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-25-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Or"
+      ],
+      "eclass": "@BinaryOpIsPureSort-116",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-26-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-PtrAdd"
+      ],
+      "eclass": "@BinaryOpIsPureSort-117",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-27-BinaryOpIsPure": {
+      "op": "BinaryOpIsPure",
+      "children": [
+        "function-0-Bitand"
+      ],
+      "eclass": "@BinaryOpIsPureSort-118",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-UnaryOpIsPure": {
+      "op": "UnaryOpIsPure",
+      "children": [
+        "function-0-Not"
+      ],
+      "eclass": "@UnaryOpIsPureSort-120",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-UnaryOpIsPure": {
+      "op": "UnaryOpIsPure",
+      "children": [
+        "function-0-Abs"
+      ],
+      "eclass": "@UnaryOpIsPureSort-122",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-UnaryOpIsPure": {
+      "op": "UnaryOpIsPure",
+      "children": [
+        "function-0-Neg"
+      ],
+      "eclass": "@UnaryOpIsPureSort-124",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TernaryOpIsPure": {
+      "op": "TernaryOpIsPure",
+      "children": [
+        "function-0-Select"
+      ],
+      "eclass": "@TernaryOpIsPureSort-88",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-AddContext": {
+      "op": "AddContext",
+      "children": [
+        "function-1-InFunc",
+        "function-0-Const"
+      ],
+      "eclass": "Expr-138",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-AddContext": {
+      "op": "AddContext",
+      "children": [
+        "function-1-InFunc",
+        "function-1-Single"
+      ],
+      "eclass": "Expr-141",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-AddContext": {
+      "op": "AddContext",
+      "children": [
+        "function-1-InFunc",
+        "function-2-AddContext"
+      ],
+      "eclass": "Expr-135",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-AddContext": {
+      "op": "AddContext",
+      "children": [
+        "function-1-InFunc",
+        "function-0-Get"
+      ],
+      "eclass": "Expr-136",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-AddContext": {
+      "op": "AddContext",
+      "children": [
+        "function-1-InFunc",
+        "function-7-SubTuple"
+      ],
+      "eclass": "Expr-140",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-AddContext": {
+      "op": "AddContext",
+      "children": [
+        "function-1-InFunc",
+        "function-17-SubTuple"
+      ],
+      "eclass": "Expr-142",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-AddContext": {
+      "op": "AddContext",
+      "children": [
+        "function-1-InFunc",
+        "function-12-Get"
+      ],
+      "eclass": "Expr-155",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-AddContext": {
+      "op": "AddContext",
+      "children": [
+        "function-1-InFunc",
+        "function-14-SubTuple"
+      ],
+      "eclass": "Expr-253",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-TermSubst": {
+      "op": "TermSubst",
+      "children": [
+        "function-1-InFunc",
+        "function-0-Concat",
+        "function-1-TermBop"
+      ],
+      "eclass": "Expr-511",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-TermSubst": {
+      "op": "TermSubst",
+      "children": [
+        "function-1-InFunc",
+        "function-5-AddContext",
+        "function-2-TermBop"
+      ],
+      "eclass": "Expr-512",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-TermSubst": {
+      "op": "TermSubst",
+      "children": [
+        "function-1-InFunc",
+        "function-4-TermSubst",
+        "function-1-TermGet"
+      ],
+      "eclass": "Expr-138",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-TermSubst": {
+      "op": "TermSubst",
+      "children": [
+        "function-1-InFunc",
+        "function-17-SubTuple",
+        "function-0-TermGet"
+      ],
+      "eclass": "Expr-136",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-TermSubst": {
+      "op": "TermSubst",
+      "children": [
+        "function-1-InFunc",
+        "function-5-AddContext",
+        "function-0-TermArg"
+      ],
+      "eclass": "Expr-142",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-5-SubTuple",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-247",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-1-Arg",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-248",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-14-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-249",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-0-Bop",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-277",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-13-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-278",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-6-AddContext",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-279",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-1-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-280",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-2-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-281",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-1-AddContext",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-282",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-7-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-304",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-2-Bop",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-305",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-3-Bop",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-306",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-4-TermSubst",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-307",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-15-SubTuple",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-308",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-1-SubTuple",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-309",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-2-SubTuple",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-310",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-7-Single",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-311",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-4-SubTuple",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-312",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-0-Top",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-339",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-3-Single",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-340",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-11-SubTuple",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-341",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-9-SubTuple",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-342",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-0-TermSubst",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-576",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-ContextOf": {
+      "op": "ContextOf",
+      "children": [
+        "function-1-TermSubst",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ContextOfSort-577",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-0-Arg",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-140",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-2-Concat",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-250",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-6-SubTuple",
+        "primitive-i64-1",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-251",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-1-Concat",
+        "primitive-i64-1",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-253",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-0-If",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-153",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-5-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-2"
+      ],
+      "eclass": "Expr-135",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-2-Concat",
+        "primitive-i64-0",
+        "primitive-i64-2"
+      ],
+      "eclass": "Expr-146",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-0-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-140",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-16-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-141",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-9-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-149",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-3-Single",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-152",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-11-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-157",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-1-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-250",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-2-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-251",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-14-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-253",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-17-SubTuple",
+        "primitive-i64-0",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-140",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-0-Concat",
+        "primitive-i64-1",
+        "primitive-i64-1"
+      ],
+      "eclass": "Expr-141",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-SubTuple": {
+      "op": "SubTuple",
+      "children": [
+        "function-4-TermSubst",
+        "primitive-i64-0",
+        "primitive-i64-2"
+      ],
+      "eclass": "Expr-142",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-0-AddContext"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-0-Arg"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-6-SubTuple"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-3-AddContext"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-4-Get"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-10-Get"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-11-Get"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-1-AddContext"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-1-Bop"
+      ],
+      "eclass": "i64-3",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-0-Bop"
+      ],
+      "eclass": "i64-3",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-15-SubTuple"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-12-SubTuple"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-13-SubTuple"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-7-Single"
+      ],
+      "eclass": "i64-1",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-4-Bop"
+      ],
+      "eclass": "i64-5",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-17-SubTuple"
+      ],
+      "eclass": "i64-2",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-2-Single"
+      ],
+      "eclass": "i64-3",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-10-SubTuple"
+      ],
+      "eclass": "i64-5",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-6-Bop"
+      ],
+      "eclass": "i64-3",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-5-Bop"
+      ],
+      "eclass": "i64-5",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-3-Get"
+      ],
+      "eclass": "i64-12",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-9-Get"
+      ],
+      "eclass": "i64-14",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-4-SubTuple"
+      ],
+      "eclass": "i64-12",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-4-Single"
+      ],
+      "eclass": "i64-14",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "primitive-i64-15": {
+      "op": "15",
+      "children": [],
+      "eclass": "i64-15",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-24-Expr-size": {
+      "op": "Expr-size",
+      "children": [
+        "function-0-Function"
+      ],
+      "eclass": "i64-15",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-IntB": {
+      "op": "IntB",
+      "children": [
+        "primitive-i64-2"
+      ],
+      "eclass": "Bound-489",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-lo-bound": {
+      "op": "lo-bound",
+      "children": [
+        "function-2-TermSubst"
+      ],
+      "eclass": "Bound-489",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-hi-bound": {
+      "op": "hi-bound",
+      "children": [
+        "function-0-Const"
+      ],
+      "eclass": "Bound-489",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-Accum-Bop": {
+      "op": "Accum-Bop",
+      "children": [
+        "function-0-Add",
+        "primitive-i64-0",
+        "function-0-Add"
+      ],
+      "eclass": "@AccumBopSort-125",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-Accum-Bop": {
+      "op": "Accum-Bop",
+      "children": [
+        "function-0-Sub",
+        "primitive-i64-0",
+        "function-0-Add"
+      ],
+      "eclass": "@AccumBopSort-126",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-Accum-Bop": {
+      "op": "Accum-Bop",
+      "children": [
+        "function-0-Mul",
+        "primitive-i64-1",
+        "function-0-Mul"
+      ],
+      "eclass": "@AccumBopSort-127",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-0-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-0-TermConst",
+        "function-6-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-490",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-1-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-0-TermArg",
+        "function-1-Concat",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-491",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-2-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-0-TermArg",
+        "function-1-Arg",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-492",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-3-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-2-TermSingle",
+        "function-6-Single",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-493",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-4-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-2-TermSingle",
+        "function-7-AddContext",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-494",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-5-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-2-TermBop",
+        "function-8-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-495",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-6-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-3-TermSingle",
+        "function-9-SubTuple",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-496",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-7-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-4-TermSingle",
+        "function-3-Single",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-497",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-8-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-0-TermGet",
+        "function-3-TermSubst",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-498",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-9-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-0-TermGet",
+        "function-1-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-499",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-10-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-0-TermBop",
+        "function-0-Bop",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-500",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-11-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-0-TermConcat",
+        "function-0-Concat",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-501",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-12-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-1-TermGet",
+        "function-2-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-502",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-13-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-1-TermGet",
+        "function-12-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-503",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-14-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-1-TermSingle",
+        "function-0-Single",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-504",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-15-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-1-TermSingle",
+        "function-5-Single",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-505",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-16-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-1-TermBop",
+        "function-7-Get",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-506",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-17-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-0-TermSingle",
+        "function-8-SubTuple",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-507",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-18-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-4-TermBop",
+        "function-7-Bop",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-579",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-19-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-0-TermTop",
+        "function-0-Top",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-580",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-20-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-5-TermBop",
+        "function-3-Bop",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-581",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-21-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-5-TermSingle",
+        "function-8-Single",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-582",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-22-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-6-TermSingle",
+        "function-11-SubTuple",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-583",
+      "cost": 1.0,
+      "subsumed": false
+    },
+    "function-23-ExtractedExprCache": {
+      "op": "ExtractedExprCache",
+      "children": [
+        "function-1-TermBop",
+        "function-0-TermSubst",
+        "function-1-InFunc"
+      ],
+      "eclass": "@ExtractedExprCacheSort-584",
+      "cost": 1.0,
+      "subsumed": false
+    }
+  },
+  "root_eclasses": [],
+  "class_data": {
+    "BaseType-50": {
+      "type": "BaseType"
+    },
+    "BaseType-81": {
+      "type": "BaseType"
+    },
+    "BaseType-61": {
+      "type": "BaseType"
+    },
+    "BaseType-128": {
+      "type": "BaseType"
+    },
+    "Type-51": {
+      "type": "Type"
+    },
+    "Type-62": {
+      "type": "Type"
+    },
+    "Type-82": {
+      "type": "Type"
+    },
+    "Type-188": {
+      "type": "Type"
+    },
+    "Type-132": {
+      "type": "Type"
+    },
+    "TypeList-131": {
+      "type": "TypeList"
+    },
+    "Type-133": {
+      "type": "Type"
+    },
+    "TypeList-130": {
+      "type": "TypeList"
+    },
+    "Type-145": {
+      "type": "Type"
+    },
+    "TypeList-144": {
+      "type": "TypeList"
+    },
+    "Type-195": {
+      "type": "Type"
+    },
+    "TypeList-143": {
+      "type": "TypeList"
+    },
+    "TypeList-129": {
+      "type": "TypeList"
+    },
+    "Assumption-48": {
+      "type": "Assumption",
+      "let": "DUMMYCTX"
+    },
+    "String-24": {
+      "type": "String"
+    },
+    "Assumption-134": {
+      "type": "Assumption"
+    },
+    "String-41": {
+      "type": "String"
+    },
+    "Expr-135": {
+      "type": "Expr"
+    },
+    "Expr-146": {
+      "type": "Expr"
+    },
+    "Constant-137": {
+      "type": "Constant"
+    },
+    "i64-2": {
+      "type": "i64"
+    },
+    "Expr-138": {
+      "type": "Expr"
+    },
+    "TernaryOp-87": {
+      "type": "TernaryOp"
+    },
+    "BinaryOp-49": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-0": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-2": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-4": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-6": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-8": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-10": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-12": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-14": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-16": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-59": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-57": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-100": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-102": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-18": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-20": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-22": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-24": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-26": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-28": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-30": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-32": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-34": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-69": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-67": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-36": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-38": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-40": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-42": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-44": {
+      "type": "BinaryOp"
+    },
+    "BinaryOp-46": {
+      "type": "BinaryOp"
+    },
+    "UnaryOp-123": {
+      "type": "UnaryOp"
+    },
+    "UnaryOp-121": {
+      "type": "UnaryOp"
+    },
+    "UnaryOp-119": {
+      "type": "UnaryOp"
+    },
+    "Expr-154": {
+      "type": "Expr"
+    },
+    "Expr-139": {
+      "type": "Expr"
+    },
+    "Expr-511": {
+      "type": "Expr"
+    },
+    "Expr-512": {
+      "type": "Expr"
+    },
+    "Expr-136": {
+      "type": "Expr"
+    },
+    "Expr-148": {
+      "type": "Expr"
+    },
+    "Expr-147": {
+      "type": "Expr"
+    },
+    "Expr-151": {
+      "type": "Expr"
+    },
+    "Expr-150": {
+      "type": "Expr"
+    },
+    "Expr-156": {
+      "type": "Expr"
+    },
+    "Expr-155": {
+      "type": "Expr"
+    },
+    "i64-0": {
+      "type": "i64"
+    },
+    "i64-1": {
+      "type": "i64"
+    },
+    "Expr-153": {
+      "type": "Expr"
+    },
+    "Expr-140": {
+      "type": "Expr"
+    },
+    "Expr-141": {
+      "type": "Expr"
+    },
+    "Expr-149": {
+      "type": "Expr"
+    },
+    "Expr-152": {
+      "type": "Expr"
+    },
+    "Expr-157": {
+      "type": "Expr"
+    },
+    "Expr-250": {
+      "type": "Expr"
+    },
+    "Expr-251": {
+      "type": "Expr"
+    },
+    "Expr-253": {
+      "type": "Expr"
+    },
+    "Expr-142": {
+      "type": "Expr"
+    },
+    "Expr-158": {
+      "type": "Expr"
+    },
+    "String-42": {
+      "type": "String"
+    },
+    "@FunctionHasTypeSort-159": {
+      "type": "@FunctionHasTypeSort"
+    },
+    "@bop>stringSort-1": {
+      "type": "@bop>stringSort"
+    },
+    "String-0": {
+      "type": "String"
+    },
+    "@bop>stringSort-3": {
+      "type": "@bop>stringSort"
+    },
+    "String-1": {
+      "type": "String"
+    },
+    "@bop>stringSort-5": {
+      "type": "@bop>stringSort"
+    },
+    "String-2": {
+      "type": "String"
+    },
+    "@bop>stringSort-7": {
+      "type": "@bop>stringSort"
+    },
+    "String-3": {
+      "type": "String"
+    },
+    "@bop>stringSort-9": {
+      "type": "@bop>stringSort"
+    },
+    "String-4": {
+      "type": "String"
+    },
+    "@bop>stringSort-11": {
+      "type": "@bop>stringSort"
+    },
+    "String-5": {
+      "type": "String"
+    },
+    "@bop>stringSort-13": {
+      "type": "@bop>stringSort"
+    },
+    "String-6": {
+      "type": "String"
+    },
+    "@bop>stringSort-15": {
+      "type": "@bop>stringSort"
+    },
+    "String-7": {
+      "type": "String"
+    },
+    "@bop>stringSort-17": {
+      "type": "@bop>stringSort"
+    },
+    "String-8": {
+      "type": "String"
+    },
+    "@bop>stringSort-19": {
+      "type": "@bop>stringSort"
+    },
+    "String-9": {
+      "type": "String"
+    },
+    "@bop>stringSort-21": {
+      "type": "@bop>stringSort"
+    },
+    "String-10": {
+      "type": "String"
+    },
+    "@bop>stringSort-23": {
+      "type": "@bop>stringSort"
+    },
+    "String-11": {
+      "type": "String"
+    },
+    "@bop>stringSort-25": {
+      "type": "@bop>stringSort"
+    },
+    "String-12": {
+      "type": "String"
+    },
+    "@bop>stringSort-27": {
+      "type": "@bop>stringSort"
+    },
+    "String-13": {
+      "type": "String"
+    },
+    "@bop>stringSort-29": {
+      "type": "@bop>stringSort"
+    },
+    "String-14": {
+      "type": "String"
+    },
+    "@bop>stringSort-31": {
+      "type": "@bop>stringSort"
+    },
+    "String-15": {
+      "type": "String"
+    },
+    "@bop>stringSort-33": {
+      "type": "@bop>stringSort"
+    },
+    "String-16": {
+      "type": "String"
+    },
+    "@bop>stringSort-35": {
+      "type": "@bop>stringSort"
+    },
+    "String-17": {
+      "type": "String"
+    },
+    "@bop>stringSort-37": {
+      "type": "@bop>stringSort"
+    },
+    "String-18": {
+      "type": "String"
+    },
+    "@bop>stringSort-39": {
+      "type": "@bop>stringSort"
+    },
+    "String-19": {
+      "type": "String"
+    },
+    "@bop>stringSort-41": {
+      "type": "@bop>stringSort"
+    },
+    "String-20": {
+      "type": "String"
+    },
+    "@bop>stringSort-43": {
+      "type": "@bop>stringSort"
+    },
+    "String-21": {
+      "type": "String"
+    },
+    "@bop>stringSort-45": {
+      "type": "@bop>stringSort"
+    },
+    "String-22": {
+      "type": "String"
+    },
+    "@bop>stringSort-47": {
+      "type": "@bop>stringSort"
+    },
+    "String-23": {
+      "type": "String"
+    },
+    "Term-400": {
+      "type": "Term"
+    },
+    "Term-397": {
+      "type": "Term"
+    },
+    "Term-549": {
+      "type": "Term"
+    },
+    "Term-422": {
+      "type": "Term"
+    },
+    "Term-423": {
+      "type": "Term"
+    },
+    "Term-545": {
+      "type": "Term"
+    },
+    "Term-408": {
+      "type": "Term"
+    },
+    "Term-444": {
+      "type": "Term"
+    },
+    "Term-409": {
+      "type": "Term"
+    },
+    "Term-508": {
+      "type": "Term"
+    },
+    "Term-553": {
+      "type": "Term"
+    },
+    "Term-585": {
+      "type": "Term"
+    },
+    "Term-428": {
+      "type": "Term"
+    },
+    "Term-416": {
+      "type": "Term"
+    },
+    "Term-447": {
+      "type": "Term"
+    },
+    "Term-431": {
+      "type": "Term"
+    },
+    "Term-448": {
+      "type": "Term"
+    },
+    "Term-432": {
+      "type": "Term"
+    },
+    "Term-471": {
+      "type": "Term"
+    },
+    "Term-455": {
+      "type": "Term"
+    },
+    "Term-472": {
+      "type": "Term"
+    },
+    "Term-458": {
+      "type": "Term"
+    },
+    "Term-473": {
+      "type": "Term"
+    },
+    "Term-485": {
+      "type": "Term"
+    },
+    "Term-480": {
+      "type": "Term"
+    },
+    "Term-561": {
+      "type": "Term"
+    },
+    "Term-556": {
+      "type": "Term"
+    },
+    "Term-569": {
+      "type": "Term"
+    },
+    "Term-564": {
+      "type": "Term"
+    },
+    "Term-459": {
+      "type": "Term"
+    },
+    "@HasTypeSort-160": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-168": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-169": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-192": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-196": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-191": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-193": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-194": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-204": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-205": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-206": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-212": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-213": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-216": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-219": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-220": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-221": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-222": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-223": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-365": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-366": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-367": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-537": {
+      "type": "@HasTypeSort"
+    },
+    "@HasTypeSort-541": {
+      "type": "@HasTypeSort"
+    },
+    "@ExpectTypeSort-162": {
+      "type": "@ExpectTypeSort"
+    },
+    "@ExpectTypeSort-163": {
+      "type": "@ExpectTypeSort"
+    },
+    "@ExpectTypeSort-164": {
+      "type": "@ExpectTypeSort"
+    },
+    "@ExpectTypeSort-165": {
+      "type": "@ExpectTypeSort"
+    },
+    "@ExpectTypeSort-166": {
+      "type": "@ExpectTypeSort"
+    },
+    "@ExpectTypeSort-167": {
+      "type": "@ExpectTypeSort"
+    },
+    "String-31": {
+      "type": "String"
+    },
+    "@ExpectTypeSort-173": {
+      "type": "@ExpectTypeSort"
+    },
+    "String-34": {
+      "type": "String"
+    },
+    "@ExpectTypeSort-514": {
+      "type": "@ExpectTypeSort"
+    },
+    "String-28": {
+      "type": "String"
+    },
+    "@ExpectTypeSort-538": {
+      "type": "@ExpectTypeSort"
+    },
+    "@ExpectTypeSort-539": {
+      "type": "@ExpectTypeSort"
+    },
+    "@ExpectTypeSort-540": {
+      "type": "@ExpectTypeSort"
+    },
+    "@HasArgTypeSort-161": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-170": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-171": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-172": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-177": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-178": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-179": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-180": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-181": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-182": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-198": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-199": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-200": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-201": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-202": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-203": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-209": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-210": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-211": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-362": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-363": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-364": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-518": {
+      "type": "@HasArgTypeSort"
+    },
+    "@HasArgTypeSort-519": {
+      "type": "@HasArgTypeSort"
+    },
+    "@bopoftypeSort-52": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-53": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-54": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-55": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-56": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-58": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-60": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-63": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-64": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-65": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-66": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-68": {
+      "type": "@bopoftypeSort"
+    },
+    "@bopoftypeSort-70": {
+      "type": "@bopoftypeSort"
+    },
+    "@bpredoftypeSort-71": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-72": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-73": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-74": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-75": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-76": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-77": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-78": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-79": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-80": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-83": {
+      "type": "@bpredoftypeSort"
+    },
+    "@bpredoftypeSort-84": {
+      "type": "@bpredoftypeSort"
+    },
+    "@PureBaseTypeSort-85": {
+      "type": "@PureBaseTypeSort"
+    },
+    "@PureBaseTypeSort-86": {
+      "type": "@PureBaseTypeSort"
+    },
+    "@PureTypeSort-174": {
+      "type": "@PureTypeSort"
+    },
+    "@PureTypeSort-175": {
+      "type": "@PureTypeSort"
+    },
+    "@PureTypeSort-207": {
+      "type": "@PureTypeSort"
+    },
+    "@PureTypeSort-217": {
+      "type": "@PureTypeSort"
+    },
+    "@PureTypeListSort-176": {
+      "type": "@PureTypeListSort"
+    },
+    "@PureTypeListSort-197": {
+      "type": "@PureTypeListSort"
+    },
+    "@PureTypeListSort-208": {
+      "type": "@PureTypeListSort"
+    },
+    "@leadingExprSort-224": {
+      "type": "@leadingExprSort"
+    },
+    "@leadingExprSort-225": {
+      "type": "@leadingExprSort"
+    },
+    "@leadingExprSort-226": {
+      "type": "@leadingExprSort"
+    },
+    "@leadingExprSort-227": {
+      "type": "@leadingExprSort"
+    },
+    "@leadingExprSort-228": {
+      "type": "@leadingExprSort"
+    },
+    "@leadingExprSort-229": {
+      "type": "@leadingExprSort"
+    },
+    "@AddGetsSort-230": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-231": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-232": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-260": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-261": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-262": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-263": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-264": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-289": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-290": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-291": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-292": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-318": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-319": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-320": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-321": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-372": {
+      "type": "@AddGetsSort"
+    },
+    "@AddGetsSort-373": {
+      "type": "@AddGetsSort"
+    },
+    "@NotJustConcatSort-233": {
+      "type": "@NotJustConcatSort"
+    },
+    "@NotJustConcatSort-234": {
+      "type": "@NotJustConcatSort"
+    },
+    "@NotJustConcatSort-235": {
+      "type": "@NotJustConcatSort"
+    },
+    "@NotJustConcatSort-236": {
+      "type": "@NotJustConcatSort"
+    },
+    "@NotJustConcatSort-237": {
+      "type": "@NotJustConcatSort"
+    },
+    "@NotJustConcatSort-238": {
+      "type": "@NotJustConcatSort"
+    },
+    "@NotJustConcatSort-239": {
+      "type": "@NotJustConcatSort"
+    },
+    "@NotJustConcatSort-515": {
+      "type": "@NotJustConcatSort"
+    },
+    "@NotJustConcatSort-573": {
+      "type": "@NotJustConcatSort"
+    },
+    "@NotJustConcatSort-574": {
+      "type": "@NotJustConcatSort"
+    },
+    "@AddAllGetsSort-265": {
+      "type": "@AddAllGetsSort"
+    },
+    "@AddAllGetsSort-266": {
+      "type": "@AddAllGetsSort"
+    },
+    "@AddAllGetsSort-267": {
+      "type": "@AddAllGetsSort"
+    },
+    "@AddAllGetsSort-293": {
+      "type": "@AddAllGetsSort"
+    },
+    "@AddAllGetsSort-294": {
+      "type": "@AddAllGetsSort"
+    },
+    "@AddAllGetsSort-295": {
+      "type": "@AddAllGetsSort"
+    },
+    "@AddAllGetsSort-322": {
+      "type": "@AddAllGetsSort"
+    },
+    "@AddAllGetsSort-323": {
+      "type": "@AddAllGetsSort"
+    },
+    "TermAndCost-398": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-405": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-401": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-410": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-417": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-411": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-424": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-433": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-425": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-434": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-445": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-456": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-460": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-481": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-546": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-550": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-557": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-554": {
+      "type": "TermAndCost"
+    },
+    "TermAndCost-565": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-399": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-402": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-403": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-412": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-413": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-414": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-415": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-418": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-426": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-427": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-430": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-429": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-435": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-436": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-437": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-438": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-446": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-451": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-449": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-452": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-453": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-450": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-454": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-457": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-462": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-463": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-461": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-464": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-477": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-474": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-478": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-475": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-479": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-476": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-482": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-487": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-486": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-510": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-509": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-544": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-547": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-551": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-555": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-558": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-563": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-562": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-566": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "@PotentialExtractedExprSort-571": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-570": {
+      "type": "TermAndCost"
+    },
+    "@PotentialExtractedExprSort-587": {
+      "type": "@PotentialExtractedExprSort"
+    },
+    "TermAndCost-586": {
+      "type": "TermAndCost"
+    },
+    "Term-404": {
+      "type": "Term"
+    },
+    "i64-2147483648": {
+      "type": "i64"
+    },
+    "i64-3": {
+      "type": "i64"
+    },
+    "i64-5": {
+      "type": "i64"
+    },
+    "i64-12": {
+      "type": "i64"
+    },
+    "i64-14": {
+      "type": "i64"
+    },
+    "@ExprIsResolvedSort-374": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-375": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-376": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-377": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-378": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-379": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-380": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-381": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-382": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-383": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-384": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-385": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-386": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-387": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-388": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-389": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-390": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-391": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-392": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-393": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-394": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-395": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-396": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-542": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@ExprIsResolvedSort-543": {
+      "type": "@ExprIsResolvedSort"
+    },
+    "@BodyContainsExprSort-240": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-241": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-242": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-268": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-269": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-270": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-296": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-297": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-298": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-299": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-300": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-324": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-325": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-326": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-327": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-328": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-329": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-330": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-331": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-332": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-346": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-347": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-348": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-349": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-350": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-357": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-358": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-359": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-360": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-516": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@BodyContainsExprSort-517": {
+      "type": "@BodyContainsExprSort"
+    },
+    "@ExprIsPureSort-243": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-244": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-245": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-246": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-271": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-272": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-273": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-274": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-275": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-276": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-301": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-302": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-303": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-335": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-336": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-353": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-361": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-575": {
+      "type": "@ExprIsPureSort"
+    },
+    "@ExprIsPureSort-578": {
+      "type": "@ExprIsPureSort"
+    },
+    "@BinaryOpIsPureSort-89": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-90": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-91": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-92": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-93": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-94": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-95": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-96": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-97": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-98": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-99": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-101": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-103": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-104": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-105": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-106": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-107": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-108": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-109": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-110": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-111": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-112": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-113": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-114": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-115": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-116": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-117": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@BinaryOpIsPureSort-118": {
+      "type": "@BinaryOpIsPureSort"
+    },
+    "@UnaryOpIsPureSort-120": {
+      "type": "@UnaryOpIsPureSort"
+    },
+    "@UnaryOpIsPureSort-122": {
+      "type": "@UnaryOpIsPureSort"
+    },
+    "@UnaryOpIsPureSort-124": {
+      "type": "@UnaryOpIsPureSort"
+    },
+    "@TernaryOpIsPureSort-88": {
+      "type": "@TernaryOpIsPureSort"
+    },
+    "@ContextOfSort-247": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-248": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-249": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-277": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-278": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-279": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-280": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-281": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-282": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-304": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-305": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-306": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-307": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-308": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-309": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-310": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-311": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-312": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-339": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-340": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-341": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-342": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-576": {
+      "type": "@ContextOfSort"
+    },
+    "@ContextOfSort-577": {
+      "type": "@ContextOfSort"
+    },
+    "i64-15": {
+      "type": "i64"
+    },
+    "Bound-489": {
+      "type": "Bound"
+    },
+    "@AccumBopSort-125": {
+      "type": "@AccumBopSort"
+    },
+    "@AccumBopSort-126": {
+      "type": "@AccumBopSort"
+    },
+    "@AccumBopSort-127": {
+      "type": "@AccumBopSort"
+    },
+    "@ExtractedExprCacheSort-490": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-491": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-492": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-493": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-494": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-495": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-496": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-497": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-498": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-499": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-500": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-501": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-502": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-503": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-504": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-505": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-506": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-507": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-579": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-580": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-581": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-582": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-583": {
+      "type": "@ExtractedExprCacheSort"
+    },
+    "@ExtractedExprCacheSort-584": {
+      "type": "@ExtractedExprCacheSort"
+    }
+  }
+}

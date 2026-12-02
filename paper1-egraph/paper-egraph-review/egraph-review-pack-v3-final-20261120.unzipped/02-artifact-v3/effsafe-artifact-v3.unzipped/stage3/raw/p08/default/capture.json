@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "incomplete_files": [],
+  "snapshots": [
+    {
+      "file": "tiger_egraph_0001.json",
+      "sha256": "4bc305bbb4d2e4b9867e4e5a0b08a08d92d030d866045c7a3200c0711bfc5316"
+    },
+    {
+      "file": "tiger_egraph_0002.json",
+      "sha256": "03233601fc72c38ce64f83c74152028260e9e707a7c701f1a3a478c210f09415"
+    },
+    {
+      "file": "tiger_egraph_0003.json",
+      "sha256": "135b176597b4ac7043ea28a83068b0ba2fda9b2bc452ce94dc81ca2db61c8fc1"
+    }
+  ],
+  "timed_out": false
+}

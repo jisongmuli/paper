@@ -1,0 +1,26 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.85em}
+\pagestyle{empty}
+\begin{document}
+\textbf{Cover letter for The VLDB Journal}
+
+Dear Editors,
+
+Please consider my manuscript, ``Finite Counterexamples for Local Predicate Rewrites in Nested SQL Outer Joins,'' as an original research article for \textit{The VLDB Journal}.
+
+A predicate pushed into the null-supplying side of an outer join can remove an original match and cause a higher join to produce a new null-extended row. The manuscript gives a computable bound on the size of a database needed to distinguish two aligned plans that differ by one local predicate edit. The proof handles arbitrarily deep null-supplying paths under SQL three-valued logic and bag semantics. We sharpen the sufficient bound for right-spine trees. We also exhibit a family whose minimum counterexample grows linearly in the depth in one table and quadratically in total rows. The prototype uses the sharper bounds to prove a depth-three integer rewrite equivalent within a budget that the original search exhausted. We replay reported optimizer faults and compare safe and unsafe nested rewrites against SQLite and VeriEQL.
+
+The work connects query optimization and database theory. It includes concrete reported DuckDB and PostgreSQL faults that exercise the interaction between outer joins, as well as SQLite and TiDB controls. The accompanying artifact contains the proof details, a reference implementation, regression inputs, and scripts for offline replay of the SQL output bags and generated counterexamples.
+
+Thank you for considering the manuscript.
+
+Sincerely,\\
+Yang Li, corresponding author\\
+School of Computer Science\\
+Xi'an University of Posts and Telecommunications\\
+Xi'an, Shaanxi, China\\
+\texttt{li785755@gmail.com}\\
+ORCID: 0009-0008-1301-0917
+\end{document}

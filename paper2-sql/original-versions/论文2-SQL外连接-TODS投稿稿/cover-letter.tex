@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+\pagestyle{empty}
+\begin{document}
+\textbf{Cover letter for ACM Transactions on Database Systems}
+
+Dear Editors,
+
+Please consider \emph{Finite Counterexamples for Local Predicate Rewrites in Nested SQL Outer Joins} as a research article for \emph{ACM Transactions on Database Systems}.
+
+The paper asks whether two aligned SQL plans that differ by one local rewrite return the same bag on every finite database. Removing a match can create a NULL-padded row and change a higher join's behavior. The paper makes three theoretical contributions. First, it gives computable per-table bounds on separating databases at arbitrary depth by preserving the ON witnesses in both plans. Second, it gives families with exact minimum counterexample sizes, including one in which a single edited ON requires exponentially many distinct tuples in one table when left inputs may contain two scans and Boolean key width can grow. Third, it classifies equivalence for the Boolean and signed 64-bit integer fragment as coNP-complete with a fixed cap of at least two tables, and PSPACE-complete with fixed base arity and a variable number of tables.
+
+The evaluation illustrates how the bounds can be used. With the SQL encoding, backend, and time limit held fixed, tighter sufficient bounds let VeriEQL complete two additional equivalence checks among six query pairs. The paper also reports the QED prover comparison and its limits, replays reported optimizer faults, and evaluates a checked SQL entry point. The work connects database theory on query equivalence under SQL bag semantics to rewrite verification.
+
+I am the sole author. I conceived the study, developed the proofs, implemented the software, and wrote the manuscript. I received no funding for this work and declare no competing interests. The manuscript includes a disclosure of AI assistance. I am responsible for verifying and approving the submission.
+
+Thank you for considering the manuscript.
+
+Sincerely,\\
+Yang Li, corresponding author\\
+School of Computer Science\\
+Xi'an University of Posts and Telecommunications\\
+Xi'an, Shaanxi, China\\
+\href{mailto:li785755@gmail.com}{\texttt{li785755@gmail.com}}\\
+ORCID \href{https://orcid.org/0009-0008-1301-0917}{0009-0008-1301-0917}
+\end{document}

@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering\small
+\caption{VeriEQL under two sufficient row bounds and QED on the same pairs}\label{tab:bound-backend}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{VeriEQL, original recurrence} & \multicolumn{2}{c}{VeriEQL, selected bound} & QED\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Pair & Row caps & Result & Row caps & Result & Proof status\\
+\midrule
+DuckDB PR \#25211 & (2,4,10) & NE & (2,2,2) & NE & Unproved\\
+PostgreSQL \texttt{9df8f903} & (2,2,4,4) & NE & (2,2,2,2) & NE & Unproved\\
+DuckDB-derived safe move & (2,4,10) & Timeout & (2,2,2) & E & Proved\\
+Depth 3, one integer, safe & (2,3,10,3) & Timeout & (2,3,5,3) & E & Proved\\
+Depth 3, one integer, unsafe & (2,3,10,3) & NE & (2,3,5,3) & NE & Unproved\\
+Depth 3, two integers, safe & (2,3,10,3) & E & (2,3,5,3) & E & Proved\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Caps follow the plan leaf order. E denotes equivalence and NE denotes a counterexample. Both VeriEQL columns use a 120-second limit. Unproved records that QED returned no equivalence proof.
+\end{table*}

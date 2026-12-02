@@ -1,0 +1,34 @@
+\subsection{Exponential counterexamples with two scans on the left}\label{sec:exponential}
+
+\begin{theorem}[Exponential dependence on nesting depth]\label{thm:exponential}
+For each $d\ge1$ there is an aligned Boolean plan pair with one ON edit, $4d+3$ joins, and join depth $3d+3$. Along its right spine, each left subtree is either a scan or the inner product of two scans. Every counterexample has at least $2^d$ distinct tuples in a designated table. The minimum total number of physical rows is $2^{d+1}+2d^2+5d+2$.
+\end{theorem}
+\begin{proof}
+All base columns are Boolean and declared NOT NULL. For $0\le i\le d$, let $P_i$ have a key of $i$ Boolean columns and one presence column $p_i$. Let $B_i$, for $0\le i<d$, have one Boolean column $b_i$. All tables are distinct. Take $C=P_d$, one of the deepest relations. Form $R_d$ as $P_d$ LEFT JOIN a fresh one-column table $S$. The sole edit is to change this ON from FALSE to TRUE. In either version every $R_d$ row carries $p_d$ from $P_d$. Only version 1 can carry a non-null column from $S$.
+
+For $i=d-1,\ldots,0$, build $R_i$ as $(P_i\times B_i)$ LEFT JOIN $R_{i+1}$. The ON checks that the $P_{i+1}$ key equals the $P_i$ key followed by $b_i$. This is a conjunction of coordinate equalities. A LEFT join without a match pads $p_d$ with NULL. Call a row of $R_i$ \emph{bad} if its $p_d$ is NULL. All these joins ignore the $S$ column. The two versions therefore have the same support after forgetting $S$, by induction from $R_d$, and agree on whether $R_0$ contains a bad row.
+
+Use a new preserved role table $J$ to expose a flag and $2d$ markers. Its roles are Boolean vectors encoding 0 through $2d$. Role 0 matches an $R_0$ row if $p_d$ is NULL or the $S$ column is non-null. Marker role $j=1+2i+b$ matches if the $R_0$ row has $b_i=b$. A filter $p_0$ IS NOT NULL retains exactly the real matches of this join. The two versions have common marker presence because the marker predicates ignore $S$. For the flag presences to differ, $R_0$ must have no bad row and version 1 must have a row carrying a real $S$ tuple.
+
+Route the $2d$ markers through the guards from Theorem~\ref{thm:growing}, using the Boolean role vectors in place of integer labels. Equality with a role is a conjunction of bit tests, and testing for a later role is a disjunction over its listed codes. The guard at $j$ retains a flag if its left table has role 0 and either the incoming flag is present or marker $j$ is absent. Later markers propagate only through matching relay roles. The root uses a fresh preserved table and returns its projected bag exactly when the final flag is absent. Consequently, a distinguishing database must have all incoming markers when tested, all required flag and relay roles, and a difference in the initial flag. In particular, each $B_i$ must contain both bit values.
+
+Pick a row of $P_0$, which exists by the real $R_0$ witness. Its left product pairs it with both bits of $B_0$. Since $R_0$ has no bad row, each pair must have an actual match with the corresponding extended key in $R_1$. Moreover, every $R_1$ row with either key must be good, since every such row joins back to its $R_0$ parent. Inductively, if all reachable rows at level $i$ for a required prefix are good, joining that prefix with both bits requires both child keys, and every child row with either key must be good. Thus $P_i$ must contain every $i$-bit key (Fig.~\ref{fig:prefix-witness}). In particular, $C$ has at least $2^d$ distinct tuples.
+
+\begin{figure}[tbp]
+\centering
+\(\begin{array}{r@{\quad}ccccc}
+P_0 & & & \epsilon & & \\
+    & & \swarrow & & \searrow & \\
+P_1 & & 0 & & 1 & \\
+    & \swarrow & \searrow & & \swarrow & \searrow \\
+P_2 & 00 & 01 & & 10 & 11
+\end{array}\)
+\caption{Required keys at the first three levels. Both values in $B_i$ pair with each reached key $u$ in $P_i$. If $R_{i+1}$ lacks either $u0$ or $u1$, a NULL-padded row propagates up the matching prefix chain. A counterexample therefore contains all $2^d$ keys in $P_d$.}
+\label{fig:prefix-witness}
+\end{figure}
+
+For a witness, put one tuple per key in every $P_i$, both bits in every $B_i$, one tuple in $S$ and in the final preserved table, and exactly the required roles in $J$ and each guard. There are no bad rows, all markers are present when needed, and the initial flag is absent in version 0 and present in version 1. These inputs use the minimum required number of rows in every table. The $P_i$ contribute $2^{d+1}-1$ rows, the $B_i$ contribute $2d$, $J$ contributes $2d+1$, and the guards contribute $\sum_{j=1}^{2d}(1+2d-j)$. The final table and $S$ contribute one row each, giving the stated total. There are $d$ inner products, $d$ corresponding LEFT joins, the edited join, one join for $J$, $2d$ guards and the final join. The deepest path crosses $3d+3$ joins.
+\qed
+\end{proof}
+
+The construction has polynomial description size in $d$, including the Boolean role tests. The key of $C$ has $d$ columns, so the base arity grows with depth in this Boolean family. The artifact checks the complete witnesses and all of their single-row deletions for $d=1,\ldots,6$. It also enumerates every subinstance of $C$ at the first three depths. This gives an exponential lower bound in join depth for the stated family of trees. For strict right spines with scan left children, the linear lower bound of Theorem~\ref{thm:growing} and the exponential sufficient bound of Sect.~\ref{sec:scan-left} remain distinct.

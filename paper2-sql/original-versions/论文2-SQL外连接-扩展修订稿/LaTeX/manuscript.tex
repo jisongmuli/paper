@@ -1,0 +1,488 @@
+\documentclass[3p]{elsarticle}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{algorithm,fancyvrb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Finite Counterexamples for Verifying SQL Join Rewrites},
+  pdfauthor={Yang Li}
+}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\emergencystretch}{1.5em}
+\biboptions{sort&compress}
+
+\newcommand{\src}{\mathcal O}
+\newcommand{\leaf}{\operatorname{leaves}}
+\newcommand{\leftouterjoin}{\mathsf{LJ}}
+\newcommand{\sql}[1]{\texttt{#1}}
+\newcommand{\proofstep}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\diagramcredit}{ The \LaTeX{} layout was drafted with OpenAI Codex (GPT-6 family; exact draft build unrecorded).}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\begin{document}
+\begin{frontmatter}
+\title{Finite Counterexamples for Verifying SQL Join Rewrites}
+\author[aff]{Yang Li\corref{cor}}
+\ead{li785755@gmail.com}
+\ead[url]{https://orcid.org/0009-0008-1301-0917}
+\cortext[cor]{Corresponding author}
+\affiliation[aff]{
+  organization={School of Computer Science, Xi'an University of Posts and Telecommunications},
+  addressline={Weiguo Road, Chang'an District},
+  city={Xi'an},
+  postcode={710121},
+  state={Shaanxi},
+  country={China}
+}
+
+\begin{abstract}
+How much data is enough to verify a SQL join rewrite? Testing finitely many databases can find an error, but certifying a rewrite this way requires a bound on the size of a distinguishing database. We give computable per-table bounds for queries in which each base table occurs once and the two plans have a common join tree, possibly after normalization of inner joins and guarded reassociation of left joins. The proof keeps the matching rows that prevent an outer join from creating a new NULL-extended row when data is removed. It also bounds the duplicates needed to expose a difference after projection. On a right-nested chain of depth $h$ with one scan on the left at each step, $2^h$ distinct tuples per table suffice. When two scans may be joined on the left and Boolean key width may grow, a single change to a join condition can force exponentially many distinct tuples in one table of every counterexample. Over Booleans and signed 64-bit integers, equivalence is coNP-complete under a fixed table-count cap of at least two and PSPACE-complete with fixed base-table arity and an unrestricted table count. The prototype accepts SQL, aligns the join orders in a reported PostgreSQL failure, and finds a counterexample that can be replayed on the input queries. On six fixed VeriEQL encodings, substituting tighter sufficient bounds yields two more equivalence proofs within the same time limit.
+\end{abstract}
+\begin{keyword}
+SQL equivalence \sep Outer joins \sep Query optimization \sep Bag semantics \sep Counterexamples
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+Database systems execute a SQL query by choosing a plan, a tree of operations such as scanning a table, filtering rows, and joining two inputs. An optimizer can move a filter closer to a scan to reduce the amount of data processed by later operations. It can also change the order of the joins. A correct rewrite must preserve the output for every database allowed by the schema. An output with two copies of a row differs from an output with one copy. Such a collection of rows, with each row counted as many times as it occurs, is a \emph{bag}.
+
+An inner join emits a row for each matching pair. A \sql{LEFT JOIN} also keeps each left row with no match, filling the right columns with NULL. A condition in \sql{ON} determines which pairs match. A filter in \sql{WHERE} acts on rows after the join. Both keep only TRUE. A comparison such as \sql{NULL <> 1} yields UNKNOWN, while \sql{IS NULL} is TRUE on a NULL value.
+
+\paragraph{A rewrite that changes the result}
+Take tables \sql{a(x)}, \sql{p(y)}, and \sql{q(z)} containing the single rows $0$, $1$, and $0$, respectively. The query on the left is a small instance of the pattern reported in DuckDB. The proposed rewrite on the right moves the NULL test into the nested input \cite{duckcase}. \ref{app:duckdb-sql} gives both queries with the input data.
+
+\noindent\begin{minipage}[t]{.48\linewidth}
+\textbf{Filter after the upper join}
+\begin{Verbatim}[fontsize=\small]
+SELECT a.x, r.y, r.z
+FROM a LEFT JOIN (
+  SELECT p.y, q.z FROM p
+  LEFT JOIN q ON p.y <> q.z
+) AS r ON a.x <> r.y
+WHERE r.z IS NULL;
+\end{Verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\textbf{Filter inside the right input}
+\begin{Verbatim}[fontsize=\small]
+SELECT a.x, r.y, r.z
+FROM a LEFT JOIN (
+  SELECT p.y, q.z FROM p
+  LEFT JOIN q ON p.y <> q.z
+  WHERE q.z IS NULL
+) AS r ON a.x <> r.y;
+\end{Verbatim}
+\end{minipage}
+
+\smallskip
+On the left, the lower join yields $(1,0)$ and the upper join matches it with $a.x=0$. The final filter discards the resulting row because its $z$ value is $0$. On the right, the filter removes $(1,0)$ before the upper join can use it. The upper join now has no match and emits $(0,\mathrm{NULL},\mathrm{NULL})$. If the lower \sql{ON} condition is changed to \sql{q.z IS NULL} in both plans, every row of the nested input already passes the filter and the same movement is safe. The legality of the move therefore depends on the entire nested input.
+
+\paragraph{The verification problem}
+Given two SQL plans with the same base tables and the same output expressions, how large a database must a verifier consider to distinguish their result bags if they ever differ? A \emph{finite counterexample bound} gives a number of rows for each table. If a verifier checks all inputs up to those bounds over a sufficient set of scalar values, it can certify equivalence or return a database on which the queries disagree. Our input databases respect the declared scalar types and \sql{NOT NULL} constraints. We study plans that scan each base table once and use inner joins, left joins, and deterministic predicates. The two plans either share a join tree or can be put into the same shape using the checked reorderings in Sect.~\ref{sec:alignment}. The problem covers changes to join conditions and join types as well as movements of filters.
+
+To prove a bound, start with a database on which the plans disagree and ask which input rows can be deleted. Deleting a matching row can cause a left join to pad, and the padded row may match a join higher in the plan. We keep the base rows that produced the observed difference and the matches needed to prevent such new padding in either plan. Section~\ref{sec:model} formalizes a row's \emph{source} as the choice of base rows and padding that produced it.
+
+We give three results.
+\begin{itemize}
+\item We give computable bounds at arbitrary depth and show how to transfer them to differently ordered input plans by normalizing inner joins and checking when two left joins can be regrouped. For a chain that descends through $h$ right inputs with one scan on the left at each step, at most $2^h$ distinct tuples suffice at the deepest table.
+\item We construct two families with exact minimum counterexample sizes. With one scan on the left at each step, a counterexample can require linearly many different rows in one table and quadratically many rows overall. With up to two joined scans on the left and increasing Boolean key width, the number of distinct rows required in one table can grow exponentially in join depth.
+\item Over Booleans and signed 64-bit integers, equivalence is coNP-complete under a fixed table-count cap of at least two, and PSPACE-complete under a fixed column-count cap per base table with the table count allowed to grow. Both classifications extend from the aligned single-edit fragment to the inputs admitted by normalization.
+\end{itemize}
+The evaluation checks SQL from reported optimizer faults and measures the effect of substituting tighter bounds into the same VeriEQL encodings. For a PostgreSQL fault in which join reassociation preceded an unsafe filter move, the tool starts with the two different join orders and replays the resulting witness on the supplied SQL.
+
+\section{Model and observable differences}\label{sec:model}
+\begin{definition}[Normalized plans and local edits]\label{def:plans}
+Each base relation appears once in a query. An \emph{aligned} pair shares an ordered tree with the same scan at each leaf and an inner or a left join at each internal node. A right join can be mirrored while preserving column identities. Local filters may be attached to scans or joins. A join predicate sees the columns of its two inputs, and column identities are preserved up to the common deterministic projection that produces the final output. A local edit changes one predicate, moves a predicate between adjacent positions, or performs the associated outer-to-inner simplification. The only schema constraints are column-level \sql{NOT NULL} constraints. Empty tables and duplicate rows are allowed. Section~\ref{sec:alignment} specifies when inputs of different shapes reduce to this model.
+\end{definition}
+
+\begin{definition}[Scalar and bag semantics]\label{def:semantics}
+Scalar terms contain typed columns, constants, comparisons, SQL three-valued Boolean operations, NULL tests, null-safe equality, and \sql{COALESCE}. For each comparison or \sql{COALESCE} expression, the operands have a common scalar type. An untyped NULL literal can be assigned that type. The model has no implicit conversion between scalar types. A join predicate or a selection accepts precisely TRUE. We use exact ordered domains with effective finite representatives for the decision procedure. The model excludes self-joins, non-root value projections that alter column identities under NULL extension, correlation, aggregation, and duplicate elimination. Join reordering is supported through the transformations specified in Sect.~\ref{sec:alignment}.
+
+Let $D$ be a finite legal input database and $Q_i(D)[t]$ the output multiplicity of tuple $t$ in version $i\in\{0,1\}$. Bag equivalence is $Q_0(D)[t]=Q_1(D)[t]$ for every such $D$ and every output tuple $t$. A counterexample is a legal $D$ for which this equality fails.
+\end{definition}
+
+\subsection{Sources and the two forms of join output}
+\begin{definition}[Supports and sources]\label{def:sources}
+Write $T$ for the common ordered tree, $U$ for a subtree, and $\leaf(U)$ for its leaves. The database support $S=(S_A)_A$ records the set of distinct tuples in each table $A$. A source $p$ at $U$ identifies one base value tuple for each participating leaf and has a missing marker $\bot$ at every absent leaf. An actual row containing only NULLs has a source distinct from absence. A source determines its column values. The source set of version $i$ at $U$ on support $S$ is $\src_i(U,S)$.
+\end{definition}
+
+A source has at most one derivation at a fixed tree position. A real join source uniquely determines its two child sources. A padded source determines its left source and has only missing markers on the right. Every output source thus includes at least one real leaf tuple.
+
+For a surviving left source $l$, let $M(l)$ be the bag of right rows satisfying the upper ON and $G(l)$ the subbag accepted by $f$. In the move from the introduction, both filter placements retain the real matches in $G(l)$. If $M(l)$ is empty, both emit a padded row. If $M(l)$ is nonempty but $G(l)$ is empty, the moved filter produces a padded row that the original placement suppresses. When $G(l)$ is nonempty, both plans emit the same local bag of real matches. Joins and selections above the block can still hide or transform a local difference.
+
+\subsection{Fixed support and variable multiplicities}
+For each $a\in S_A$, introduce its independently chosen positive multiplicity $m_{A,a}$. For fixed support, changing these multiplicities changes neither matching nor null extension. The weight of source $p$ is
+\[
+w(p)=\prod_{(A,a)\text{ in }p} m_{A,a}.
+\]
+Matched child weights multiply, a padded source keeps its left weight, and selection keeps or discards each source in full. Distinct sources therefore contribute distinct monomials, each containing at most one variable from any table. The multiplicity of a projected tuple is the sum of the monomials from its sources. We use multiplicity polynomials as in prior work \cite{qed} and bound the supports on which their monomials occur.
+
+\begin{lemma}[Observing a source difference]\label{lem:weights}
+On a fixed support, if the root source sets differ, the two bags differ for a configuration in which every tuple has multiplicity one and at most one tuple per table is increased to two. If the source sets agree, the answers agree for all positive multiplicities on that support.
+\end{lemma}
+\begin{proof}
+\proofstep{Distinct sources.}Choose a source occurring in exactly one plan and its projected tuple. The difference polynomial for that tuple has a nonzero coefficient.
+
+\proofstep{Interpolation.}Holding variables of other tables fixed makes the polynomial affine in a table's variables. The values at the all-ones point and at its unit-coordinate increments determine all the coefficients of this affine function. Apply this interpolation successively to all table groups. If the whole grid vanished, the polynomial would be identically zero.
+
+Conversely equal sources have equal weights and project identically.
+\qedhere
+\end{proof}
+
+The increase is sometimes necessary. Project only the left value in $A\mathbin{\text{ LEFT JOIN }}B$, and replace ON TRUE by ON FALSE. With at most one physical row per table the projection agrees. Two copies of a right-side tuple give two results in the first plan and one in the second.
+
+Consequently any deterministic projection shared by both plans gives the same universal equivalence judgment in this fragment. A concrete database may still require adjusting its multiplicities to reveal the difference.
+
+\section{A finite bound at arbitrary depth}\label{sec:proof}
+To obtain a small distinguishing database, start with a source that appears in just one plan. Keeping only the tuples that produced that source can create a new source in the other plan. For example, deleting the last ON match at a lower join can produce a padded row that matches at a higher join. The construction in Fig.~\ref{fig:restriction} retains witnesses for the original ON matches wherever needed. It keeps the chosen source present in one plan and absent from the other.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(222,66)
+\put(111,56){\makebox(0,0){\fbox{\strut $U$ (two versions)}}}
+\put(56,20){\rule{.45pt}{17pt}}
+\put(166,20){\rule{.45pt}{17pt}}
+\put(56,37){\rule{110pt}{.45pt}}
+\put(111,37){\rule{.45pt}{11pt}}
+\put(56,11){\makebox(0,0){\fbox{\strut $L$: preserved}}}
+\put(166,11){\makebox(0,0){\fbox{\strut $R$: null-supplying}}}
+\end{picture}
+\par\smallskip
+\begin{minipage}[t]{.44\linewidth}\raggedright
+\textbf{1. Restrict $L$.} Keep the left parts of requested sources in each version.
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\raggedright
+\textbf{2. Restrict $R$.} Keep requested right parts and one original ON match for each retained left source that had a match in its LEFT version.
+\end{minipage}
+\caption{Synchronized restriction at a join node. For each LEFT version, the original ON test determines which witnesses to request before any output selection. After both restrictions, a retained left source pads exactly when it padded before.\diagramcredit}
+\label{fig:restriction}
+\end{figure}
+
+\begin{lemma}[Simultaneous support restriction]\label{lem:restrict}
+Fix a support $S$ and requested source sets $H_i\subseteq\src_i(T,S)$ with $|H_0|+|H_1|\le k$. There is an $S'\subseteq S$ such that, for both $i$,
+\[
+H_i\subseteq\src_i(T,S')\subseteq\src_i(T,S).
+\]
+Each leaf $A$ contains at most $b_A(T,k)$ tuples under $S'$. The vector $b(T,0)$ is zero. For $k>0$, a leaf receives $k$. At a join with children $L,R$, let $j\in\{0,1,2\}$ count the versions using LEFT and let
+\begin{align*}
+d_L&=\prod_{A\in\leaf(L)}\max(1,b_A(L,k)),\\
+b(T,k)&=b(L,k)\,\Vert\, b(R,k+j d_L),
+\end{align*}
+where $\Vert$ concatenates disjoint leaf vectors.
+\end{lemma}
+\begin{proof}
+\proofstep{Case 1: empty demand.}For empty demand, use empty tables. Neither plan can produce a row from an entirely empty tree.
+
+\proofstep{Case 2: leaf.}For a leaf with nonempty demand, keep the union of the specified tuples. Leaf selections preserve the two inclusions.
+
+\proofstep{Case 3: join.}At a join, project each requested source to its left component and recursively restrict $L$. Initially request the true right components of all requested matched sources.
+
+Add the following requests for each version using LEFT. For each left source in the newly restricted left subtree, inspect the version's \emph{original} right source set. If some right source satisfies ON with that left source, add one such right source to that version's requests. Check ON before applying the join's output selection. Even a matching row removed by that selection prevents null extension.
+
+\proofstep{Right demand bound.}The number of sources in the restricted left subtree of each version is at most $d_L$. Indeed, at a scan the product bound holds, at a selection the count can decrease, and per left source a join contributes at most $\max(1,r)$ sources when the right child has $r$ sources. Thus the right request count is at most $k+j d_L$.
+
+Apply the induction hypothesis to the right with these requests. The two child restrictions use disjoint base relations, so they can be combined and neither changes the other child's sources. The bound is monotone in its request count by structural induction, so it also applies if fewer than $k$ sources were requested.
+
+\proofstep{Matched outputs.}Real outputs from the restriction use original child sources and preserve the ON and output-selection truth values. Requested real outputs retain both components.
+
+\proofstep{Padded outputs.}For a surviving left source with a former ON match, the retained witness prevents padding. If it had no former match, the restricted right set, a subset of the original, provides none. Hence no new padded source appears, and a requested padded source remains present with its original selection truth value.
+\qedhere
+\end{proof}
+
+\begin{theorem}[Finite counterexample]\label{thm:finite}
+If a pair in Sect.~\ref{sec:model} is inequivalent, there exists a counterexample with at most $b_A(T,1)$ distinct tuples and $b_A(T,1)+1$ physical rows in each table $A$.
+\end{theorem}
+\begin{proof}
+A difference on any finite bag database implies a root source difference on its support by Lemma~\ref{lem:weights}. Prescribe such a source on its producing side and leave the other demand empty. By Lemma~\ref{lem:restrict}, it remains present on that side and absent on the other. Apply Lemma~\ref{lem:weights} to the restricted support.
+\qedhere
+\end{proof}
+
+The recurrence uses the actual tree and is finite for all finite depths. For example, in a right spine of LEFT joins with one table per left child, the quoted bound multiplies the request count by three at each right step if both versions use LEFT. The bound can therefore be loose. It supplies a stopping point for exhaustive search rather than an efficiency guarantee. The proof also handles a fixed sibling subtree containing nested outer joins, since a match requested of that subtree may itself involve a padded source.
+
+\input{scan-left.tex}
+\input{scan-budget-figure.tex}
+\input{aligned-plans.tex}
+
+\section{Tighter shallow bounds and examples}\label{sec:shallow}
+If the path from a block to the root enters an enclosing LEFT only on its preserved side, a root difference identifies a differing source of the block. Common ancestors above the block keep it according to its fixed columns, its partners, and matching against their fixed right siblings. A single given source in any common subtree can be uniquely reproduced by retaining its contributing base tuples and emptying the unused leaves. Induction over that subtree proves this fact: a real match has both child sources; a padded match has an empty right subtree in the restricted input.
+
+\begin{proposition}[One local join]\label{prop:one}
+If the edit is in one join block or its adjacent input or output selection, and the path above the block has the property just stated, at most one distinct tuple per table and one additional physical row in total suffice.
+\end{proposition}
+\begin{proof}
+Choose a root source difference. Retain the tuples of the source and the common context partners.
+
+\proofstep{Case 1: real match.}If the differing block source is a real match, its child sources and all relevant deterministic truth values persist.
+
+\proofstep{Case 2: padding.}If it is padded, retain an opposing version's right match only when that match is what prevents the opposing version from emitting the source. The right subtree is then restricted to that one match source, which must have been rejected by the version that padded. If the difference is due to join type or the output filter, the vacant right subtree suffices.
+
+Common context partners remain unique or their padded side remains empty. With at most one base value per leaf each plan produces at most one root source. If the projected rows initially coincide, duplicate a tuple in a table belonging to exactly one of the two sources.
+\qedhere
+\end{proof}
+
+For $n\ge2$ base tables, the total $n+1$ physical-row bound is tight in the worst case. Add $n-2$ common inner joins on TRUE around the preceding two-table multiplicity example. Each added table must be nonempty to observe the difference, and the first two tables require three physical rows in total.
+
+\begin{proposition}[Two local joins]\label{prop:two}
+Let the block join $L$ with the right subtree $B\text{ LEFT/INNER JOIN }C$, using LEFT at the upper node in at least one version. The block may include local selections. $L,B$ may be arbitrary common subtrees, and $C$ is a common subtree of scans, selections and inner joins. Assume the same path property above this block. At most two distinct tuples per table of $C$ and one per other table suffice. One additional copy per table is sufficient.
+\end{proposition}
+\begin{proof}
+\proofstep{Case 1: real upper match.}When the differing source passes through a real upper match, retain its specified $L,B$ sources. A real inner match directly specifies $C$; for an inner padded source, retain an original opposing match in $C$ when needed to prevent that plan's padding. Restricting a positive $C$ never adds sources. A difference caused solely by a join type or a deterministic filter persists with the right witness empty when that side is unused.
+
+\proofstep{Case 2: upper padding.}For a differing upper padded source, retain its left source. If the other side could pad but for an upper match, keep the $B$ source of one such match and, if real in $C$, its $C$ source. The other side retains the upper match.
+
+In the originally padded version, retaining these tuples cannot add real inner matches, since $C$ is positive and $B$ has just its selected source. It could introduce an inner padded source accepted by the upper ON. In that event, retain one original $C$ match that prevented that inner padding. Adding this second witness from the original $C$ cannot remove the opposing upper match: if that match was padded at the inner join it had no inner match in the original support. This yields the asserted distinct row counts. Use Lemma~\ref{lem:weights} for bag projection.
+\qedhere
+\end{proof}
+
+\subsection{Two distinct tuples can be necessary}
+Take $B.y$ declared NOT NULL and change the inner ON in the following query from $C.z=0$ to $C.z=0\lor C.z=1$.
+\begin{verbatim}
+SELECT a.x
+FROM a LEFT JOIN
+  (SELECT b.y,c.z
+   FROM b LEFT JOIN c ON c.z=0) s
+ON s.z IS NULL OR s.z=1
+WHERE s.y IS NULL
+\end{verbatim}
+For each left row the output contains its value if and only if the upper join pads. When $C$ is empty or has just one distinct value, the upper match existence is the same in both versions. For $z=0$ both versions produce only rejected real matches. For $z=1$ one produces inner padded rows and the other produces real matches that are accepted. For other values both produce inner padded rows when $B$ is present. This holds independently of multiplicities. With both $0$ and $1$ present, a nonempty $B$ and one $A$ row, the first version pads at the upper join and the second does not.
+
+This example extends to arbitrary depth without adding edits. If the current output identifies a preserved NOT NULL integer column $v$, add a new preserved table $N$ with a NOT NULL integer column. Join it to the entire current subtree on $v=4$ and filter the result by $v$ IS NULL. Use $4$ in the preserved tables of the distinguishing instance. For this input, the new root reverses whether the previous root emits a row. For all databases with at most one distinct $C$ value, the equal bag results of the original two-level block remain equal throughout the added context. Thus the two-value requirement persists on arbitrarily long null-supplying paths. The family establishes a lower bound of two, while the structural bound above may be larger.
+
+\begin{figure}[t]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Support of $C$ & $z=0$ & $z=0$ or $z=1$\\
+\midrule
+$\varnothing$ & $0$ & $0$\\
+$\{0\}$ & $1$ & $1$\\
+$\{1\}$ & $0$ & $0$\\
+Any other singleton & $0$ & $0$\\
+\textbf{Both 0 and 1} & \textbf{1} & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+$(1,0)\;\longrightarrow\;(0,1)\;\longrightarrow\;(1,0)\;\longrightarrow\;\cdots$
+\caption{Root row counts for one row each in A and B. The columns label the two inner ON predicates. With both critical values present, each enclosing left join and NULL test reverses the two outputs in the distinguishing database.\diagramcredit}
+\label{fig:two-values}
+\end{figure}
+
+\input{three-values.tex}
+\input{lower-bound-figure.tex}
+\input{linear-lower.tex}
+\input{exponential.tex}
+
+\section{Decision and implementation}\label{sec:algorithm}
+Let $\widehat b_A$ be the distinct-tuple limit selected for table $A$. For each integer type $\tau$, write $c_{A,\tau}$ for the number of columns of that type in $A$ and set
+\[
+W_\tau=\sum_A \widehat b_A c_{A,\tau}.
+\]
+Collect the constants of type $\tau$ from both plans and their common projection. Retain the constants and up to $W_\tau$ ordered representatives in each open interval and tail. Use all values in shorter intervals and honor finite type boundaries. On any support within $\widehat b$, the observed values of each integer type can be injected into its representatives preserving order and fixing the constants. NULL is handled separately. Such an embedding preserves comparisons, three-valued Boolean composition and which operand \sql{COALESCE} selects. It also preserves output equality classes. Finite domains such as Boolean are directly enumerable.
+
+Algorithm~\ref{alg:decide} enumerates support sets over these representatives and compares root sources. It uses the one-join bound when the recognized edit meets Proposition~\ref{prop:one}. In other cases it uses the recurrence with the scan-left refinement in Sect.~\ref{sec:scan-left}. The implemented recognition checks the normalized trees and verifies that any enclosing LEFT is entered on its preserved side. It recognizes a local ON or type change, a change at one selection site, and an identical conjunct moved between a join and an immediate input. The separate routine that restricts a supplied database uses Lemma~\ref{lem:restrict}'s original recursion. Exhausting an optional search budget produces an inconclusive answer.
+
+\begin{algorithm}[t]
+\hrule\vspace{4pt}
+\textbf{Finite support enumeration}\\
+\textbf{Input:} Two normalized plans on tree $T$.\\
+\textbf{Output:} Equivalent or a legal distinguishing bag database.
+\par\smallskip
+\begin{tabular}{@{}r@{\; }l@{}}
+1 & Choose a proved bound vector $\widehat b$. Construct the\\
+  & \quad representative domains using $W_\tau$.\\
+2 & \textbf{for each} legal support $S$ over these domains with\\
+  & \quad $|S_A|\le\widehat b_A$ for every table $A$: \\
+3 & \quad Evaluate $\src_0(T,S)$ and $\src_1(T,S)$.\\
+4 & \quad \textbf{if} the source sets differ: \\
+5 & \qquad \textbf{for each} multiplicity configuration on $S$\\
+  & \qquad \quad (in each table, all ones or one increment): \\
+6 & \qquad \quad \textbf{if} projected bags differ, return the input.\\
+7 & Return \texttt{Equivalent}.\\
+\end{tabular}
+\vspace{4pt}\hrule
+\caption{Decision procedure. Lemma~\ref{lem:weights} guarantees a return on lines 5--6 after line 4 succeeds. The chosen sufficient bound justifies line 7 after exhaustive enumeration.}
+\label{alg:decide}
+\end{algorithm}
+
+Our prototype takes normalized plan objects with globally unique column identifiers. The caller supplies the local-edit premise. The implementation accepts multi-column signed 64-bit integer and Boolean tables, including NOT NULL columns. The reference interpreter evaluates joins over physical rows, and SQLite provides an independent SQL execution path. We compare multisets of positional tuples, including NULL entries.
+
+\subsection{Enumeration cost and tightness}\label{sec:tightness}
+Let $v_A$ count the legal distinct tuples of table $A$ over the constructed representative domains and set $h_A=\min\{v_A,\widehat b_A\}$. The support grid contains
+\[
+\prod_A \sum_{j=0}^{h_A}\binom{v_A}{j}
+\]
+entries. Each entry may require materializing intermediate join sources. Once a source difference is found, the multiplicity grid adds at most $\prod_A(1+|S_A|)$ configurations on that support. These counts bound the search space of this implementation and do not characterize the complexity of the decision problem.
+
+The original recurrence gives $3^h$ for an all-LEFT right spine with scan left children. Sect.~\ref{sec:scan-left} lowers this sufficient bound to $2^h$ and shows tightness for simultaneous source restriction. Theorem~\ref{thm:growing} and Corollary~\ref{cor:total-rows} give a linear lower bound per table and a quadratic lower bound in total physical rows. The single-join bound on total physical rows is tight. For the two-join example, two distinct values in $C$ can be necessary, and three physical $C$ rows suffice. For strict scan-left right spines, the gap between the linear lower bound and exponential upper bound for minimum witnesses remains open. Theorem~\ref{thm:exponential} shows that exponential growth is unavoidable if the left subtree can contain two scans.
+
+\input{complexity.tex}
+\input{complexity-unbounded.tex}
+
+\input{alignment.tex}
+
+\section{Evaluation}\label{sec:evaluation}
+OpenAI Codex assisted in preparing the verification and replay code and checking the proof and case derivations. The reported measurements and verdicts come from the saved tool runs and executable checks described below.
+\subsection{Sampling and eligibility}\label{sec:sampling}
+To give each system equal representation, we selected four mainline commits each from DuckDB, TiDB, SQLite, and PostgreSQL between 2018-01-01 and 2026-11-21 (UTC). For each project we queried GitHub with the five term pairs in the artifact and kept the first 30 hits per query by descending committer date. After deduplicating by SHA, we ranked commits by UTC commit time, breaking ties by SHA. We screened titles for a join term and a predicate, simplification, or correctness term. We excluded merge-only, revert-only, documentation-only, and test-only changes, previously studied incidents, and duplicate backports. We confirmed the cases against the projects' own reports or patches.
+
+The initial screen left unfilled places for SQLite and PostgreSQL. We kept the existing selections and used six additional query pairs and a broader title vocabulary to fill the remaining places. In the resulting ranking, we passed over duplicates and feature changes with no defect to repair. The artifact records the queries, responses, retries, title patterns, and eligibility labels for the 16 selected commits. The archived responses allow the sample to be reconstructed as the search index changes.
+
+A case was complete if the project supplied an input, a query, and an expected result bag, and we could identify and replay the erroneous transformation in SQL. To qualify for a logical comparison, the case also had to fit a single edit on a common aligned tree and projection. We kept all 16 selections in the sample, including those with insufficient evidence. Eight were complete and three qualified for logical comparison. The complete cases include a TiDB executor defect with a SQL analogue. The original change occurred inside a physical index-merge operator, which places it outside the logical comparison. We use two additional TiDB reports from the same fix family as supplemental logical inputs.
+
+Table~\ref{tab:postgres-selection} in \ref{app:postgres-rank} gives the ranking reconstructed from the stored responses. We defined the supplemental rule before collecting candidate patches. We began examining the SQL for \texttt{9df8f903eb67} before the final search retry, then confirmed its fourth selected position using the updated ranking and archived case list. The chronology limits the independence of case inspection from the final search. The fixed allocations support case analysis, and the counts describe this sample.
+
+\subsection{Reported optimizer faults}\label{sec:real-eval}
+Table~\ref{tab:cases} gives the row counts on the reported inputs. In the tables, DuckDB PR \#25211 identifies the fix for issue \#24540 \cite{duckcase}. \ref{app:duckdb-sql} gives the normalized SQL pair and a distinguishing database for that case. The artifact includes the full positional bags with values, NULLs, and frequencies.
+
+\begin{table}[t]
+\centering
+\caption{Upstream-input row counts under original and bad edits}\label{tab:cases}
+\begin{tabular}{lrr}
+\toprule
+Case & Original & Bad edit\\
+\midrule
+DuckDB PR \#25211 & 1 & 3\\
+PostgreSQL \texttt{9df8f903} & 0 & 4\\
+SQLite \texttt{38d319c1} & 2 & 0\\
+TiDB \#59162 & 1 & 0\\
+TiDB \#66825 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Historical DuckDB replay} We replayed the fault with Windows x64 CPython 3.12 wheel \texttt{1.6.0.dev365}, engine \texttt{v2.0.0-alpha38615}, source \texttt{16980de6d3}. Table~\ref{tab:duck-replay} gives the configurations and counts. The archive includes the wheel, input SQL, output bags, and default plan. In the default plan, an anti join on the right of the outer join synthesizes a NULL column. The inner condition cannot be TRUE when the tested right column is NULL, so the anti join and padding have the effect of pushing the \sql{IS NULL} filter into the right input. Every configuration emits $(\mathrm{NULL},\mathrm{NULL},\mathrm{NULL})$. The default plan also emits rows with left values 1 and 2.
+
+\begin{table}[t]
+\caption{Historical replay of DuckDB PR \#25211 by optimizer setting}\label{tab:duck-replay}
+\footnotesize\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Configuration & Rows\\
+\midrule
+Default (fresh connection) & 3\\
+\shortstack[l]{\sql{SET disabled\_optimizers =}\\\sql{'outer\_join\_simplification'}} & 1\\
+\sql{PRAGMA disable\_optimizer} & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A safe control keeps the same upper ON and filter and uses \sql{q.z IS NULL} in the lower ON of both plans. Every lower match and every lower padded row now has a NULL in $z$, so the two filter placements preserve the same bags on every legal input. The upper predicates and their truth values on padding cannot distinguish this control from the reported faulty rewrite. The right subtree determines whether the critical match configuration can arise.
+
+For PostgreSQL, the maintainer's plan uses a valid reassociation first. The two ON clauses test the same non-null TRUE condition on the middle table. Each passing middle row pairs with the same right rows, or pads if their table is empty. If there is no passing middle row, the left-associated plan first pads the middle row and then its right, while the right-associated plan pads both together. The upper filter's movement is evaluated on the resulting shared tree. On the upstream database, it creates four copies of the projected Boolean value TRUE. The SQLite and TiDB cases test erroneous outer-to-inner simplification under three-valued predicates and can be diagnosed by correct null-rejection reasoning \cite{sqlitecase,tidbcase}.
+
+An exhaustive check over nullable Boolean bags with at most two rows per table evaluated 10,000 PostgreSQL inputs. The two equivalent tree shapes agreed on each input, and 1,620 inputs distinguished the aligned original from the erroneous predicate movement.
+
+We compressed each of the five known witnesses and also found a new witness for each by exhaustive enumeration from the theorem bounds. We replayed all ten databases using SQLite. We did not run historical builds of PostgreSQL, SQLite, or TiDB for these replays. The study tests applicability to these issues and the correctness of their witness outputs. Its selection procedure does not estimate a population rate.
+
+\subsection{Controlled comparisons}
+The physical-row interpreter and SQLite agreed on both output bags for all 40 query-pair inputs. We added the source evaluator for a further 157 fixed or seeded plan/database pairs. Before comparing output bags, the restriction replay checked the per-table bounds, both source inclusions, and the requested sources. All three evaluators agreed, and SQLite confirmed each of the 28 compressed witnesses. The cases cover two to five levels, nullable base tuples, mirrored right joins, and an ON witness that later fails the post-join selection.
+
+On 150 seeded perturbations of the five upstream inputs, the implementations agree, and all 73 compressed witnesses replay. The decision also completes on 36 small seeded local edits, returning seven equivalence results and twenty-nine inequivalence results. Independent SQLite enumeration over a smaller grid finds a witness for each of the twenty-nine inequivalences, and finds none for the seven equivalences. The conclusions of the decision on exhaustively searched representative domains use the theorem. These empirical counts describe the artifact inputs and offer no worst-case running-time guarantee.
+
+Two Boolean examples place the single edit below two null-supplying edges. The decision proves equivalence for the first, which also agrees on all 4,096 databases in the separate SQLite multiplicity grid. For the second, both searches find a database with two distinct values in the deepest table.
+
+\subsection{Runtime}\label{sec:runtime}
+We collected timings sequentially on an AMD Ryzen 7 9700X (8 cores and 16 hardware threads), with 15.15\,GiB of OS-reported memory, Windows 11 build 26300.9974, CPython 3.14.2, and SQLite 3.50.4. For each reported query pair, we timed construction of the representative domains, enumeration of sources, and generation of the first witness. For each of 30 seeded perturbations per case, we timed evaluation on the supplied database and any ensuing restriction and witness generation. Each operation had one warm-up call and nine calls timed with a monotonic wall clock. We validated the results in SQLite outside the timed interval. The artifact contains all 155 sets of raw samples.
+
+\input{timing-table.tex}
+
+\subsection{Bounded verification with VeriEQL}\label{sec:verieql}
+We ran VeriEQL revision \texttt{493cbb8} under CPython 3.12.2 with Z3 4.13.4 and a wall-time limit of 120\,s per process. At each bound $k\in\{1,2\}$, the adapter allocates $k$ symbolic rows per base table and uses a Boolean presence column to select the active rows before query evaluation. This represents every table size from zero through $k$ and permits duplicates. The encoding preserves Boolean payloads and NOT NULL constraints. The integer comparison uses VeriEQL's 32-bit domain, a subset of the prototype's 64-bit integer domain.
+
+\input{verieql-table.tex}
+
+For the five reported cases, the decision procedure produced a SQLite-confirmed witness within both bounds, so the bounded comparison expects inequivalence. For the three Boolean controls we exhaustively enumerated SQLite bags within each bound. All 16 final bounded verdicts agree with these separate checks, and all 12 VeriEQL witness databases also separate the original normalized queries in SQLite. At $k=1$, the two-values and bag-duplicate controls agree in the bounded domain while the universal decision is inequivalence. Both tools report inequivalence when $k=2$ admits the necessary witnesses.
+
+The direct encoding of TiDB \#59162 failed at both bounds with an unknown temporary column in VeriEQL's predicate parser. The successful rerun used the truth-equivalent Boolean expression $x\text{ IS NOT NULL}\land x=0$ for its WHERE predicate. Indeed, the comparison with SQL NULL always yields UNKNOWN, so the original null-safe comparison with FALSE accepts precisely $x=0$. We retained the failed attempts and replayed the successful models on the unchanged normalized plans.
+
+\paragraph{EquiTrace and the Calcite guard} We analyzed the published EquiTrace algorithm and separately ran the Calcite 1.38.0 filter-placement guard on the DuckDB case. Section~\ref{sec:related} describes what the published algorithm checks. A runnable EquiTrace implementation was not available.
+
+\input{deep-evaluation.tex}
+\input{solver-ablation.tex}
+\input{frontend-evaluation.tex}
+\input{alignment-evaluation.tex}
+
+\section{Related work and boundaries}\label{sec:related}
+Galindo-Legaria and Rosenthal give identities for simplifying and reordering outer joins \cite{galindo}, including the kind of reassociation used in the PostgreSQL optimizer \cite{pgidentities}. Such an identity certifies the transformation under its guard. We use it to align the inputs so that a finite search can decide the equivalence question that remains. Larson and Zhou use an outer-join normal form for view matching under bag semantics \cite{larson}. Database weak equivalence in the work of You et al. concerns agreement on a given instance \cite{weak}. Our question ranges over all finite legal databases and admits changes to the join predicates.
+
+Chaudhuri and Vardi analyze equivalence for conjunctive queries with bag multiplicities \cite{cvar}. HoTTSQL supplies a mechanized denotational semantics for reasoning about SQL rewrites, and Cosette combines proof search with counterexample search \cite{hottsql,cosette}. The U-semiring work gives an algebraic basis for deciding equivalence of further SQL fragments and for reasoning with integrity constraints \cite{udp}. These results motivate the use of multiplicity expressions. The bound here addresses a separate order-sensitive step, retaining the ON matches whose absence decides whether NULL extension occurs.
+
+SPES searches symbolically for a bijection of output tuples that preserves bag multiplicities \cite{spes}. WeTune enumerates candidate rewrite templates and uses symbolic verifiers to establish rule correctness \cite{wetune}. These approaches address proof and rule discovery. A computable finite witness bound enables an exhaustive bounded verifier to prove equivalence in the fragment studied here, as in Sect.~\ref{sec:backend}.
+
+QED provides SQL bag semantics, three-valued scalar treatment and an implementation that accepts outer joins. Its complete fragment in Definition 1 uses table, values, filter, projection, product join and union. These operators are monotone in table bags when scalar predicates are independent of the database. The left-join query with a NULL-accepting filter can fail monotonicity: for example, with a NOT NULL right column, adding a right row under ON TRUE can remove the output of a filter testing that column for NULL. The more general representation in QED can express this dependence with a relational zero test. The complete normal form's body does not contain table variables, so the completeness theorem does not by itself supply the present bound for nested outer joins \cite{qed}.
+
+EquiTrace builds replayable proof traces from admitted rules and a common logical witness. Its proof model returns UNKNOWN if no common witness is found. On the DuckDB example, Calcite's filter-placement guard finds that the filter accepts null extension, and the LEFT join disallows pushing it from above into its right input. EquiTrace's published algorithm provides no corresponding per-table counterexample bound \cite{equitrace}.
+
+VeriEQL supplies bounded counterexample search for richer SQL \cite{verieql}. A faithful bounded encoding can use a proven sufficient row bound for this fragment. Cohen's small counterexamples concern conjunctive queries mixing set and bag semantics \cite{cohen}. Guarded-negation query results give decidability in a different set-based language \cite{guarded}. Our row bounds concern synchronized restriction on a fixed join tree and its projection under bag semantics.
+
+MagicPush establishes operator-level small-model preconditions for filter pushdown, including left outer joins, and checks candidates along a pipeline. Pusharoo derives input filters and residuals for stateful folds under a relative completeness condition. These results address verification and synthesis of pushdown. Our bounds concern the two supplied SQL plans together and cover local ON replacements and join-type simplifications as well as filter movement \cite{magicpush,pusharoo}.
+
+Nested optional matching also yields PSPACE-completeness for SPARQL pattern evaluation, even in the OPTIONAL-only fragment \cite{sparql,optional}. Those results test a candidate mapping on a supplied graph. The reduction in Theorem~\ref{thm:pspace} instead uses availability markers to control the choice of input database in an equivalence test and keeps the two SQL trees aligned through a single ON edit.
+
+\section{Conclusion}
+Finite counterexample bounds tell a verifier how much data is enough to decide whether a rewrite is valid. For the join fragment studied here, we obtain these bounds by retaining the matches that control NULL extension. Checked normalization extends the guarantee to input plans whose join orders differ, including a reported PostgreSQL case. The resulting witness can be replayed on the original queries.
+
+The witness families show why the size of that search depends on query structure. A single change to a join condition may require exponentially many distinct tuples when left subtrees can join two scans and Boolean keys grow with depth. For right-nested trees with just one scan on the left at each step, the gap between the linear lower bound and the exponential sufficient bound remains open. The two complexity classifications distinguish a fixed table count from fixed base-table arity. The exact combined complexity with both parameters variable remains open.
+
+A proof engine such as QED can often establish equivalence directly. Per-table bounds give a bounded solver a complementary guarantee. If it completes the search at a sufficient bound, it either establishes equivalence or returns a concrete distinguishing database. The practical effect of this guarantee depends on how tightly the bound matches the query and how often the input plans can be aligned.
+
+\section*{Data and code availability}
+The reproducibility package contains finite input databases, source links, reproduction scripts, and result manifests. The case inputs originate in the cited public records.
+
+\section*{Funding}
+The author received no funding for this work.
+
+\section*{Declaration of competing interests}
+The author declares no competing interests.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Yang Li:} Conceptualization, Methodology, Formal analysis, Software, Writing -- original draft.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+OpenAI Codex (OpenAI, GPT-6 family) was used to assist with proof development, software implementation, case verification, manuscript preparation, and drafting the \LaTeX{} explanatory diagrams. A separate model conversation reviewed the earlier proof and evidence. Google Antigravity (Gemini 4 Neon, High) was used to comment on the proposed normalization and the introductory exposition. The exact model builds for the earlier drafts were not recorded. The author is responsible for reviewing and editing the content, approving the final submission, and taking responsibility for the published article.
+
+\bibliographystyle{elsarticle-num}
+
+\bibliography{references}
+
+\clearpage
+\appendix
+\counterwithin*{table}{section}
+\counterwithin*{figure}{section}
+\section{PostgreSQL candidate selection}\label{app:postgres-rank}
+
+Table~\ref{tab:postgres-selection} gives the screened candidates and their dispositions. The stored responses and the original selection record are available in the artifact.
+
+\begin{table*}[!htbp]
+\caption{PostgreSQL candidates in supplementary rank order and their dispositions}\label{tab:postgres-selection}
+\centering
+\begin{tabularx}{\textwidth}{@{}rlcX@{}}
+\toprule
+Rank & Commit & Slot & Reason and case classification\\
+\midrule
+1 & \texttt{ad4b80b6f49b} & 1 & Fixes an obsolete qualification; no erroneous output bag was recovered.\\
+2 & \texttt{02119d6c87e2} & Skip & Adds an antijoin optimization for a whole-row NULL test; no defect supplied.\\
+3 & \texttt{a812cf647a82} & Skip & Extends antijoin eligibility to strict qualifications in the right subtree; no defect supplied.\\
+4 & \texttt{4721430f199f} & 2 & Tightens nulling-relation checks; no erroneous output bag was recovered.\\
+5 & \texttt{991a3df227e9} & 3 & Fixes qualification applicability; its regression emphasizes plans and lies outside the fragment.\\
+6 & \texttt{9df8f903eb67} & 4 & Wrong-results fix with a replayable single predicate move after alignment; complete and eligible.\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Normalized SQL for a DuckDB rewrite}\label{app:duckdb-sql}
+The pair below is the normalized DuckDB case from Section~\ref{sec:real-eval}. It shows the predicate movement associated with issue~\#24540 and PR~\#25211. With the listed database, the original query returns an empty bag. The moved filter yields one copy of $(0,\mathrm{NULL},\mathrm{NULL})$. The inner real match originally prevents padding at the outer join. Moving the filter excludes that match before the outer join, so the outer join emits a padded row.
+
+\VerbatimInput[fontsize=\small]{duckdb-case.sql}
+\end{document}

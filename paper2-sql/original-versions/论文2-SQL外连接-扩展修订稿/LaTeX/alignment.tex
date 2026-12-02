@@ -1,0 +1,51 @@
+\section{Verifying rewrites across different join orders}\label{sec:alignment}
+
+A query optimizer may first reorder joins and then move a filter. The two input trees can therefore differ even when the correctness question turns on a single remaining edit. We use bag-preserving transformations to put the inputs into the same tree shape before computing a cutoff. The transformations themselves are established join identities \cite{galindo,pgidentities}. The result here transfers the finite counterexample bound, and both possible verification outcomes, back to the input queries.
+
+In this section, a row is a map from resolved column names to values. Reordering inputs preserves those names and the positions in the final SELECT list. Leaves identify distinct base tables, and each subtree has at least one leaf. Predicates are total, deterministic functions of the columns of their inputs. A subplan may already contain outer joins or local filters.
+
+\paragraph{Inner-join regions} Treat each maximal connected group of inner joins as a Cartesian product of its boundary subplans, followed by a conjunction of the group's ON predicates and output filters. The boundary stops at scans and outer joins. A filter on an operand's output can also be included in the conjunction because it then moves only through inner joins. Filters \emph{inside} an outer-join operand stay in place. Order the product's operands by their sorted sets of base-table identifiers, build a left-associated tree, and apply the conjunction at its root. For each choice of one row from each operand, the multiplicity is the product of the chosen multiplicities if every predicate is TRUE and zero otherwise. This expression is independent of the order and grouping.
+
+\paragraph{A guarded outer-join rotation} Write $A\mathbin{\leftouterjoin_p}B$ for a left join with condition $p$. Consider
+\begin{equation}\label{eq:rotation}
+ (A\mathbin{\leftouterjoin_p}B)\mathbin{\leftouterjoin_q}C
+ \quad\longrightarrow\quad
+ A\mathbin{\leftouterjoin_p}(B\mathbin{\leftouterjoin_q}C).
+\end{equation}
+The condition $p$ uses only $A,B$, and $q$ uses only $B,C$. A filter above the whole expression stays above it. A filter on the intermediate $A\mathbin{\leftouterjoin_p}B$ can be moved above the second join before the rotation. For each occurrence of an intermediate row, the second join produces its $q$ matches or one padded copy, independently of other intermediate rows. Every extension keeps the values that the filter reads, so the filter keeps or discards all those extensions together. We admit the rotation when $q$ \emph{rejects NULL extension of $B$}. With every $B$ column set to NULL, $q$ must evaluate to FALSE or UNKNOWN for every valuation of $C$, including values of NULL.
+
+\begin{lemma}[Guard for left-join reassociation]\label{lem:rotation}
+Under the stated column conditions and filter placement, the guard is sufficient for bag equivalence. It is also necessary for the unfiltered identity \eqref{eq:rotation} to hold over arbitrary operand bags of the given scalar types.
+\end{lemma}
+\begin{proof}
+Fix one copy of a row of $A$. If the row has at least one $p$-matching $B$ row, both expressions emit one copy of the $q$-left-join result for each copy of each such $B$ row. This count includes the $C$ padding for any matching $B$ row with no $q$ match. If no $B$ row matches, the left expression first pads $B$. The guard prevents that padded row from matching $C$, so both expressions emit exactly one row with both $B$ and $C$ padded.
+
+For necessity, suppose $q$ is TRUE with $B$ all NULL and a $C$ row $c$. Take $A$ to have one row, $B$ to be empty, and $C$ to have two copies of $c$. The expression on the left yields two rows, and the one on the right yields one. The counts distinguish the bags even when $c$ itself consists of NULLs. An enclosing filter or restrictions on attainable operand rows may hide the difference for a specific pair.
+\qedhere
+\end{proof}
+
+The implementation checks the guard by propagating possible values through the predicate with $B$ fixed to NULL. For Booleans it tracks TRUE, FALSE, and NULL. For integers it distinguishes NULL from a possible non-NULL integer and allows either truth value for a comparison of two non-NULL integers. Each operator combines the possible outcomes of its operands. Treating occurrences independently can add spurious outcomes, so the check applies a rotation only when TRUE is absent. A failed guard check leaves that subtree as it was.
+
+\begin{definition}[Alignment after normalization]\label{def:normalized-pair}
+For each input plan, mirror right joins and normalize the inner-join regions. Apply the first eligible rotation in a fixed traversal order, restarting the traversal after each rotation. Normalize the inner regions once more to collect filters lifted by a rotation. A pair is admitted if the resulting plans have the same ordered binary shape and the same base table at each leaf, or if the input plans already share those properties after right-join mirroring. Use the normalized trees when they align and the mirrored input trees otherwise. Join types and predicates may differ at corresponding internal nodes. In each case the root projection remains the same.
+\end{definition}
+
+\begin{theorem}[Finite verification after join reordering]\label{thm:normalized-pair}
+The preprocessing in Definition~\ref{def:normalized-pair} runs in polynomial time and preserves each plan's bag on every legal database. On an admitted pair, the per-table bounds of Theorem~\ref{thm:finite} and Corollary~\ref{cor:aligned}, evaluated on the common tree, suffice for the original plans. The scan-left refinement applies whenever that tree satisfies its hypotheses. With effective finite scalar representatives, exhaustive testing within those bounds decides equivalence of the original pair.
+\end{theorem}
+\begin{proof}
+The bag identities hold on the full named outputs of the affected subplans. Substituting these outputs inside any surrounding supported operators preserves the resulting bag and its projection. To bound the number of rotations, sum the number of leaves in the left child of every left join. For \eqref{eq:rotation}, the two affected terms decrease from $2|\leaf(A)|+|\leaf(B)|$ to $|\leaf(A)|+|\leaf(B)|$. Every other term is unchanged. With $n$ leaves the initial sum is at most $n(n-1)$, so the repeated scans and constant-size outcome operations per scalar operator take polynomial time in the input. The normalization of inner regions likewise takes polynomial time and retains each predicate without duplicating it.
+
+Each original plan and its selected representative agree on every database, including those on which the two representatives differ. The aligned result therefore transfers the same witness size and the same witness database to the original pair. Exhaustion up to the cutoff certifies equality throughout the admitted input class.
+\qedhere
+\end{proof}
+
+The normalizer checks a fixed set of transformations. Different resulting trees can still represent the same query, and the verifier leaves those pairs outside its coverage. In particular, a proposal to move a filter from a left join's output into its right input remains a candidate edit for the bounded comparison.
+
+\begin{corollary}[Complexity with different input trees]\label{cor:normalization-complexity}
+For Booleans and signed 64-bit integers, equivalence on the enlarged class is coNP-complete under a fixed table-count cap of at least two, and PSPACE-complete under a fixed positive cap on base-table arity with an unrestricted number of tables.
+\end{corollary}
+\begin{proof}
+Admission and normalization take polynomial time and preserve the number and arity of the base tables. The upper-bound arguments in Theorems~\ref{thm:fixed-tables} and~\ref{thm:pspace} use the common tree and apply to the resulting pair regardless of how many local edits it contains. The lower-bound constructions already have aligned trees, so the enlarged class includes both reductions.
+\qedhere
+\end{proof}

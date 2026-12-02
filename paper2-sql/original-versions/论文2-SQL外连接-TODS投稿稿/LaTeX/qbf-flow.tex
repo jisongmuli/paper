@@ -1,0 +1,17 @@
+\begin{figure}[tbp]
+\centering
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rcl@{\qquad}p{.45\linewidth}@{}}
+$V_i,\ R_{i+1}$ & $\longrightarrow$ & $R_i$ &
+Real match or padding encodes the suffix test $\chi_i$ at polarity $\sigma_i$.\\[3pt]
+$H,\ R_1$ & $\longrightarrow$ & $F_0,\ (M_j)_j$ &
+The edited ON can seed $F_0$. Both plans pass the same availability markers.\\[3pt]
+$F_0,\ (M_j)_j$ & $\longrightarrow$ & $F_K$ &
+Guard $j$ tests $M_j$ and relays later markers. A missing marker erases a flag difference.\\[3pt]
+$F_K$ & $\longrightarrow$ & \text{root bag} &
+If the final flag is absent, emit the preserved table's bag.
+\end{tabular}
+\caption{Signal flow in the quantified Boolean formula reduction. Each $V_i$ provides the left input at a quantifier stage. Role 0 carries the truth signal, and the other roles track availability. Here $K$ is the number of markers, and $F_j$ denotes the flag after the first $j$ guards.}
+\label{fig:qbf-flow}
+\Description{The quantifier stages form R i from V i and the next stage. H routes the stage-one signal to a flag and relays the availability markers. The guard chain checks the markers, and the root emits its preserved table only if the final flag is absent.}
+\end{figure}

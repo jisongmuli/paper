@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.85em}
+\pagestyle{empty}
+\begin{document}
+\textbf{Cover letter for The VLDB Journal}
+
+Dear Editors,
+
+Please consider our manuscript, ``Finite Counterexamples for Local Predicate Rewrites in Nested SQL Outer Joins,'' as an original research article for \textit{The VLDB Journal}.
+
+A predicate pushed into the null-supplying side of an outer join can remove an original match and cause a higher join to produce a new null-extended row. We give a computable bound on the size of a database needed to distinguish two aligned plans that differ by one local predicate edit. The proof handles arbitrarily deep null-supplying paths and uses the actual SQL three-valued truth conditions and bag multiplicities under a common projection. The paper separates this result from the guarantees of existing rule-based and bounded equivalence tools.
+
+The work connects query optimization and database theory. It includes concrete reported DuckDB and PostgreSQL faults that exercise the interaction between outer joins, as well as SQLite and TiDB controls. The accompanying artifact contains the proof details, a reference implementation, regression inputs, and scripts for offline replay of the SQL output bags and generated counterexamples.
+
+Thank you for considering the manuscript.
+
+Sincerely,\\
+The corresponding author
+
+% Before submission, replace the signature and add applicable author-approved declarations.
+\end{document}

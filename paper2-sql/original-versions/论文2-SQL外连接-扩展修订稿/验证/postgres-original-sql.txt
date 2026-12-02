@@ -1,0 +1,7 @@
+-- Normalized spelling of the query from the PostgreSQL report.
+SELECT t1.x1
+FROM t1 INNER JOIN (
+    (t2 LEFT JOIN t3 ON t3.x3 = TRUE)
+        LEFT JOIN t4 ON t3.x3 = TRUE
+) ON TRUE
+WHERE t4.x4 IS NULL

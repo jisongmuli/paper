@@ -1,0 +1,35 @@
+\begin{theorem}[A growing counterexample lower bound]\label{thm:growing}
+For every $m\ge3$ for which the integer type contains the labels $0,\ldots,m-1$, there is an inequivalent pair on a right spine of $m+1$ LEFT joins with a single edit to the lowest ON. Every counterexample has at least $m$ distinct tuples in a designated table $C$, and this minimum is attained.
+\end{theorem}
+\begin{proof}
+The construction uses the presence of a row with role 0 as a flag, and rows with role $j\ge2$ as markers.
+
+At the bottom, let $E$ join $C$ on $z=0\lor(2\le z\le m-1)$, adding $z=1$ in version 1. Define the marker condition $M(b,z)$ by $2\le b\le m-1$ and $z=b$. Above this, let $B$ join the result on $(b=0\land(z=0\lor z=1))\lor M(b,z)$. Apply this node's output selection $(b=0\land(z\text{ IS NULL}\lor z=1))\lor M(b,z)$ and use column $b$ as the role. Marker $j$ is present precisely when $B$ contains $j$, $E$ is nonempty and $C$ contains $j$. Its whole bag is identical in both versions. If $E$ is empty, the two flags have the same presence. Otherwise they have the presence conditions $Y_0\land\neg X_0$ and $Y_0\land(\neg X_0\lor X_1)$, using the notation above. The endpoint $m-1$ is an integer literal in each instantiated query.
+
+For $k=2,\ldots,m-1$, add a fresh left table $T_k$ with a NOT NULL column $t$. Write $r$ for the incoming role column. At the new LEFT join use ON and output selection as follows:
+\begin{align*}
+\text{ON:}\quad &(t=0\land(r=0\lor r=k))\\
+ &\quad\lor(t>k\land r=t),\\
+\text{Select:}\quad &(t=0\land(r\text{ IS NULL}\lor r=0))\\
+ &\quad\lor(t>k\land r=t).
+\end{align*}
+Use $t$ as the new role. Write $F_i$ for incoming flag presence in version $i$ and $M_k$ for the common incoming marker-$k$ presence. The outgoing flag is present exactly when $T_k$ contains 0 and $F_i\lor\neg M_k$ holds. A real $T_k$ row with $t=0$ matches any incoming flag or marker $k$. The selection accepts matched flags and padded rows. A marker $k$ prevents padding, and if there is no flag then all matches fail the selection. Future markers $j>k$ are copied by real matches on $t=r=j$, with equal bags in both versions. They survive exactly when the previous marker and the routing value are present.
+
+Finally, place a fresh $A$ on the left of a LEFT join with ON $r=0$, apply the output selection $r$ IS NULL, and project $A.x$. The result is the bag of $A.x$ exactly when the last flag is absent. This makes the result depend on presence even if intermediate flag multiplicities differ. Distinct final results require differing initial flag presence and the presence of every successive marker when tested. This requires $0,1,\ldots,m-1$ in $C$. It is attained by taking $A$ and $E$ singleton, taking $C$ to contain exactly these labels, taking $B$ to contain 0 and every marker label, and giving each $T_k$ the values 0 and $k+1,\ldots,m-1$. Each guard then preserves the flag difference and propagates all later markers. The number of joins is $2+(m-2)+1=m+1$.
+\qed
+\end{proof}
+
+\begin{corollary}[Minimum total counterexample size]\label{cor:total-rows}
+For the pair in the proof of Theorem~\ref{thm:growing}, the minimum number of physical rows summed over all base tables is $(m^2+m+4)/2$.
+\end{corollary}
+\begin{proof}
+Any counterexample requires a nonempty $A$ to observe the last flag and a nonempty $E$ for the initial flags to differ. It requires all $m$ labels in $C$, and requires 0 and the $m-2$ marker labels in $B$. Each $T_k$ needs a row with value 0 to preserve the flag difference, together with one row for every later marker $j>k$ to reach its own guard. This gives $m-k$ required rows in $T_k$. Repetition cannot supply a missing label. Summing the required rows gives
+\[
+1+1+m+(m-1)+\sum_{k=2}^{m-1}(m-k)
+=\frac{m^2+m+4}{2}.
+\]
+The witness used for Theorem~\ref{thm:growing} meets each requirement with equality.
+\qed
+\end{proof}
+
+The artifact also checks all 256 and 4,096 subinstances of the displayed witnesses at $m=3$ and $m=4$ in SQLite. Only the full inputs distinguish their two plans, with eight and twelve rows, respectively.

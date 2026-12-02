@@ -1,0 +1,25 @@
+\subsection{Checking different input join trees}\label{sec:alignment-eval}
+
+We used the extended SQL entry point to check the left-associated query from the PostgreSQL report and two proposed right-associated plans. The first keeps the filter above the outer joins. The second moves it into the right input, reproducing the fault. The original loader rejects both comparisons because the input trees differ. The normalizer applies one guarded rotation to the reported join order in each comparison. It certifies the first pair by identity of the resulting plans and finds a witness for the second after visiting 335 supports. SQLite replays the witness on the input SQL. With the reported input of two TRUE rows in each table, the original and faulty queries return zero and four rows respectively.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Normalization checks on SQL pairs with different input trees. Each count is a pair and a database. Both original SQL bags agreed with their respective regenerated SQL bags throughout.}\label{tab:alignment}
+\begin{tabularx}{\linewidth}{@{}Xrrl@{}}
+\toprule
+SQL pair & Databases & Distinguishing & Decision \\
+\midrule
+PostgreSQL, reassociation alone & 10,000 & 0 & equivalent \\
+PostgreSQL, with filter move & 10,000 & 1,620 & inequivalent \\
+Inner reordering around a left join & 10,000 & 0 & equivalent \\
+Inner reordering plus a changed condition & 10,000 & 2,170 & inequivalent \\
+Two successive guarded rotations & 10,000 & 0 & equivalent \\
+Null-safe equality with explicit guard & 1,000 & 0 & equivalent \\
+Integer comparison with padded input & 1,000 & 0 & equivalent \\
+Filter on the intermediate output & 1,000 & 0 & equivalent \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:alignment} checks admission and bag preservation on nullable one-column schemas. In each pair we used all table bags of size zero, one, or two over NULL and two non-NULL values. We replayed both inequivalence witnesses on the input SQL. Four further pairs exercise rejected rotations, including predicates that see $A$ or accept an all-NULL $B$. In one rejected rotation with an empty middle table, SQLite emits two rows in the left-associated query and one in the right-associated query, as in Lemma~\ref{lem:rotation}. The six constructed controls and the two comparisons from the same PostgreSQL report test the new entry point on those inputs. They provide no estimate of how frequently production rewrites admit alignment.

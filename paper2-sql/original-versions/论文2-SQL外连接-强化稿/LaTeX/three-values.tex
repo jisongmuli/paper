@@ -1,0 +1,17 @@
+\subsection{Three distinct tuples can be necessary}\label{sec:three-values}
+
+Use distinct tables $A,D,B,E,C$, each with one NOT NULL integer column, respectively $x,d,b,e,z$. Form a right spine of LEFT joins with $C$ at the deepest leaf and left inputs $E,B,D,A$ from bottom to root. Project $x$ and retain only $d$ IS NULL at the root. The innermost ON accepts 0 and 2 in version 0, and accepts 0, 1, and 2 in version 1. The three enclosing joins use these common ON conditions.
+\begin{align*}
+B:\;&(b=0\land(z=0\lor z=1))\lor(b=1\land z=2),\\
+D:\;&(b=0\land(z\text{ IS NULL}\lor z=1))\lor(b=1\land z=2),\\
+A:\;&b\text{ IS NULL}\lor b=0.
+\end{align*}
+
+Let $H$ indicate a $D$-match with $b=1,z=2$. It exists in both versions exactly when $B$ contains 1, $E$ is nonempty and $C$ contains 2. Let $G_i$ indicate a $D$-match with $b=0$ in version $i$. The $A$ join accepts the matches counted by $G_i$ and accepts the rows padded by $D$ when neither kind of match exists. It rejects the matches counted by $H$. With $D$ nonempty, the root filter therefore returns the bag of $A.x$ exactly when $H\land\neg G_i$. If $D$ is empty, both versions return the bag of $A.x$.
+
+Conditional on $H$, the lower join admits $z=2$, which the $b=0$ branch of $B$ rejects. Write $X_j$ for the presence of $j$ in $C$ and $Y_0$ for the presence of 0 in $B$. Version 0 yields a $b=0$ match for $D$ only through padding at $B$ when 0 is absent from $C$. Version 1 yields one through $z=1$ if present, or through padding at $B$ if neither 0 nor 1 is present. Thus
+\[
+G_0=Y_0\land\neg X_0,\qquad
+G_1=Y_0\land(\neg X_0\lor X_1).
+\]
+The output bags differ exactly when $A,D,E$ are nonempty, $B$ contains 0 and 1, and $C$ contains 0, 1 and 2. Duplicates and other integer values cannot replace any of these three distinct values. For example, take $A=(4)$, $D=(5)$, $B=(0),(1)$, $E=(6)$, and $C=(0),(1),(2)$. Version 0 returns one copy of 4 and version 1 returns no rows.

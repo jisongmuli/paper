@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small
+\caption{Decision procedure and VeriEQL on the same query pairs}\label{tab:verieql}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{At most 1 row per table} & \multicolumn{3}{c}{At most 2 rows per table}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Case & Universal & Reference & VeriEQL & s & Reference & VeriEQL & s\\
+\midrule
+DuckDB PR \#25211 & NE & NE & NE & 1.75 & NE & NE & 2.05\\
+PostgreSQL \texttt{9df8f903} & NE & NE & NE & 1.72 & NE & NE & 2.24\\
+SQLite \texttt{38d319c1} & NE & NE & NE & 1.69 & NE & NE & 1.90\\
+TiDB \#59162 & NE & NE & NE & 1.75 & NE & NE & 1.85\\
+TiDB \#66825 & NE & NE & NE & 1.78 & NE & NE & 1.95\\
+Two values & NE & E & E & 1.84 & NE & NE & 2.19\\
+Bag duplicate & NE & E & E & 1.80 & NE & NE & 1.89\\
+Safe move & E & E & E & 1.90 & E & E & 2.18\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+E denotes equivalence at the indicated scope and NE denotes a counterexample. Times include process startup and are for successful encodings. The direct attempts on TiDB \#59162 failed at both bounds before the truth-equivalent encoding was applied.
+\end{table*}

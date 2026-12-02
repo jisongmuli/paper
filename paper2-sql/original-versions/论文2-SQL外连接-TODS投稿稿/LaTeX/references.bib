@@ -1,0 +1,166 @@
+@misc{duckcase,
+  author = {{DuckDB Project}}, title = {Wrong result with outer join simplification},
+  year = {2026},
+  note = {Issue 24540 and pull request 25211},
+  url = {https://github.com/duckdb/duckdb/issues/24540}
+}
+
+@misc{pgcase,
+  author = {{PostgreSQL Project}}, title = {Fix incorrect qual pushdown after outer-join reassociation},
+  year = {2023},
+  note = {Commit 9df8f903 and mailing-list exchange},
+  url = {https://www.postgresql.org/message-id/flat/0b819232-4b50-f245-1c7d-c8c61bf41827%40postgrespro.ru}
+}
+
+@misc{sqlitecase,
+  author = {{SQLite Project}}, title = {Correct outer-join strength reduction under {NOT}},
+  year = {2018},
+  note = {Check-in 38d319c153641ea4},
+  url = {https://sqlite.org/src/info/38d319c153641ea4}
+}
+
+@misc{tidbcase,
+  author = {{TiDB Project}}, title = {Replace outer-join null-reject evaluation with structural proof},
+  year = {2026},
+  note = {Pull request 67129}, url = {https://github.com/pingcap/tidb/pull/67129}
+}
+
+@article{galindo,
+  author = {Galindo-Legaria, C. A. and Rosenthal, A.},
+  title = {Outerjoin simplification and reordering for query optimization},
+  journal = {ACM Transactions on Database Systems},
+  year = {1997}, volume = {22}, number = {1}, pages = {43--74}
+}
+
+@article{larson,
+  author = {Larson, P.-{\AA}. and Zhou, J.}, title = {View matching for outer-join views},
+  journal = {The VLDB Journal}, year = {2007}, volume = {16}, number = {1}, pages = {29--53},
+  doi = {10.1007/s00778-006-0027-9}
+}
+
+@inproceedings{weak,
+  author = {You, J. and Fu, W. and Wang, Y. and He, P. and Liu, K. and Xu, Q.},
+  title = {Query weak equivalence and its verification in analytical databases},
+  booktitle = {IEEE International Conference on Data Engineering (ICDE)},
+  publisher = {IEEE}, address = {Piscataway, NJ, USA},
+  year = {2025}, pages = {1882--1894}, doi = {10.1109/ICDE65448.2025.00144}
+}
+
+@article{qed,
+  author = {Wang, S. and Pan, S. and Cheung, A.},
+  title = {{QED}: A powerful query equivalence decider for {SQL}},
+  journal = {Proceedings of the VLDB Endowment},
+  year = {2024}, volume = {17}, number = {11}, pages = {3602--3614},
+  doi = {10.14778/3681954.3682024}
+}
+
+@article{verieql,
+  author = {He, Y. and Zhao, P. and Wang, X. and Wang, Y.},
+  title = {{VeriEQL}: Bounded equivalence verification for complex {SQL} queries with integrity constraints},
+  journal = {Proceedings of the ACM on Programming Languages},
+  year = {2024}, volume = {8}, number = {OOPSLA1}, articleno = {132}, numpages = {29},
+  doi = {10.1145/3649849}
+}
+
+@misc{equitrace,
+  author = {Chen, C. and Huang, X. and Miao, Z.},
+  title = {Building {SQL} equivalence proofs from query rewrite rules},
+  year = {2026}, eprint = {2610.30100}, archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2610.30100}
+}
+
+@misc{cohen,
+  author = {Cohen, S.},
+  title = {Few rows tell them apart: Equivalence of queries mixing set and bag semantics},
+  year = {2026}, eprint = {2609.09978}, archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2609.09978}
+}
+
+@article{guarded,
+  author = {B{\'a}r{\'a}ny, V. and ten Cate, B. and Otto, M.},
+  title = {Queries with guarded negation}, journal = {Proceedings of the VLDB Endowment},
+  year = {2012}, volume = {5}, number = {11}, pages = {1328--1339},
+  url = {https://arxiv.org/abs/1203.0077}
+}
+
+@article{magicpush,
+  author = {Yan, C. and Lin, Y. and He, Y.}, title = {Predicate pushdown for data science pipelines},
+  journal = {Proceedings of the ACM on Management of Data},
+  year = {2023}, volume = {1}, number = {2}, articleno = {136}, numpages = {28},
+  doi = {10.1145/3589281}
+}
+
+@article{pusharoo,
+  author = {Zhang, R. and Campbell, E. H. and Tang, D. and Dillig, I.},
+  title = {Optimal predicate pushdown synthesis}, journal = {Proceedings of the ACM on Programming Languages},
+  year = {2026}, volume = {10}, number = {PLDI}, articleno = {234}, numpages = {25},
+  doi = {10.1145/3808312}
+}
+
+@inproceedings{cvar,
+  author = {Chaudhuri, S. and Vardi, M. Y.}, title = {Optimization of real conjunctive queries},
+  booktitle = {ACM Symposium on Principles of Database Systems (PODS)},
+  publisher = {ACM}, address = {New York, NY, USA},
+  year = {1993}, pages = {59--70}, doi = {10.1145/153850.153856}
+}
+
+@inproceedings{hottsql,
+  author = {Chu, S. and Weitz, K. and Cheung, A. and Suciu, D.},
+  title = {{HoTTSQL}: Proving query rewrites with univalent {SQL} semantics},
+  booktitle = {ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)},
+  publisher = {ACM}, address = {New York, NY, USA},
+  year = {2017}, pages = {510--524}, doi = {10.1145/3062341.3062348}
+}
+
+@misc{cosette,
+  author = {Chu, S. and Wang, C. and Weitz, K. and Cheung, A.},
+  title = {Cosette: An automated prover for {SQL}},
+  note = {Conference on Innovative Data Systems Research (CIDR)}, year = {2017},
+  url = {https://www.cidrdb.org/cidr2017/papers/p51-chu-cidr17.pdf}
+}
+
+@article{udp,
+  author = {Chu, S. and Murphy, B. and Roesch, J. and Cheung, A. and Suciu, D.},
+  title = {Axiomatic foundations and algorithms for deciding semantic equivalences of {SQL} queries},
+  journal = {Proceedings of the VLDB Endowment}, year = {2018},
+  volume = {11}, number = {11}, pages = {1482--1495}, doi = {10.14778/3236187.3236200}
+}
+
+@inproceedings{spes,
+  author = {Zhou, Q. and Arulraj, J. and Navathe, S. and Harris, W. and Wu, J.},
+  title = {{SPES}: A symbolic approach to proving query equivalence under bag semantics},
+  booktitle = {IEEE International Conference on Data Engineering (ICDE)},
+  publisher = {IEEE}, address = {Piscataway, NJ, USA},
+  year = {2022}, pages = {2735--2748}, doi = {10.1109/ICDE53745.2022.00250}
+}
+
+@inproceedings{wetune,
+  author = {Wang, Z. and Zhou, Z. and Yang, Y. and Ding, H. and Hu, G. and Ding, D. and Tang, C. and Chen, H. and Li, J.},
+  title = {{WeTune}: Automatic discovery and verification of query rewrite rules},
+  booktitle = {ACM SIGMOD International Conference on Management of Data},
+  publisher = {ACM}, address = {New York, NY, USA},
+  year = {2022}, pages = {94--107}, doi = {10.1145/3514221.3526125}
+}
+
+@inproceedings{tqbf,
+  author = {Stockmeyer, L. J. and Meyer, A. R.},
+  title = {Word problems requiring exponential time},
+  booktitle = {ACM Symposium on Theory of Computing (STOC)},
+  publisher = {ACM}, address = {New York, NY, USA},
+  year = {1973}, pages = {1--9}, doi = {10.1145/800125.804029}
+}
+
+@article{sparql,
+  author = {P{\'e}rez, J. and Arenas, M. and Gutierrez, C.},
+  title = {Semantics and complexity of {SPARQL}}, journal = {ACM Transactions on Database Systems},
+  year = {2009}, volume = {34}, number = {3}, articleno = {16}, numpages = {45},
+  doi = {10.1145/1567274.1567278}
+}
+
+@inproceedings{optional,
+  author = {Schmidt, M. and Meier, M. and Lausen, G.},
+  title = {Foundations of {SPARQL} query optimization},
+  booktitle = {International Conference on Database Theory (ICDT)},
+  publisher = {ACM}, address = {New York, NY, USA},
+  year = {2010}, pages = {4--33}, doi = {10.1145/1804669.1804675}
+}

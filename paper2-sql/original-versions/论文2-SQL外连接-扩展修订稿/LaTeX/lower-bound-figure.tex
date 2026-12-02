@@ -1,0 +1,21 @@
+Fig.~\ref{fig:lower-bound-flow} traces the construction used in Theorem~\ref{thm:growing}.
+
+\begin{figure}[t]
+\centering
+\begin{tabular}{@{}c@{\quad}p{.65\columnwidth}@{}}
+\fbox{\strut $E$ LEFT $C$} &
+Version 1 also matches $z=1$.\\
+$\downarrow$ &\\
+\fbox{\strut $B$} &
+Role 0 is the flag. Roles $j\ge2$ are markers shared by both versions.\\
+$\downarrow$ &\\
+\fbox{\strut $T_k$} &
+Marker $k$ blocks padding. Pass later markers.
+Apply guards $T_2$ through $T_{m-1}$.\\
+$\downarrow$ &\\
+\fbox{\strut $A$} &
+Emit the bag of $A.x$ when the final flag is absent.\\
+\end{tabular}
+\caption{The lower-bound construction from the deepest join to the root. A missing marker makes the two flag presences agree at its guard. A flag difference can reach the root only if every required marker survives.\diagramcredit}
+\label{fig:lower-bound-flow}
+\end{figure}

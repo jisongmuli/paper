@@ -1,0 +1,13 @@
+\begin{figure}[t]
+\centering
+\begin{tabular}{@{}c@{}}
+\fbox{\strut At most $k$ requested join sources}\\
+$\downarrow$\\
+\fbox{\strut At most $k$ retained left scan tuples}\\
+$\downarrow$\\
+\fbox{\strut At most one extra witness per tuple}\\[2pt]
+Requested real right parts $+$ extra witnesses $\le 2k$.
+\end{tabular}
+\caption{Right-child budget when the left child is a scan. In a version that requests a retained left tuple, its requested join source already gives an ON witness or has no original match. An additional right witness can therefore be needed only in the other version.\diagramcredit}
+\label{fig:scan-budget}
+\end{figure}

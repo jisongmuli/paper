@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering\small
+\caption{Context-sensitive predicate moves over NOT NULL Boolean tables}\label{tab:depth-controls}
+\begin{tabular}{@{}rlcrrrrcr@{}}
+\toprule
+& & \multicolumn{3}{c}{Prototype} & \multicolumn{2}{c}{SQLite at row cap 3} & \multicolumn{2}{c}{VeriEQL at row cap 3}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Joins & Setting & Result & Supports & Median ms & Databases & Differ & Result & Seconds\\
+\midrule
+2 & Safe & E & 27 & 0.400 & 1,000 & 0 & E & 7.51\\
+2 & Unsafe & NE & 27 & 0.390 & 1,000 & 216 & NE & 5.67\\
+3 & Safe & E & 192 & 5.393 & 10,000 & 0 & E & 15.58\\
+3 & Unsafe & NE & 116 & 2.283 & 10,000 & 1,944 & NE & 10.99\\
+4 & Safe & E & 768 & 28.904 & 100,000 & 0 & Timeout & 25.06\\
+4 & Unsafe & NE & 455 & 11.887 & 100,000 & 11,664 & Timeout & 25.06\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+E denotes equivalence and NE denotes a counterexample. SQLite enumerates all Boolean bags of up to three physical rows per table. VeriEQL uses the same cap and a 25-second process limit. All returned models replay in SQLite.
+\end{table*}

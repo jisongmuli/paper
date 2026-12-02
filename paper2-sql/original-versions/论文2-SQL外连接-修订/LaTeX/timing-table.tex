@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small
+\caption{Runtime per query pair and per supplied database (milliseconds)}\label{tab:runtime}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Search from the query pair} & \multicolumn{3}{c}{Supplied database (30 per case)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Case & Supports visited & Median & Median & P95 & Maximum\\
+\midrule
+DuckDB \#25211 & 4,588 & 48.435 & 0.048 & 0.136 & 0.183\\
+PostgreSQL \texttt{9df8f903} & 343 & 5.646 & 0.104 & 0.106 & 0.106\\
+SQLite \texttt{38d319c1} & 198 & 0.545 & 0.026 & 0.051 & 0.057\\
+TiDB \#59162 & 14 & 0.097 & 0.051 & 0.054 & 0.056\\
+TiDB \#66825 & 13 & 0.087 & 0.055 & 0.077 & 0.078\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+Search medians use nine measurements per pair. The last three columns summarize the 30 per-database medians, including databases with no source difference.
+\end{table*}

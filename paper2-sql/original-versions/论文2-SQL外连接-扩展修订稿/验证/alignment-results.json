@@ -1,0 +1,191 @@
+{
+  "sqlite": "3.50.4",
+  "families": {
+    "postgres-safe": {
+      "status": "equivalent",
+      "supports": 0,
+      "alignment": {
+        "route": "normalized",
+        "left_rotations": [
+          1,
+          0
+        ],
+        "identical": true
+      },
+      "upstream_all_true_row_counts": [
+        0,
+        0
+      ],
+      "databases": 10000,
+      "differing_databases": 0
+    },
+    "postgres-unsafe": {
+      "status": "not-equivalent",
+      "supports": 335,
+      "alignment": {
+        "route": "normalized",
+        "left_rotations": [
+          1,
+          0
+        ],
+        "identical": false
+      },
+      "witness": {
+        "t1": [
+          [
+            null
+          ]
+        ],
+        "t2": [
+          [
+            null
+          ]
+        ],
+        "t3": [
+          [
+            true
+          ]
+        ],
+        "t4": [
+          [
+            false
+          ]
+        ]
+      },
+      "original_bag": [],
+      "rewritten_bag": [
+        [
+          [
+            null
+          ],
+          1
+        ]
+      ],
+      "upstream_all_true_row_counts": [
+        0,
+        4
+      ],
+      "databases": 10000,
+      "differing_databases": 1620
+    },
+    "mixed-inner-reorder": {
+      "status": "equivalent",
+      "supports": 0,
+      "alignment": {
+        "route": "normalized",
+        "left_rotations": [
+          0,
+          0
+        ],
+        "identical": true
+      },
+      "databases": 10000,
+      "differing_databases": 0
+    },
+    "mixed-inner-on-edit": {
+      "status": "not-equivalent",
+      "supports": 126,
+      "alignment": {
+        "route": "normalized",
+        "left_rotations": [
+          0,
+          0
+        ],
+        "identical": false
+      },
+      "witness": {
+        "a": [
+          [
+            false
+          ]
+        ],
+        "b": [],
+        "c": [
+          [
+            false
+          ]
+        ],
+        "d": [
+          [
+            false
+          ]
+        ]
+      },
+      "original_bag": [
+        [
+          [
+            false,
+            null,
+            false,
+            false
+          ],
+          1
+        ]
+      ],
+      "rewritten_bag": [],
+      "databases": 10000,
+      "differing_databases": 2170
+    },
+    "two-rotations": {
+      "status": "equivalent",
+      "supports": 0,
+      "alignment": {
+        "route": "normalized",
+        "left_rotations": [
+          2,
+          0
+        ],
+        "identical": true
+      },
+      "databases": 10000,
+      "differing_databases": 0
+    },
+    "null-safe-with-explicit-guard": {
+      "status": "equivalent",
+      "supports": 0,
+      "alignment": {
+        "route": "normalized",
+        "left_rotations": [
+          1,
+          0
+        ],
+        "identical": true
+      },
+      "databases": 1000,
+      "differing_databases": 0
+    },
+    "integer-comparison-after-padding": {
+      "status": "equivalent",
+      "supports": 0,
+      "alignment": {
+        "route": "normalized",
+        "left_rotations": [
+          1,
+          0
+        ],
+        "identical": true
+      },
+      "databases": 1000,
+      "differing_databases": 0
+    },
+    "intermediate-output-filter": {
+      "status": "equivalent",
+      "supports": 0,
+      "alignment": {
+        "route": "normalized",
+        "left_rotations": [
+          1,
+          0
+        ],
+        "identical": true
+      },
+      "databases": 1000,
+      "differing_databases": 0
+    }
+  },
+  "unsupported_checks": 4,
+  "guard_necessity_counts": [
+    2,
+    1
+  ]
+}

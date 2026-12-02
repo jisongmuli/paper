@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+\pagestyle{empty}
+\begin{document}
+\textbf{Cover letter for Information Systems}
+
+Dear Editors,
+
+Please consider \emph{Finite Counterexamples for Local Predicate Rewrites in Nested SQL Outer Joins} as a research article for \emph{Information Systems}.
+
+Query optimizers move predicates to reduce intermediate results. In a nested outer join, a move can remove an ON match and cause an enclosing join to emit a new NULL-padded row. The resulting change can affect both values and row multiplicities. We study this problem for two aligned plans that differ by a local rewrite.
+
+The paper makes three theoretical contributions. First, it gives computable per-table bounds on finite counterexamples by preserving the ON witnesses in both plans. Second, it gives exact minimum counterexample sizes for two families. In one family, where a left input may join two scans and Boolean key width may grow, a single ON edit can require exponentially many distinct tuples in one table. Third, it classifies equivalence for the Boolean and signed 64-bit integer fragment as coNP-complete with a fixed cap of at least two tables, and PSPACE-complete with fixed base arity and variable table count.
+
+The evaluation connects these results to database query processing. The checked SQL loader accepts query text within the supported fragment, and the DuckDB replay shows the effect on a reported optimizer fault. On the same VeriEQL backend and SQL encoding, the tighter sufficient caps enabled two additional equivalence checks among six query pairs under a fixed time limit. The paper reports the scope of the solver comparisons and provides executable replay inputs.
+
+I am the sole author. I received no funding for this work and declare no competing interests. The manuscript includes a declaration of AI assistance. If the article is accepted, I prefer publication under the subscription model.
+
+Thank you for considering the manuscript.
+
+Sincerely,\\
+Yang Li, corresponding author\\
+School of Computer Science, Xi'an University of Posts and Telecommunications\\
+Weiguo Road, Chang'an District, Xi'an 710121, Shaanxi, China\\
+\href{mailto:li785755@gmail.com}{\texttt{li785755@gmail.com}}\\
+ORCID \href{https://orcid.org/0009-0008-1301-0917}{0009-0008-1301-0917}
+\end{document}

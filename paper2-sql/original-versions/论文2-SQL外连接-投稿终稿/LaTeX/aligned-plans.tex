@@ -1,0 +1,9 @@
+\begin{corollary}[Several edits on an aligned tree]\label{cor:aligned}
+Let two plans satisfy the model of Sect.~\ref{sec:model}, except that join types, ON predicates, or local selections may differ at any number of nodes of their common ordered tree. If the plans are inequivalent, the distinct-tuple and physical-row bounds of Theorem~\ref{thm:finite} still apply. The scan-left refinement of Sect.~\ref{sec:scan-left} also applies. With effective finite representatives for the scalar types, exhaustive search within either of these general bounds decides equivalence.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:weights} computes each version's sources separately on a common support and uses the common root projection. In Lemma~\ref{lem:restrict}, the two plans share the left and right leaf sets at each node. The restrictions can therefore be combined as before. The ON witness for a version is tested in that version using its own join type and predicates. The scan-left refinement also selects the version of each requested source separately. Thus the argument of Theorem~\ref{thm:finite} still preserves a separating root source. Section~\ref{sec:algorithm}'s representatives use the constants of both plans and preserve all comparisons, regardless of how many positions differ.
+\qed
+\end{proof}
+
+The remainder of the paper studies a single edit. Propositions~\ref{prop:one} and~\ref{prop:two} retain their stated local conditions.

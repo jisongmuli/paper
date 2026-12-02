@@ -1,0 +1,5 @@
+- Finite witness bounds decide local rewrites of aligned outer-join trees.
+- Smallest counterexamples can require exponentially many distinct tuples.
+- Equivalence is PSPACE-complete at fixed arity with unbounded table count.
+- A checked SQL loader connects the decision procedure to query text.
+- Tighter row bounds let VeriEQL finish two additional equivalence checks.

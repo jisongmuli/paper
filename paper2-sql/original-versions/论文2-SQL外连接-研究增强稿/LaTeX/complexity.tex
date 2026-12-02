@@ -1,0 +1,15 @@
+\subsection{Complexity with a fixed number of tables}\label{sec:complexity}
+
+Consider the Boolean and signed 64-bit integer implementation fragment. The two plans and their typed column lists are the input. The number of columns and the predicate sizes may grow with the input.
+
+\begin{theorem}[Fixed table count]\label{thm:fixed-tables}
+For every fixed $k\ge2$, universal bag equivalence for the aligned single-edit fragment with at most $k$ base tables is coNP-complete. Hardness holds with two tables, a single LEFT join, and non-null Boolean base columns.
+\end{theorem}
+\begin{proof}
+If the plans are inequivalent, Theorem~\ref{thm:finite} gives a counterexample whose number of rows per table is bounded by a constant depending only on $k$. Indeed, there are only finitely many ordered tree shapes and join-type assignments for at most $k$ leaves. The row bound is independent of the number of columns and the sizes of the predicates. The database therefore has a polynomial-size encoding with the fixed-width types. Given the database, evaluate both plans and compare their output bags. Every intermediate result has size bounded by a constant depending only on $k$ and the row bound, and predicate evaluation takes polynomial time. This gives an NP verifier for inequivalence.
+
+For hardness, let $\varphi$ be a Boolean 3-CNF instance. Give table $A$ one NOT NULL Boolean column for each variable, and give $B$ a single NOT NULL Boolean column $y$. Interpret $\varphi$ on a row of $A$ using comparisons with Boolean constants and the ordinary Boolean connectives. Compare the two plans $A$ LEFT JOIN $B$ with ON FALSE and with ON $\varphi$, projecting $B.y$ in both. If $\varphi$ is unsatisfiable, both joins always pad and their bags agree. If $\varphi$ is satisfiable, take one satisfying row in $A$ and one row in $B$. The first plan produces NULL and the second a non-null Boolean. Thus 3-CNF unsatisfiability reduces to equivalence by changing a single ON.
+\qed
+\end{proof}
+
+With no fixed table-count limit, the fixed-width fragment is in coNEXP. In a table with $w$ columns, the number of distinct tuples is at most $(2^{64}+1)^w$. Lemma~\ref{lem:weights} gives a witness with each distinct tuple used at most once plus one extra copy in each table. The resulting database and the materialized intermediate bags have size at most singly exponential in the encoded input. They can be guessed and checked in nondeterministic exponential time for inequivalence. The exact combined complexity with an unbounded number of tables remains open.

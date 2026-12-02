@@ -1,0 +1,26 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.85em}
+\pagestyle{empty}
+\begin{document}
+\textbf{Cover letter for The VLDB Journal}
+
+Dear Editors,
+
+Please consider my manuscript, ``Finite Counterexamples for Local Predicate Rewrites in Nested SQL Outer Joins,'' as an original research article for \textit{The VLDB Journal}.
+
+A predicate pushed into the null-supplying side of an outer join can remove an original match and cause a higher join to produce a new null-extended row. The manuscript gives computable bounds on the size of a database needed to distinguish two aligned plans that differ by one local predicate edit. We sharpen the sufficient bound on right spines and give a family whose minimum counterexample grows linearly with depth in one table and quadratically in total rows. We also establish coNP-completeness for the Boolean and 64-bit integer fragment with a fixed number of tables.
+
+We apply the proved per-table bounds to VeriEQL. With the SQL encoding and process limit fixed, the selected bounds let it complete two additional equivalence proofs on a six-case comparison. We replay reported DuckDB and PostgreSQL faults, check solver-generated counterexamples in SQLite, and compare the same query pairs with QED. The artifact contains the code, inputs, and results for reproduction.
+
+Thank you for considering the manuscript.
+
+Sincerely,\\
+Yang Li, corresponding author\\
+School of Computer Science\\
+Xi'an University of Posts and Telecommunications\\
+Xi'an, Shaanxi, China\\
+\texttt{li785755@gmail.com}\\
+ORCID: 0009-0008-1301-0917
+\end{document}

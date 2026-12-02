@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering\small
+\caption{Ablation of the right-spine bound at three joins with one integer column}\label{tab:integer-ablation}
+\begin{tabular}{@{}lrcrcr@{}}
+\toprule
+& \multicolumn{2}{c}{Original recurrence} & \multicolumn{2}{c}{Refined recurrence} & SQLite\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Setting & Supports visited & Result & Supports visited & Result & Differing bags\\
+\midrule
+Safe & 100,000 & Budget exhausted & 12,288 & E & 0\\
+Unsafe & 13,018 & NE & 1,508 & NE & 3,240\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+E denotes equivalence and NE denotes a counterexample. Each search uses a 100,000-support budget. Each SQLite count is out of 20,000 databases.
+\end{table*}

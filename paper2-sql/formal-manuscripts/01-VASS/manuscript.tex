@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\kk}{\overline{\mathbb Q}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Mat}{\mathrm{Mat}}
+\newcommand{\Parikh}{\operatorname{Parikh}}
+\DeclareMathOperator{\diag}{diag}
+\title{Matrix Zariski Closures for High-Dimensional Vector Addition Systems\\
+\large Singular Cover Closure and Decompositions for Exact Reachability}
+\author{Yang Li\\[-1pt]\small School of Computer Science, Xi'an University of Posts and Telecommunications}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a vector addition system with states whose transitions carry rational matrices. Each accepting run yields the product of its matrices in run order. The Zariski closure of these products determines every polynomial relation that holds over the accepted runs. We prove that this closure is computable for coverability acceptance in arbitrary counter and matrix dimensions, with unrestricted singular and noncommuting matrices. An exterior-power pairing bounds the length of increasing sequences of cuts that fail to contain a rank-stable pump. A controlled form of Dickson's lemma then gives an effective reduction to systems with fewer counters. For exact reachability acceptance, we compute the closure for invertible labels by retaining the correlations between the perfect components of a reachability decomposition. We extend this algorithm to finite row-space orbits and give two further decompositions allowing unboundedly many singular transitions. One applies when the resources shared between one-dimensional cycle directions admit a finite product decomposition. The other detects finite sets of interface markings on accepting runs. Counterexamples delimit each method, including an instance where all terminal congruence approximations together fail to recover the exact closure.
+\end{abstract}
+
+\section{Introduction}
+
+A vector addition system with states (VASS) has finite control and finitely many nonnegative integer counters. Each transition adds a fixed integer vector and can fire if the new counters stay nonnegative. A standard decision problem asks whether some run from a given configuration reaches or covers a target. Here each transition additionally carries a rational matrix. We ask which polynomials in the entries of a matrix product vanish along \emph{every} accepting run. This includes, for instance, all polynomial relations between letter counts and ordered subsequence counts in the accepting language.
+
+Counting the transitions in a run cannot recover its matrix product. The order of two transitions may change the product even when the counters reach the same final marking. Conversely, algebraic tools for finite-state matrix products must be coupled with the counter guards. Removing a guard, or testing only the total effect of a word, can introduce a product that satisfies a different set of identities.
+
+Ait El Manssour, Naraghi, Shirmohammadi, and Worrell computed the matrix Zariski closures of one-counter coverability and reachability languages~\cite{AMNSW}. They raised both extensions to higher-dimensional VASS. We resolve the coverability problem for arbitrary dimensions. For exact reachability, we give an unrestricted algorithm when all labels are invertible and structural criteria for several classes of singular labels. The dimensions of the counters and of the matrices are both part of the input.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Acceptance & Matrix and control conditions & Result\\
+\midrule
+Coverability & Arbitrary rational matrices and VASS & Theorem~\ref{thm:cover}\\
+Exact reachability & Invertible labels or bounded singular occurrences & Theorem~\ref{thm:invertible}\\
+Exact reachability & Finite forward or reverse row-space orbit & Theorem~\ref{thm:rowspace}\\
+Exact reachability & One-dimensional cycle directions and separable guards & Theorem~\ref{thm:directions}\\
+Exact reachability & Finite accepting interfaces between decidable pieces & Theorem~\ref{thm:interfaces}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The coverability proof identifies two different obligations. For completeness, we need a real pump whose product has stable rank. For soundness, an effective procedure must handle candidate pumps without checking stability of every product in a regular language. An exterior-power bound handles the first obligation. The \(m\)-th power of any \(m\)-dimensional pump handles the second, since this power removes its nilpotent part.
+
+The exact-reachability proof needs a different argument. A pump in one part of a run can change the marking at the next part. We synchronize pumps across a perfect decomposition and use invertibility to recover the unpumped product from the tail. The result is an algebraic group computation on a coset of a kernel of integer constraints. The two subsequent decompositions explain when exact endpoints can still be enforced despite unbounded singular actions.
+
+\paragraph{Related work.}
+Matrix Zariski closure algorithms for finitely generated and constructible sets, and their application to affine programs, were developed by Hrushovski, Ouaknine, Pouly, and Worrell~\cite{HOPW}. Our regular-language computations use those algorithms. We use the perfect decomposition of Leroux and Schmitz~\cite{LS} with all its exact-run components. Their algorithm studies reachable counter configurations. We use its runs before taking either Parikh or configuration images. The rank factorization underlying Section~\ref{sec:cover} is adapted from the one-counter construction of~\cite{AMNSW}. Recent matrix semigroup finiteness criteria concern algebraic congruences of semigroups~\cite{Burnside}, and regular separability of VASS languages concerns the existence of a finite-state separator~\cite{KM}. Neither supplies the counter-constrained matrix closure used here. We relate the local guard criterion in Section~\ref{sec:directions} to Presburger monadic decomposability.
+
+\section{Preliminaries}
+
+Let \(Q\) be a finite state set. An edge \(e:p\to q\) has displacement \(\delta_e\in\ZZ^d\) and label \(A_e\in\Mat_m(\QQ)\). Parallel edges retain their identities. From \((p,x)\), edge \(e\) reaches \((q,x+\delta_e)\) when \(x+\delta_e\in\NN^d\). We fix initial configuration \((p_0,x_0)\) and terminal state \(t\). Cover acceptance requires \(y\ge b\) at \(t\), coordinatewise. Reach acceptance requires \(y=b\).
+
+If \(w=e_1\cdots e_n\) lists edges in run order, we set
+\[
+ A_w=A_{e_1}\cdots A_{e_n},\qquad A_\epsilon=I.
+\]
+A row representation appends \(e\) by right multiplication, \(A_{we}=A_wA_e\). When a proof uses a matrix's column kernel or image, these refer to the ordinary linear map of the same matrix. The indexing order of a product remains unchanged.
+
+We write \(\cl(S)\) for the affine Zariski closure of \(S\) over \(\kk\). If \(S\subseteq\Mat_m(\QQ)\), its rational vanishing ideal consists of the polynomials over \(\QQ\) that are zero on \(S\). For the effective closures below, elimination and radical computation give a finite generating set over \(\QQ\). Equivalently, after computing defining equations over a finite algebraic extension one may take the finitely many conjugates and expand into a rational basis. All closure algorithms in this paper compute the full ideal in this sense.
+
+We use the following facts. The closure of a finite union is the union of the closures. Independent inputs can be replaced by their closures before taking the closure of the image of a polynomial map. For the latter fact, a polynomial vanishing on the image of the original inputs pulls back to a polynomial vanishing on their product, and hence on the product of the closures by successively fixing the other coordinates. Regular families of words with matrix labels have computable closures~\cite{HOPW,AMNSW}. One can induct over a regular expression. In the star step on a set \(S\), the closure of the monoid generated by \(S\) is the closure of the semigroup generated by \(\cl(S)\cup\{I\}\), computed using the constructible-generator algorithm of~\cite{HOPW}. We also use the effective closure of a constructible set of generators in a matrix group.
+
+\section{Arbitrary matrix labels under coverability}\label{sec:cover}
+
+\begin{theorem}\label{thm:cover}
+Cover Closure is computable for arbitrary \(d\) and \(m\) and every rational edge labeling. The target may be any finite union of principal upward-closed sets at prescribed control states.
+\end{theorem}
+
+We prove the result for one target. An interval of a run is a \emph{growth loop} if its endpoints have the same state and its displacement is nonnegative and nonzero. A matrix \(A\) is rank-stable if \(\rk A=\rk A^2\). Write \(W=\max_e\|\delta_e\|_\infty\), taking \(W=0\) if there are no edges.
+
+\subsection{Stable growth before an effective threshold}
+
+\begin{lemma}\label{lem:threshold}
+From \(|Q|,d,m,W,\|x_0\|_\infty\) one can compute \(B\) so that the prefix of any run ending at its first marking of norm greater than \(B\) contains a growth loop with rank-stable matrix.
+\end{lemma}
+
+\begin{proof}
+We use a bounded-height factorization of matrix words. Greedily group consecutive matrices of the same rank whose aggregate product retains that rank, extending each group as far as possible. Write \(R\) for the largest rank before grouping. If there is more than one group, merge adjacent pairs, with a final triple when needed. Each such product has rank strictly below \(R\). Indeed, attaining \(R\) would force the first two groups to have that rank and their concatenation to retain it, contradicting greediness. Repeat, ending once only one group remains. This gives a tree of height at most \(2m+1\). Its internal nodes are binary or ternary concatenations, or concatenations whose factors and aggregate product have a common rank.
+
+Consider a common-rank node with children \(M_1,\ldots,M_k\) and rank \(r\). Every contiguous subproduct has rank \(r\) by monotonicity of rank under multiplication. For the cut after \(M_i\), let \(u_i\in\bigwedge^r\QQ^m\) be the wedge of a basis of the column image of \(M_{i+1}\). Let \(\ell_i\) be the functional obtained by wedging with a basis wedge of the column kernel of \(M_i\) and taking the coefficient of a fixed volume form. Then
+\[
+ \ell_i(u_i)\ne0,\qquad
+ M_{i+1}\cdots M_j\ \text{is rank-stable}
+ \quad\Longleftrightarrow\quad \ell_j(u_i)\ne 0
+ \quad (i<j).
+\]
+The first assertion uses \(\rk(M_iM_{i+1})=r\). In the second, the image of the subproduct is the first factor's image and its kernel is the last factor's kernel, by the rank equalities. A matrix has stable rank precisely when its image and kernel intersect trivially. This proves both assertions also at ranks zero and \(m\).
+
+Suppose the run contains no rank-stable growth loop. Take an increasing chain of cuts at one state, with markings weakly increasing in every coordinate and a strict increase between successive cuts. For any two selected cuts \(i<j\), the functional \(\ell_j\) vanishes on \(u_i\), whereas \(\ell_j(u_j)\ne0\). The selected wedges are independent, by applying the last functional to a relation and then proceeding backwards. Hence the chain has at most \(\binom mr\le 2^m\) cuts. Give each cut the level of the longest such chain ending at it. A strictly increasing pair at the same state has strictly increasing levels.
+
+Let \(C_h(n)\) bound the marking norms of all such factors of tree height at most \(h\) starting at norm at most \(n\). Take \(C_0(n)=n+W\). If \(f=C_{h-1}\), a node with at most three children is bounded by \(f(f(f(n)))\). For another common-rank node, take the internal cut sequence truncated at any selected cut. Perform chronological loop erasure on identical \emph{configurations}: when a configuration repeats, remove the intervening suffix, keeping the earlier occurrence. This erasure concerns only the bounding sequence. The retained adjacent configuration values occurred as adjacent values before erasure, so their norms satisfy \(n_{i+1}\le f(n_i)\). The endpoint configuration remains that of the selected cut. Every retained cut keeps its original level. The sequence has no equal configurations and is bad for the well-quasi-order that compares coordinatewise only at equal state and equal level. Its first norm is at most \(f(n)\).
+
+All such controlled bad sequences form a finitely branching computable tree. Dickson's lemma rules out an infinite branch, so the tree is finite by K\H{o}nig's lemma. Exhaustive search gives its maximum norm \(H\). Each child begins at norm at most \(\max(H,n)\), which supplies \(C_h(n)\) together with the ternary bound. These bounds can be taken monotone in \(n\). Apply the resulting bound \(B=C_{2m+1}(\|x_0\|_\infty)\) to a first-overflow prefix. Its final norm exceeds \(B\), so the prefix cannot lack a stable growth loop.
+\end{proof}
+
+\subsection{Fitting powers and dimension reduction}
+
+\begin{lemma}\label{lem:fitting}
+For any \(A\in\Mat_m(\QQ)\), the closure of the powers \(A^n\) for \(n\) above any fixed threshold contains \(A^m\). If \(A\) is rank-stable, the same closure contains \(A\).
+\end{lemma}
+
+\begin{proof}
+In a Fitting decomposition, \(A\) is similar to \(\diag(D,N)\) with \(D\) invertible and \(N^m=0\). For large \(n\), every polynomial observation of \(A^n\) is a linear observation of \(T^n\) for a direct sum \(T\) of tensor powers of \(D\), including the scalar block \(1\). The characteristic polynomial of \(T\) has nonzero constant coefficient. A sequence vanishing along the tail therefore vanishes backwards to \(n=m\). If \(A\) is rank-stable, \(N=0\) and the same argument reaches \(n=1\). A zero-dimensional invertible part gives a constant tail.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover}]
+With zero counters use the regular-language algorithm. Otherwise compute \(B\) as in Lemma~\ref{lem:threshold}. Use the finite configuration graph for markings in \([0,B+W]^d\). Include the closure of the regular family of paths that stay inside that box and attain the target. Every first-overflow prefix stays in this box.
+
+For each \(q,a,c\) in the box with \(a<c\) in the strict product order, let \(U\) be the matrix image of the box paths from the initial configuration to \((q,a)\), and \(V\) that of box paths from \((q,a)\) to \((q,c)\). Let \(J=\{i:c_i=a_i\}\). In the VASS projected to \(J\), let \(R\) be the matrix image of paths from \((q,a_J)\) that cover \((t,b_J)\). This is a strictly lower-dimensional instance. Add
+\[
+ \cl\bigl(U\,p_m(V)\,V^*\,R\bigr),\qquad p_m(A)=A^m.
+ \tag{1}\label{eq:cover-expression}
+\]
+Here \(V^*\) is the matrix image of the star of the regular box-path language defining \(V\). The map \(p_m\) and multiplication are polynomial, so knowledge of the individual closures suffices to compute \eqref{eq:cover-expression}.
+
+For soundness, fix a product represented by \(uv^m v_1\cdots v_j w\) in the expression, with each \(v_i\) drawn from the same path language as \(v\). All these loops have the same state and nonnegative displacement \(c-a\). Inserting sufficiently many copies of \(v\) makes the suppressed coordinates large enough for all the prefixes of \(w\), and for the final lower bounds. Coordinates in \(J\) have zero loop displacement and are checked by the projected run. Thus the product with \(v^n\) is a true cover product for every sufficiently large \(n\). Lemma~\ref{lem:fitting} puts the product with \(v^m\) in its closure.
+
+For completeness, a run leaving the box has a rank-stable growth loop \(v\) in its first-overflow prefix. Cut out that occurrence. Its preceding path belongs to the language defining \(U\), and its suffix projects to the language defining \(R\). For every \(n\ge m\), \(A_v^n\in p_m(V)V^*\). Rank stability and Lemma~\ref{lem:fitting} therefore place the actual product with just one copy of \(v\) in \eqref{eq:cover-expression}. Finite union over all triples and the induction on \(d\) finish.
+\end{proof}
+
+The uniform power \(m\) in the soundness argument cannot be decreased. Use the nilpotent Jordan block \(J_m\) on the only increment loop of a one-counter system, followed by an identity-labeled edge consuming \(m\) tokens. Every cover product is zero. Suppressing the counter after pumping \(J_m\) only \(m-1\) times introduces a nonzero product.
+
+\section{Invertible exact reachability}\label{sec:invertible}
+
+\begin{theorem}\label{thm:invertible}
+For arbitrary counter and matrix dimensions, Reach Closure is computable when every edge matrix is invertible. More generally it is computable when the number of singular actions on accepting runs is uniformly bounded. Membership in the latter class is decidable.
+\end{theorem}
+
+We recall the parts of the perfect-decomposition theorem used here~\cite[Definition 7.2 and Section 8]{LS}. From fixed initial and final configurations, one obtains finitely many perfect marked graph sequences whose \emph{actual run languages} have union equal to the input run language. A sequence has strongly connected stage graphs \(G_j\), each with a stage base vertex, and fixed inter-stage edges. Each stage visits its base vertex at entry and exit. Finite internal counter coordinates are carried by the graph's vertex decorations. Boundary constraints may additionally fix coordinates that are untracked inside. The characteristic linear system relates the boundary vectors and the edge-count vectors. Perfection gives (i) a forward and a backward pump at each stage for the boundary-fixed coordinates untracked inside, and (ii) separate unboundedness of each unfixed boundary coordinate and each edge-count variable. The VAS version applies to VASS while preserving labels: use one-hot control counters, splitting each edge via its own intermediate state, with its matrix on the first half and \(I\) on the second. Keep the full perfect decomposition giving the equality of run languages. An inclusion-minimal collection for a downward closure does not suffice here.
+
+\subsection{From a relaxed stage path to real runs}
+
+A relaxed path consists of a positive directed closed walk \(w_j\) at each stage base vertex, with fixed bridges in between. Here \emph{positive} means that walks use the given directed edges and may be empty. It satisfies the exact boundary constraints and nonnegativity of stage endpoints. It ignores intermediate nonnegativity in untracked coordinates. Any actual run is relaxed.
+
+\begin{lemma}\label{lem:pumps}
+In each perfect sequence, there are directed stage loops \(p_j,v_j,q_j\) such that for each relaxed path the replacement
+\[
+ w_j\ \longmapsto\ p_j^n v_j^n w_j q_j^n
+\]
+in all stages, with the bridges fixed, is an actual run for every sufficiently large \(n\).
+\end{lemma}
+
+\begin{proof}
+Let \(p_j\) be the forward pump and let the reverse of \(q_j\) be the backward pump, as supplied by perfection. The set of nonnegative solutions of the characteristic linear system has an effective semilinear representation. Each unbounded variable has a nonnegative homogeneous period vector positive in that variable. Add such periods to obtain one homogeneous solution positive in every required variable. Write \(U_j,V_j\) for its input and output vectors, and \(m_j\) for its stage edge counts. These counts are balanced circulations. At the first input and last output the shifts are zero, and across bridges \(V_j=U_{j+1}\).
+
+Scale the homogeneous solution so that
+\[
+ a_j=U_j+\delta(p_j),\qquad b_j=V_j-\delta(q_j)
+\]
+are positive in all internally untracked coordinates. Boundary-fixed coordinates have positivity by the corresponding pump. The other untracked coordinates have positive homogeneous shifts, which can be scaled past the fixed pump displacements. Scale further to make \(m_j-\Parikh(p_j)-\Parikh(q_j)\) positive on every stage edge. The difference is a circulation and has an Euler loop \(v_j\) at the base vertex. Its effect is \(b_j-a_j\). For an edgeless stage use empty loops.
+
+Let \(x_j,y_j\) be the relaxed path's endpoints. Start the augmented stage at \(x_j+nU_j\). Successive copies of \(p_j\) start at \(x_j+(n-i)U_j+i a_j\) for \(0\le i<n\). In a boundary-fixed coordinate the pump is enabled at the original marking and its accumulated effect is positive where required. In every unfixed, untracked coordinate both shifts are positive and cover the fixed prefix deficits for large \(n\). Tracked coordinates follow the decorated stage graph. The copies of \(v_j\) start at \(x_j+(n-i)a_j+i b_j\), so all untracked resources have a growing buffer. The fixed \(w_j\) starts at \(x_j+n b_j\), which also covers its prefix deficits. Finally execute \(q_j^n\) from \(y_j+n b_j\) to \(y_j+nV_j\), using the same argument backwards. Bridges and fixed endpoints agree because the shifts match across stages.
+\end{proof}
+
+For any polynomial \(P\) of a product of invertible labels, the observation after this replacement is \(\lambda(T^n z)\) for an invertible \(T\), formed by tensor products and finite direct sums of the repeated loop matrices. Constant factors, including bridge matrices, may be singular. If \(P\) vanishes on all actual runs, it vanishes along this tail and hence at \(n=0\). Thus actual and relaxed paths have identical vanishing ideals. The argument also applies to a tuple of all stage products, by using a separate diagonal block for each stage.
+
+\subsection{Signed walks and an algebraic group computation}
+
+Allow formal inverse edges inside each stage graph. They reverse the displacements and invert the labels. Retain the equations on fixed boundary coordinates and bridges, and allow the previously free stage endpoint coordinates to be arbitrary integers. We show that the signed and relaxed stage product tuples have the same closure.
+
+Use the positive homogeneous circulation \(m_j\) from Lemma~\ref{lem:pumps}. Fix a signed tuple. For each occurrence of an inverse of \(e:u\to v\), insert directly before it the \(n\)-th power of an Euler loop for the appropriate \(m_j\), rotated to start at \(v\) and end in \(e\). Insert the \(n\)-th power of the other stages' Euler loops at their base vertices. Add one further synchronized insertion at all base vertices. If the signed tuple uses \(r\) inverse letters, this adds \((r+1)n m_j\) to every stage's signed counts. For \(n\ge1\) each inverse can cancel against its preceding \(e\). For large \(n\) the resulting directed walks have nonnegative free endpoints, using the homogeneous shifts, and satisfy the relaxed boundary equations. The product before canceling is polynomial in invertible powers and the fixed signed products. The same backward recurrence shows that a polynomial vanishing on the relaxed stage tuples also vanishes on the original signed tuple.
+
+The signed loops at the base vertex of each \(G_j\) form a finitely generated free group \(F_j\), using a spanning tree in the underlying graph with oriented edges retaining their identities. The boundary conditions are an affine integer system \(\lambda(g)=b\) on \(F=\prod_j F_j\), where \(\lambda:F\to\ZZ^s\) is a homomorphism computed by signed edge counts. Smith normal form decides nonemptiness and yields one solution \(g_0\). The solution set is \(g_0 N\), where \(N=\ker\lambda\). To generate \(N\) normally, take all generator commutators and one lift for each basis vector of the integer kernel on the abelianization of \(F\). The quotient by their normal closure is the same as the quotient of the abelianization by that integer kernel.
+
+Let \(\rho\) be the representation of \(F\) by the tuple of matrix words in separate blocks. Compute \(G=\cl(\rho(F))\) in the relevant product of invertible matrix spaces. For a finite set \(S\) of normal generators, put
+\[
+ C=\{h\rho(s)h^{-1}:h\in G,\ s\in S\cup S^{-1}\}\cup\{I\}.
+\]
+It is an effective constructible set. The density of \(\rho(F)\) in \(G\) gives \(C\subseteq\cl(\rho(N))\) in this group space. Conversely the group generated by \(C\) contains every element of \(\rho(N)\). Thus the constructible-generator algorithm of~\cite{HOPW} computes \(\cl(\rho(N))\). Computation inside the invertible locus is essential, for example via the equation \(z\det h=1\). Left multiplication by \(\rho(g_0)\) gives the coset closure there. After inserting the fixed bridge matrices and multiplying the blocks in run order, take the affine closure of the polynomial image. Its closure agrees with the one obtained from the signed tuples, by density. Taking the union over all perfect sequences proves the invertible case.
+
+\paragraph{A bounded number of singular transitions.}
+If each stage of every perfect sequence contains only invertible labels, all singular labels occur on the finitely many fixed bridges. The preceding proofs allow arbitrary bridge matrices. If a stage contains a singular edge, the homogeneous circulation and Euler construction in Lemma~\ref{lem:pumps} can be chosen to visit that edge in a repeated directed loop. Taking any actual run of the perfect sequence as the initial relaxed path gives actual runs that use that edge unboundedly often. The characterization is effective. This proves Theorem~\ref{thm:invertible}.
+
+\section{Effective exact reachability with singular labels}\label{sec:singular}
+
+\subsection{Finite row-space orbits}
+
+\begin{theorem}\label{thm:rowspace}
+Ignoring the counters, consider all pairs of a control state and a row space reached by multiplying along a path from the initial state. Finiteness of this collection is decidable. When finite, Reach Closure is computable. For the same conclusion one may use the corresponding collection after reversing the system, negating displacements, transposing matrices, and exchanging the fixed endpoints.
+\end{theorem}
+
+\begin{proof}
+For a seed \((p,U)\) of rank \(r>0\), let \(u\ne0\) be a basis wedge of \(U\). For each state \(q\) compute the closure of \(u(\bigwedge^r A_w)\) for all control paths \(p\to q\) using the regular-language matrix closure and the polynomial image. On its complement of the origin, projectivize. The real path vectors in this open locus are dense there, so the resulting projective closure is the closure of the actually attained rank-\(r\) row spaces. This computation can use the finitely many affine projective charts with nonzero coordinate tests. It is finite precisely when every chart closure is empty or zero-dimensional. If finite, compute its point count and enumerate actual path vectors until all distinct points have appeared. The points give exact rational row spaces. At rank zero use ordinary control reachability from actual zero-space seeds.
+
+Process ranks from \(m\) downwards. The initial full space is the rank-\(m\) seed. At each lower rank, the seeds are the actual spaces reached by one transition dropping to this rank from a previously enumerated higher-rank space. Every first entry into a rank is accounted for this way, because rank never increases. A closure taken before slicing by rank could introduce false seeds, for example by taking powers of \(\diag(2,1)\) and then selecting singular matrices.
+
+Add the attained space \(U\) to finite control. With rational row bases \(B_U,B_{U'}\), compute the unique coordinate matrix \(T\) with \(B_U A=T B_{U'}\) for \(U'=UA\). Let \(E_U\) be \(B_U\) padded by zero rows. For a rank-preserving step, extend \(T\) to an invertible \(m\)-dimensional block matrix \(\widetilde T=\diag(T,I_{m-r})\). For a rank drop put \(T\) in the top-left rectangle and set other entries to zero. Then \(E_U A=\widetilde T E_{U'}\). Choose \(E_{U_0}=I\), so along each lifted path the original product is its lifted product times the final \(E_U\). The new singular labels occur only at strict drops and thus at most \(m\) times. Apply Theorem~\ref{thm:invertible} and take the finite union of the corresponding polynomial image closures. For the reverse criterion, the reversed run has exactly the original markings in reverse order and has the transposed product.
+\end{proof}
+
+\subsection{Decoupling cycle directions}\label{sec:directions}
+
+Fix a path through the finite condensation graph of strongly connected components, including the actual bridge edges. A component's cycle space is the rational span of its closed-walk displacements. Suppose each such space has dimension at most one. Merge parallel nonzero directions and let \(v_1,\ldots,v_g\) be primitive integral generators for the distinct lines on the component path.
+
+At a control position \(q\), form a reference effect \(a_q\) from the initial marking, following chosen reference paths from each component entry to its exit, the chosen bridges, and a reference path to \(q\) in its component. These paths concern the control graph only. With \(V=(v_1,\ldots,v_g)\), define
+\[
+ G_q=\{k\in\ZZ^g:a_q+Vk\ge0\}.
+\]
+A set has a finite product decomposition if it is a finite union of sets of the form \(S_1\times\cdots\times S_g\) with \(S_i\subseteq\ZZ\).
+
+\begin{theorem}\label{thm:directions}
+Suppose that on each component path the cycle spaces have dimension at most one, the distinct cycle directions are linearly independent, and every \(G_q\) has a finite product decomposition. These conditions are effective and Reach Closure is computable for arbitrary rational labels. The condition on \(G_q\) is equivalent to invariance under a common, coordinatewise two-sided truncation of the integers.
+\end{theorem}
+
+\begin{proof}
+Let \(\pi_q\) be the reference path from the component entry to \(q\). Along an internal edge \(e:q\to q'\) the residual displacement
+\(\delta_e+\delta(\pi_q)-\delta(\pi_{q'})\) belongs to the cycle space. Indeed, append a common return path from \(q'\) to the entry to obtain a difference of closed-walk displacements. Conversely on a closed walk the potentials telescope. Hence the dimension test is effective. In a nonzero component the residual is an integer multiple of its primitive vector. The bridge displacement is already included in the new reference effect. As a result every marking has the representation \(a_q+Vk\), and only one coefficient \(k_i\) can change in a component of direction \(v_i\). The initial \(k\) is zero. By independence a prescribed terminal marking determines at most one integer vector of final coefficients, which can be computed.
+
+For any relation of the displayed form, fixing all but one coordinate gives an interval of integers, possibly empty, unbounded, or a singleton. If a finite product decomposition exists, there are finitely many distinct such sections in each coordinate. Indeed each section is a union of a subcollection of a fixed finite family of factors. Choose \(H\) greater than the absolute values of all finite endpoints in these finite families. Each section is invariant under \(c_H(k)=\max(-H,\min(k,H))\). Replacing coordinates one by one yields the joint invariance. Conversely the fibers of this truncation give a finite product decomposition. The existence of \(H\) can be written in Presburger arithmetic, using universal quantification over two tuples with identical truncations. The relation defining \(c_H\) uses only linear inequalities and equalities. After a positive decision enumerate \(H\) until a witness is found. The argument includes \(g=0\).
+
+Fix a valid common \(H\). In each component, guess the truncated passive coefficients, which do not change there. In an inactive component guess all truncations. For each \(i\), a single signed counter replays the components active in \(i\), in their original order. In every passive segment it checks that its current truncation equals the guess, leaving the value unchanged. At a position of an active segment the already fixed passive truncations give a one-counter membership test, a finite union of truncation fibers. Check it when entering each position, including the component entry and exit. In a zero-direction component the guesses make the checks constants, leaving a regular path family. Boundary matching across bridges follows from the reference effects. The initial and final values of each replay counter are fixed.
+
+A signed counter is implemented by one ordinary counter with zero tests, storing its sign in finite control and its absolute value in the counter. Split each fixed update into unit updates. Branching at zero uses a zero test, and a positive test is a decrement followed by restoration. Truncation checks are fixed equalities or one-sided comparisons, implementable with the same operations. Auxiliary edges have the identity label. For the replay of direction \(i\), allocate a separate diagonal matrix block to each of its active components, and record that component's matrix product only in its block. Apply the one-counter Reach Closure algorithm, including its zero-test extension~\cite{AMNSW}.
+
+For fixed guesses, the independently chosen replay paths and regular paths concatenate in the original component order with the selected bridges. They form a true accepting run: each resource guard is checked under the actual active coefficient and the recorded passive truncations. Conversely a true run supplies those guesses and replay paths. Thus the matrix image is obtained by a polynomial map from these independent tuples of block products. The map inserts the bridges and multiplies in the original order. Taking the closure of the product image and the finite union over guesses and component paths gives the claimed exact closure.
+\end{proof}
+
+\paragraph{An elementary sufficient condition.}
+Suppose each direction has a private positive coordinate, and each coordinate shared among directions has only nonnegative coefficients. Private coordinates give uniform lower bounds on every \(k_i\) in each \(G_q\). Translate these lower bounds to zero. In those nonnegative coordinates, truncation at one more than the largest absolute reference offset preserves each resource inequality. A shared coordinate that receives a positive contribution from a saturated direction already has enough resource. A coordinate with a negative coefficient has this coefficient as its only nonzero term, and exceeding the threshold already makes its guard false. The conditions of the theorem can also hold with mixed shared signs. For example, \(u=(1,0,0,1,1)\), \(v=(0,1,-1,1,-1)\) have incompatible signs on the shared coordinates under any orientation. The second and third coordinates bound the coefficient of \(v\) in a finite interval at each position, leaving a finite family of lower bounds on the unbounded coefficient of \(u\).
+
+The local equivalence in Theorem~\ref{thm:directions} is a comparison-only case of monadic decomposability in Presburger arithmetic~\cite{HLRW,Monadic26}. Reference paths and cycle spaces are also used in geometric-dimension analyses of VASS~\cite{Geometric26}. The closure consequence here uses the exact simultaneous acceptance of all direction replays and recovers products in their original order.
+
+\begin{example}\label{ex:positive}
+Let \(u=(1,0,1)\), \(v=(0,1,1)\), and four successive components have loops of effects \(u,v,-u,-v\) with labels \(L=I+E_{21},I,P=E_{11},U=I+E_{12}\), respectively. In the second component include a zero-effect \(2I\) loop. The bridge from component 2 to 3 subtracts two shared tokens, and the next bridge restores them. From \((1,0,1)\) to zero the choices of repetitions must be \(n,j,n+1,j\) with \(j\ge2\), and the \(2I\) loop may occur any \(s\ge0\) times. The products are
+\[
+ 2^sL^nP^{n+1}U^j=2^s
+ \begin{pmatrix}1&j\\ n&nj\end{pmatrix}.
+\]
+Their closure is the determinantal hypersurface \(X_{11}X_{22}-X_{12}X_{21}=0\). Each parameter set is infinite, and the parameter map is onto the part of this hypersurface with \(X_{11}\ne0\) over \(\kk\) when its first parameter varies in \(\kk^\times\). This system has unbounded interfaces, unbounded singular occurrences and infinite row-space orbits in both orientations.
+\end{example}
+
+\subsection{Detecting finite accepting interfaces}
+
+\begin{theorem}\label{thm:interfaces}
+Suppose a finite collection of control schemes decomposes the accepted runs into successive, finitely controlled stages and fixed bridge edges. Assume that a fixed-endpoint matrix closure algorithm is available for each stage. It is decidable whether each stage interface has a finite set of markings on full accepting runs. If all these sets are finite, Reach Closure is computable.
+\end{theorem}
+
+\begin{proof}
+For a given cut, use independent counter copies to execute the prefix forward from the initial configuration and the suffix backward from the final configuration. Require the specified cut states, and then enter a region that can decrement coordinate \(i\) of both copies simultaneously, for every \(i\). Make the exact target zero on both copies. The two cut markings can be drained exactly when they are equal. The number of synchronized decrements at \(i\) then equals the common cut coordinate.
+
+The number of occurrences of a designated edge on exact accepting runs is unbounded precisely when that edge occurs inside a stage of some perfect decomposition leaf. In one direction, the positive homogeneous circulations and the realization in Lemma~\ref{lem:pumps} give actual runs with arbitrarily many occurrences. In the other direction, each leaf has only finitely many fixed bridges. Thus we can test each drain edge. When bounded, find a bound by successive ordinary reachability tests for at least \(n\) occurrences, using a finite control counter saturated at \(n\). This search eventually terminates. Enumerate the interface markings within these bounds, enforce the bridge equations, and compute the closure on each stage for every fixed choice. Local runs with matching endpoints concatenate exactly. Polynomial multiplication and finite union now recover the global closure.
+\end{proof}
+
+\section{Obstructions and open case}
+
+\paragraph{Mixed-sign comparisons.}
+For \(u=(1,0,1)\) and \(v=(0,1,-1)\), take phases \(u,v,-u,-v\) and require return to zero. Matching the private coordinates forces the phase lengths to be \(a,b,a,b\). The shared coordinate becomes \(-b\) at the end of phase 3. Hence \(b=0\) on actual runs. Ignoring the shared guard admits \(a=b=1\), which introduces a rank-one projection if the second phase carries that label and the others carry \(I\). No independent finite partition of the two coefficients can in general express the comparison \(k_u\ge k_v\), since fixing \(k_v\) yields infinitely many distinct sections. This excludes the local separation in Theorem~\ref{thm:directions} for such guards.
+
+\paragraph{Rank filters.}
+For \(R=E_{21}\), \(A=I+E_{12}\), \(B=I-E_{12}\), the product \(RA^iB^jR=(i-j)R\). On the regular language \(ra^*b^*r\), filtering for a nonzero product yields a nonregular sublanguage. Otherwise the relative complement would recognize \(ra^n b^n r\). Even for rank one, exact rank filtering need not be a finite-control operation.
+
+\paragraph{All terminal congruences.}
+From zero at state \(s\), require exact return to the same configuration. There is an increment edge to \(q\) labeled by a nontrivial rank-one projection \(P\), an increment loop at \(q\) labeled by \(I\), and a zero-effect return edge labeled by \(I\). The exact closure is \(\{I\}\). For every modulus \(k\ge1\) there is a return of positive marking \(k\) and product \(P\). The intersection of the closures of all terminal congruence approximations therefore contains \(P\), even though the exact closure does not. This example also defeats simultaneous tests of any fixed finite list of moduli.
+
+\paragraph{A bounded-word exception.}
+If an exact path language is contained in a supplied finite union of schemes \(u_0v_1^{n_1}u_1\cdots v_j^{n_j}u_j\), its closure is computable directly. For each scheme the starting marking of a repeated loop segment is affine in earlier exponents. With \(n_i>0\), the least value of each coordinate occurs at the first or last iteration, after including the fixed minimum over one loop's prefixes. Splitting on \(n_i=0\) therefore describes valid exponents by Presburger conditions, including exact termination. Split each exponent additionally at \(m\). Fitting decomposition makes the large powers invertible-block powers with a zero nilpotent block. On a linear component of the exponent set, represent all the large powers in separate blocks. Each period gives a commuting block generator, and the matrix monoid closure and polynomial reconstruction compute the answer. A set of schemes representing only a witness of each reachable marking does not necessarily have the same matrix closure as the full path language.
+
+The unrestricted exact problem remains open. The decompositions above rely on finite row spaces, independent cycle replays, or bounded interfaces. They do not control arbitrary singular labels in an SCC with several interacting, unbounded cycle directions. The examples identify specific failed reductions and provide no undecidability claim for ordinary VASS.
+
+\paragraph{Reproducibility.}
+The accompanying offline checks illustrate the hypotheses and failures. They independently compare a matrix-group reduction on finite permutation instances, row-space lifting and decoding, and direct physical-counter paths against the direction decomposition. The general algorithms above are established by the proofs.
+
+\begin{thebibliography}{20}
+\bibitem{AMNSW}
+R. Ait El Manssour, M. Naraghi, M. Shirmohammadi, and J. Worrell.
+Algebraic closure of matrix sets recognized by 1-VASS.
+\emph{SODA}, 2026. \href{https://arxiv.org/abs/2507.09373}{arXiv:2507.09373}.
+\bibitem{HOPW}
+E. Hrushovski, J. Ouaknine, A. Pouly, and J. Worrell.
+Polynomial invariants for affine programs.
+\emph{LICS}, 2018. \href{https://arxiv.org/abs/1802.01810}{arXiv:1802.01810}.
+See also the extended journal treatment, \href{https://doi.org/10.1145/3614319}{JACM, 2023}.
+\bibitem{LS}
+J. Leroux and S. Schmitz.
+Demystifying reachability in vector addition systems.
+\emph{LICS}, 2015. Full version \href{https://arxiv.org/abs/1503.00745}{arXiv:1503.00745}.
+\bibitem{Burnside}
+R. Guttenberg, N. Lhote, M. Shirmohammadi, and J. Worrell.
+Burnside problems for matrix semigroup quotients with applications to border complexity.
+\href{https://arxiv.org/abs/2611.26102}{arXiv:2611.26102}, 2026.
+\bibitem{KM}
+E. Keskin and R. Meyer.
+On the separability problem of VASS reachability languages.
+\emph{LICS}, 2024. Full version \href{https://arxiv.org/abs/2401.16095}{arXiv:2401.16095}.
+\bibitem{HLRW}
+M. Hague, A. W. Lin, P. R\"ummer, and Z. Wu.
+Monadic decomposition in integer linear arithmetic.
+\emph{IJCAR}, 2020. \href{https://arxiv.org/abs/2004.12371}{arXiv:2004.12371}.
+\bibitem{Monadic26}
+M. Ganardi and M. Ricros.
+Constructing small monadic decompositions in Presburger arithmetic.
+\emph{LICS}, 2026. \href{https://doi.org/10.4230/LIPIcs.LICS.2026.47}{LIPIcs 380, Article 47}.
+\bibitem{Geometric26}
+W. Czerwi\'nski, R. Guttenberg, {\L}. Orlikowski, H. Sinclair-Banks, and Y. Zheng.
+Exploring VASS parameterised by geometric dimension.
+\emph{ICALP}, 2026. \href{https://doi.org/10.4230/LIPIcs.ICALP.2026.177}{LIPIcs 374, Article 177}.
+\end{thebibliography}
+\end{document}

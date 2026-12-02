@@ -1,0 +1,24 @@
+{
+  "offline_python": "3.14.2",
+  "new_audit": {
+    "macro_transfer_checks": 26244,
+    "words_checked": 1093
+  },
+  "replays_matched": [
+    "check_cover_closure.py",
+    "check_adversarial_review.py",
+    "check_singular_reach.py",
+    "check_dichotomy.py",
+    "check_second_axis.py",
+    "check_pair_identities.py",
+    "check_ordered_interface.py"
+  ],
+  "archive_members": 26,
+  "archive_sha256": "db366427a216cbca5fba70ecd055c2f8f59a17db3d9a3c461dcfb598835d4013",
+  "historical_files_matched": 325,
+  "cached_compilation_and_layout": {
+    "01-VASS": 12,
+    "02-SQL": 17
+  },
+  "zip_integrity": "pass"
+}

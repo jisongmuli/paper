@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\kk}{\overline{\mathbb Q}}
+\newcommand{\GNFO}{\mathrm{GNFO}}
+\newcommand{\CL}{C^2}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\NULL}{\texttt{NULL}}
+\newcommand{\adom}{\operatorname{adom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Parikh}{Parikh}
+\title{Two Structural Axes of SQL Bag Equivalence\\
+\large Graph Dichotomies, Guarded Counting, and Ordered Two-Variable Counting Ideals}
+\author{Yang Li\\[-1pt]\small School of Computer Science, Xi'an University of Posts and Telecommunications}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+SQL bag equivalence asks whether two queries return each row with the same multiplicity on every legal finite database. We separate the support of a database from the positive multiplicities of its stored tuples. After this separation, equivalence reduces to a finite family of equalities between counts of satisfying assignments. On the data axis, for a fixed minor-closed class of support graphs, the resulting decidability thresholds are bounded treewidth with equality, bounded matching number with a free linear order, and bounded vertex count with Presburger comparisons. Each decidable case has a computable bound on counterexample rows per table. One outermost bag difference or bag intersection separates freely repeatable inputs from key-controlled inputs. On the query axis, we prove decidability of assignment-count comparison in guarded-negation logic with constants, and obtain undecidability when selected functionality or comparison features are added. Two-variable counting logic recovers decidability for several key and foreign-key constraints. In this logic, with equality or one linear order and its successor, we compute a finite basis for all polynomial identities among given counts of unary and binary definable sets. The ordered construction preserves the entire word of vertex colors and computes its ordered-pair statistics by unipotent matrix products.
+\end{abstract}
+
+\section{Introduction}
+
+In SQL, repeated rows matter even when no query contains an aggregate. A join multiplies input multiplicities, projection adds the multiplicities of rows that become equal, and an outer join can create a NULL-padded row when a match is missing. A local rewrite can therefore preserve the set of output values and still change the query. The decision problem studied here asks whether any finite legal database can reveal a difference in multiplicity. The complementary problem is to find a finite counterexample with few physical rows.
+
+The source of a difference can be divided in two. First, the \emph{support} of the database decides whether a match exists and whether a row survives \texttt{DISTINCT}. Second, the multiplicities of the supported tuples determine how many copies each surviving source produces. For example, compare filtering a nullable right-side column by \texttt{IS NULL} after a left join with moving that condition to its \texttt{ON} clause. If the only right match contains a non-NULL value, the first query discards the matched row. The rewrite can make the match disappear and emit a new NULL-padded row. Once the supported facts are fixed, this change can be represented by coefficients of the input multiplicity variables. Even a bound for the support has to account for missing witnesses of this kind.
+
+We use the coefficient representation to study two axes. The first restricts the graphs carried by the stored values and permits the full query language specified below. The second restricts the logic of the coefficient tests and permits all finite data graphs. The data-axis thresholds are exact for minor-closed classes and the stated language. On the query axis we give exact thresholds for some named fragments and additional sufficient conditions. An input outside these fragments must be checked by other means.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Axis & Scalar or logical fragment & Decidability criterion or result\\
+\midrule
+Data & Equality & Bounded treewidth\\
+Data & Free linear order & Bounded matching number\\
+Data & Presburger predicates & Bounded vertex count\\
+Query & Guarded negation with equality & Assignment-count comparisons\\
+Query & Two variables, equality or one order & Full unary/binary counting ideals\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item We factor bag equivalence through a parameterized assignment-count inequality. Weighted tree automata decide the resulting comparisons on regular tree presentations of database supports and give explicit bounds on the number of counterexample rows. This yields three structural dichotomies and a separate boundary for a single top-level bag operation.
+\item On unrestricted supports, we decide the assignment-count inequality for guarded-negation formulas by cloning elements while preserving their equality patterns inside facts. We identify the effect of functional keys, unguarded disequality, and free order. We also place a source-preserving outer-join bound and an acyclic foreign-key bound at the same coefficient interface.
+\item For two-variable logic with counting we compute a basis of the \emph{entire} vanishing ideal of any specified unary and binary counts. The result allows one order and its successor. In the ordered case it uses an exact color-word construction and counts ordered subsequences with matrix products. We separate bounded and unbounded capacities of unconstrained pairs on each irreducible component of the summary closure.
+\end{enumerate}
+
+\section{Database supports and the coefficient interface}\label{sec:interface}
+
+\begin{definition}[Query model]
+A finite database is a finite bag for each relation symbol of a finite, input schema. The support of a bag records each distinct stored tuple once. The active domain consists of actually stored non-NULL values. The support graph is the simple graph on that domain with an edge between distinct values in a common stored tuple. Scalar comparisons, names used only by the query, NULL, and repetition of facts add no vertices or edges.
+
+Queries allow scans, products and inner joins, left joins, semi- and anti-joins, row filters, bag projection, \texttt{UNION ALL}, and arbitrary \texttt{DISTINCT} and set union, intersection, and difference. Aliases can scan the same table. Projections read columns and named constants or choose among them with conditional expressions. They do not create new scalar values. A scalar predicate may use the comparisons specified by the fragment. It is translated using SQL's three truth values. Equality of output rows for counting multiplicities identifies NULL with NULL in corresponding positions. The base language has no aggregation, recursion, row limits, or bag difference or intersection.
+
+A legal support satisfies the schema's primary keys, unique constraints, foreign keys, and non-null conditions. For each supported fact, the constraints either force multiplicity one or leave its positive multiplicity free. We use ordinary \texttt{NULLS DISTINCT} behavior for nullable unique columns, and the ordinary foreign-key semantics in which a triggering tuple requires a matching target. Supported variants with different NULL behavior must give the same fixed/free form. We do not allow arithmetic, order, or equality on row identifiers.
+\end{definition}
+
+For a support \(D\), give each freely repeatable fact \(u\) of table \(A\) an independent indeterminate \(X_{A,u}\). Let \(d_A\) bound the number of scans of \(A\) in either query. Each output multiplicity on \(D\) is a polynomial in the fact variables, with degree at most \(d_A\) in the block for table \(A\). The construction of the polynomials is also an effective logical compilation.
+
+\begin{lemma}[Compilation and interpolation]\label{lem:coeff}
+For every pair of queries, non-equivalence over any allowed family of supports is equivalent to satisfiability on that family of at least one of finitely many tests
+\begin{equation}\label{eq:interface}
+ \exists \bar z\bigl(\chi(\bar z)\ \wedge\
+                  \#\bar x\,\varphi(\bar x,\bar z)
+                  \ne \#\bar y\,\psi(\bar y,\bar z)\bigr).
+\end{equation}
+Here the count is of ordered satisfying assignments. Formulas are first-order with the allowed scalar predicates, with the distinguished NULL value and query constants. The parameter tuple names the output tuple and the distinct selected facts of a candidate monomial. Over a support witnessing a nonzero coefficient, at most \(d_A\) extra physical copies of facts of table \(A\) are needed.
+\end{lemma}
+
+\begin{proof}
+Use a finite list of templates. A template has a tuple of element variables, a logical support condition, an output tuple, and a product of input weights. A scan contributes its support atom and its fact variable or weight one. Different occurrences of a scan are different binding sites, but two occurrences binding the same repeatable fact use the same variable. A filter adds its TRUE condition. Projection changes the return tuple while retaining the bound variables and their contributions. Join combines templates by multiplication, and \texttt{UNION ALL} concatenates their indexed lists.
+
+The existence of a result with a given tuple is a disjunction of existential tests on these templates. This test depends only on support because all contributions have positive weight. For a left join, add matched templates and another family returning a padded right tuple for each left source with no matching right source. Test the absence of a match using the \texttt{ON} condition, before post-join filters. Semi- and anti-joins select left templates using existence or absence. \texttt{DISTINCT} has a new tuple of variables for the returned tuple and a single Boolean existence test; its weight is one. Set operations combine such tests. In particular an internal \texttt{DISTINCT} can create variables counted after a later projection even though it discards its input multiplicity.
+
+To read a coefficient, enumerate candidate exponents whose table-wise sum is at most \(d_A\). Mark the output and the distinct facts of positive exponent. For each template, enumerate a binding of its variable-weight occurrences to the marked facts with exactly the required exponents. Each satisfying assignment of that template determines at most one such binding, because facts marked in one table are distinct. Fixed-weight scans still require support facts and their variables can contribute to the count. Take the finite sum of the resulting assignment counts. Indexed disjoint summands can be combined into a single count by a finite set of distinct tag constants and constant padding, with the constants external to the support graph. We also use finite sums directly when applying logics sensitive to the number of variables.
+
+A difference polynomial with a nonzero coefficient has a nonzero value on the interpolation grid \(X_{A,u}=1+y_{A,u}\), with \(y_{A,u}\in\NN\) and \(\sum_u y_{A,u}\le d_A\) in each table. The evaluation matrix of the binomial basis \(\prod_u\binom{y_{A,u}}{\alpha_u}\), indexed by vectors of total degree at most \(d_A\), has diagonal one and is triangular in total-degree order. Take the product of these grids over the tables. They leave all forced multiplicities at one. Conversely any difference on a legal input gives a nonzero coefficient on its support.
+\end{proof}
+
+The interface is exact in the other direction for formulas over the non-NULL active domain with no external-domain quantification. For each side of \eqref{eq:interface}, use the non-NULL domain extracted from the stored columns, or a supplied unary domain table, and form distinct satisfying assignments to \((\bar z,\bar x)\) or \((\bar z,\bar y)\). Then project with multiplicity onto \(\bar z\). Atoms, existential quantification, and negation over assignments can be implemented by match and absence tests with a non-NULL right anchor. Even left joins and filters suffice: form the domain products by matching all pairs and retaining only genuine matches, and implement a complement by retaining only the padding rows against the subformula's answer. A common nonempty domain serves as a carrier for closed formulas and constant outputs. The lower bounds below use such a carrier and return empty bags when it is absent. This translation uses one outermost count comparison, without assuming an arbitrarily nested logic of equal cardinalities.
+
+\section{The data axis}\label{sec:data}
+
+Use a nonempty fixed minor-closed family \(\mathcal C\) of finite simple graphs, and permit the schema and queries to vary. An effective uniform presentation of the family is a finite list of excluded minors. For order we use an unbounded freely interpreted order type (for example an infinite dense ordered domain with finitely many names in their specified order). For arithmetic use arbitrary-precision integers or natural numbers; arithmetic is used by predicates only. These hypotheses ensure the finite scalar patterns in the reductions below can be realized.
+
+\begin{theorem}[Support-graph dichotomies]\label{thm:data}
+Under equality, bag equivalence over supports in \(\mathcal C\) is decidable exactly when \(\mathcal C\) has bounded treewidth. With a free linear order, it is decidable exactly when \(\mathcal C\) has bounded matching number. With Presburger tests, it is decidable exactly when \(\mathcal C\) has bounded vertex count. Each decidable case admits a computable uniform sufficient bound on physical counterexample rows per table. Each undecidable case is \(\Pi^0_1\)-complete and admits no such computable bound.
+\end{theorem}
+
+\subsection{Counting on finite tree presentations}
+
+\begin{proposition}\label{prop:trees}
+Suppose that all legal supports have a regular finite tree encoding with an effective one-dimensional MSO interpretation with finitely many copies. Decoding identifies each ordinary element by a unique node and copy number; finitely many special values may be interpreted independently. All accepted encodings decode to legal supports. The scalar tests and forced/free conditions are MSO-interpretable. Then bag equivalence is decidable. For a coefficient automaton of dimension \(N\), a nonzero coefficient has a witness of tree height at most \(N\).
+\end{proposition}
+
+\begin{proof}
+For each external coordinate (including fact and output coordinates), use disjoint tags for active elements, NULL, and query constants not in the support. Identify equal constants before tagging. For the active choice, mark a unique node and copy number. A stored constant must use that active choice, with its identity required by the interpretation. A missing constant is checked as such and uses no node choice. These rules also apply to every still-counted assignment variable of each template, including the variables of key-controlled scans and of \texttt{DISTINCT} outputs. A padding value and an actually stored NULL can share a value tag, but derive from different support conditions. An internal existential variable below a \texttt{DISTINCT} is used only as part of a Boolean existence test.
+
+Fix a template, factor binding, and selection of special-value tags. For the counted variables with active tags, put one single-point mark per variable on the expanded alphabet. Marks may coincide when variables take the same value. An MSO formula verifies the coefficient test, including single occurrence of each mark and legal interpretation of all tags. Build a deterministic bottom-up automaton for this test and erase the counted marks. Summing the transitions over their preimages gives a rational weighted automaton on the remaining input; its value is the number of legal expansions. Each satisfying assignment is counted exactly once because a special value has no position to choose, and an active value has exactly one. Sum the mutually exclusive tag branches and the template and factor-binding contributions, then take the difference of the two sides. A support with more than one encoding is evaluated on each encoding independently.
+
+For the resulting automaton, compute the span of its evaluations on trees by increasing tree height. Symbol operations are multilinear in the child vectors. Once two consecutive spans agree, the space is closed under every symbol and remains stationary. Growth is bounded by \(N\), the dimension. The final linear form is nonzero on some evaluation if and only if it is nonzero on one at height at most \(N\). An encoding of branching bound \(b\) and copy number \(c\) at that height has at most \(L=c\sum_{i=0}^{N}b^i+c_0\) elements, including \(c_0\) special values. For arity \(a\), the number of physical rows needed in \(A\) is at most \(L^a+d_A\) by Lemma~\ref{lem:coeff}. Maximize over the finite list of coefficient automata.
+\end{proof}
+
+\subsection{The three positive cases}
+
+\paragraph{Bounded treewidth with equality.}
+Use a finite-tree encoding of width-\(k\) tree decompositions. Each bag has at most \(k+1\) numbered slots. An edge between decomposition bags carries the partial matching of child slots to their parent slots. A vertex is represented by its highest occurrence and slot. The set of bags containing the distinct non-NULL values of a tuple is nonempty: the values form a clique, so their connected occurrence subtrees intersect by the tree Helly property. Place a fact label at one such bag. NULL is a special value. The encoding interprets equality, support atoms, and constants, including names not stored. Additional copies of a fact's label can be prohibited or read as a Boolean relation. Excluded minors are MSO tests on the interpretation: guess disjoint, nonempty, connected branch sets and verify each required edge. Keys and foreign keys are first-order support conditions, and fixed/free status is similarly definable. This gives the regular encoding of Proposition~\ref{prop:trees}.
+
+\paragraph{Bounded matching with order.}
+For a class of matching number at most \(k\), the endpoints of a maximal matching form a vertex cover of size at most \(2k\). Mark these vertices by slots in a word listing the finite order type of all stored values and relevant constants. Any fact contains at most one distinct non-NULL value outside the cover; otherwise that fact itself supplies an uncovered edge. Store facts involving only cover slots and NULL in a finite header. Store the other facts at the position of their unique outside value using finite tuple-pattern labels. MSO checks the support restrictions and decodes order by word order. This applies to a free order. Additional fixed constant interval capacities, if given and effectively finite or unbounded, can be enforced by finite-state counts. Comparisons restricted to a data value and a named constant also admit the bounded-treewidth encoding, by labeling each value with its constant interval.
+
+\paragraph{Bounded vertex count with arithmetic.}
+If at most \(K\) values can be stored, enumerate supports over \(K\) distinguished non-NULL slots and NULL, with a finite set of extra query constants. For each support, enumerate the finite truth pattern of all scalar atoms instantiated on these slots throughout the two queries. Presburger satisfiability decides whether all the required truth values can hold together with the distinctness conditions and the named constants. On a realizable pattern compute the coefficient polynomials directly. An arity-\(a\) table needs at most \((K+1)^a+d_A\) rows. This proof works for any comparison theory with decidable realizability of its finite patterns.
+
+\subsection{The three negative cases}
+
+\paragraph{Unbounded treewidth.}
+The excluded grid theorem implies that \(\mathcal C\) contains arbitrarily large rectangular grid graphs~\cite{RST}. Build a first-order sentence for a finite accepting tape computation. Use binary partial injections \(H,V\) for a next cell and a next time. Require a corner with no incoming \(H\) or \(V\). Along a step in either direction, require the availability of a predecessor and a successor in the other direction to be unchanged. At each vertex with both successors, require their successors in the opposite order to meet.
+
+The paths from the corner in either direction are finite chains since partial injections cannot repeat on a forward path from a vertex with no predecessor. The boundary conditions and commuting squares extend those chains to a rectangle. Its coordinates are distinct: in an equation between two positions, injectivity of \(V\) cancels their common vertical steps. Unequal heights would yield a vertical predecessor on the bottom edge, and at equal heights injectivity along the bottom chain gives an equal horizontal position. Give each vertex a unary tape/state label. Require the initial row, the local deterministic update using the previous row's center and its neighbors, and an accepting head in the terminal row. Boundary cells use the appropriate local rules and prohibit the head moving past the boundary. The rectangle extracted from any finite model has exactly one head in each row, by the initial and update rules, and yields an authentic accepting computation. Conversely an accepting run fits a sufficiently wide rectangle, with grid support and unary labels. Thus the sentence has a finite model in \(\mathcal C\) exactly when the machine accepts.
+
+\paragraph{Unbounded matching.}
+A minor-closed family with unbounded matching number contains every disjoint union of edges and isolated vertices. With order and such supports we can interpret any finite directed graph, following the ordered matching construction in~\cite{Twin}. Put a unary marked vertex at the beginning of each block. For every directed edge, create its own source and target endpoint in the respective blocks, and pair the endpoints using an ordered binary fact. Use orientation in the fact independently of their order on the domain. The owner of an endpoint \(p\) is the last marker before \(p\). This is first-order, and directed edges between interpreted vertices are obtained by following owners through endpoint pairs. Every ordered input interprets a finite graph, even if it has extraneous endpoint facts. Every finite nonempty directed graph has such an ordered matching presentation. The one-binary-relation case of finite satisfiability is undecidable~\cite{Trakhtenbrot}; relativize its formulas to markers and use the interpretation.
+
+\paragraph{Unbounded vertex count.}
+The family contains all finite edgeless graphs. Use two unary tables \(U,S\). On \(U\), interpret \(E(x,y)\) by \(\exists s\,(S(s)\wedge s=2x+y)\). For vertices named by \(4^i\), distinct ordered pairs have distinct codes: either two base-four digits \(2,1\) occupy their ordered positions, or a single digit \(3\) records a self-loop. Store precisely the required codes in \(S\). This recovers arbitrary finite graphs without storing any nonunary facts. As every possible input still interprets a finite graph, this reduces finite satisfiability again. The only arithmetic required is addition and equality.
+
+In each reduction, the support sentence yields a query equivalent to the empty result exactly if it has no legal witness. This uses the compilation after Lemma~\ref{lem:coeff}, with a nonempty domain carrier. All witness tables may have full-tuple keys and the SQL uses just left joins, row filters and a final constant projection, with repeated bindings. By choosing the right side of an outer join to return an anchored witness, the difference can even be expressed as replacing a single root \texttt{ON TRUE} by \texttt{ON FALSE}, with a common post-join non-NULL anchor filter. The shared right subtree may be arbitrarily complex.
+
+Enumeration of finite supports and legal multiplicities, together with testers for realizable scalar patterns, semidecides non-equivalence. The reductions give the converse hardness for equivalence. A computable physical row bound would allow a finite enumeration of all supports and scalar patterns of that size, contradicting undecidability. For finite excluded-minor lists the three boundedness tests amount respectively to whether some excluded graph is planar, is a disjoint union of edges and isolated vertices, or is edgeless. Large grids contain every fixed planar graph as a minor. Large matchings and large edgeless graphs give the corresponding tests for the other two parameters. This proves Theorem~\ref{thm:data}.
+
+\subsection{One top-level bag operation}
+
+\begin{theorem}\label{thm:bagop}
+With equality and one additional outermost \texttt{EXCEPT ALL} or \texttt{INTERSECT ALL}, bag equivalence is undecidable for every nonempty \(\mathcal C\) if freely repeatable base tables are allowed. If every supported input tuple has multiplicity one, it is decidable exactly when the vertex count of \(\mathcal C\) is bounded.
+\end{theorem}
+
+\begin{proof}
+Given an integer polynomial \(P(n_1,\ldots,n_r)\), express \(1-P^2=H_+-H_-\) with nonnegative coefficients in \(H_+,H_-\). Products of aliases, constant projections and \texttt{UNION ALL} realize these polynomials in table multiplicities. Multiply both by the multiplicity \(a\) of one common anchor subquery. Bag difference yields \(\max(0,a(1-P^2))\), so comparison to empty detects \(P=0\) with \(a>0\). For bag intersection compare \(\min(aH_+,aH_-)\) with \(aH_+\); these disagree precisely under the same condition. With freely repeatable tables use multiplicities of NULL rows in unary tables, including the anchor. Every required tuple of variable values is realized with an empty active graph. With all base tuples fixed to multiplicity one, use row counts of keyed unary tables over isolated vertices. If vertex count is unbounded, any required values and an anchor are realized. Hilbert's tenth problem yields the lower bounds~\cite{Mat,IR}. If fully key-controlled supports are bounded in vertices, the finite support and scalar-pattern enumeration decides both queries, including the indicated bag operations.
+\end{proof}
+
+\section{The query axis on unrestricted supports}\label{sec:query}
+
+\subsection{Guarded assignment-count comparisons}
+
+Guarded-negation first-order logic, \(\GNFO\), admits positive first-order operations and negations guarded by an atom containing the free variables of the negated formula. Closed negations are allowed. A negation with one free variable can be guarded by reflexive equality. We work over finite relational structures with equality and named constants.
+
+\begin{theorem}\label{thm:gnfo}
+Given a \(\GNFO\) sentence \(\Gamma\), parameters, and two finite sums of assignment counts of \(\GNFO\) formulas, it is decidable whether a finite model of \(\Gamma\) and a parameter assignment make the sums unequal. The formulas' counted variables need not share a guard and their arities may differ. There is an effective finite counterexample bound.
+\end{theorem}
+
+\begin{proof}
+Interpret the parameter values as additional names. In any candidate model \(D\), fix the interpretations of all names. Replace each unnamed element \(a\) by a nonempty fiber of \(n_a\) copies. To lift a relational tuple, choose one copy for each distinct base element in it and reuse that copy at all its occurrences in the tuple. Every fiberwise map between such expansions preserves positive atoms. If the map takes a tuple satisfying a guard to another expansion, a fiberwise map back can be chosen to recover the guarded tuple: one fact of the source contains at most one copy of each base element. By induction, every fiberwise map preserves all \(\GNFO\) formulas in the forward direction. For guarded negation apply the induction hypothesis to the map back on the variables of the negated formula, and for a closed negation choose any fiberwise map back. Constants remain fixed.
+
+For a counted assignment, keep its used copies and one representative of each otherwise unused fiber. The expansions before and after this choice have fiberwise maps in both directions fixing the assignment. Hence the truth of the formula depends only on the pairwise identity pattern of the used copies, the base structure, and the named values. The difference of the two count sums is a polynomial in the \(n_a\), expressed as
+\[
+ \sum_{\mathbf k} c_{\mathbf k}(D)\prod_a\binom{n_a}{k_a}.
+\]
+The sum of the \(k_a\) is at most the largest counted arity \(r\). For a fixed choice of actual used subsets of size \(\mathbf k\), the coefficient counts all assignments using exactly those subsets; the choice of subsets is immaterial by symmetry.
+
+If there is a finite counterexample, view it as a base model with all \(n_a=1\). At least one coefficient with all \(k_a\in\{0,1\}\) differs from zero. To check such a coefficient, introduce names for exactly the unnamed base elements with \(k_a=1\), require them distinct from one another and from the originally named values, and enumerate all assignments using those names and any of the original named values. Each newly named value must be used. Enumerate equality types among the original names, and count each actual named value only once. Each relevant grounded formula is a \(\GNFO\) sentence, so we can test each truth pattern in which the coefficient is nonzero, conjoined with \(\Gamma\) and the naming constraints. The latter are tests on closed equalities. Finite satisfiability with constants is decidable~\cite{GNFO}.
+
+If a tested coefficient is nonzero, linear independence of the binomial basis makes the difference polynomial nonzero. The interpolation grid \(n_a=1+y_a\), \(\sum_a y_a\le r\), gives a nonzero evaluation with at most \(r\) added elements. The new names used solely for testing the coefficient are not protected from cloning afterwards. The formula \(\Gamma\) is preserved, as shown above. A computable bound follows by enumerating a finite model of one of the finitely many satisfiable coefficient tests and using the grid.
+\end{proof}
+
+Full-tuple constraints fit this result whenever the coefficient conditions themselves belong to \(\GNFO\). A full-tuple key affects weights or non-null tests. An inclusion of projections, including a foreign key with a full-tuple target key, checks an existential requirement under the triggering fact's guard. Such rules may form cycles. A proper-subtuple key can instead require a unique value in a different position. A fact \(R(a,b)\) with key \(a\) would yield two distinct outputs for that key if \(a\) is fixed and \(b\) is cloned. The preservation theorem therefore has a real restriction. One may eliminate unguarded disequality on visible count coordinates by inclusion--exclusion against their equalities; a disequality hidden inside an existential condition can change existence when a fiber is cloned.
+
+\subsection{Undecidability from selected keys and comparisons}
+
+\begin{theorem}\label{thm:keys}
+Finite satisfiability of guarded-negation conditions becomes undecidable on unrestricted graphs if the schema may impose proper-subtuple functionality. Two binary step relations and their reverse relations, each with a non-NULL source key, suffice. The result already holds for the ability to impose one such key on a binary relation together with a second unconstrained binary relation and unary labels. Without keys, permitting unguarded disequality in the relevant functionality tests also suffices. With free order admitted as an atomic guard, undecidability holds on every minor-closed support class of unbounded matching number.
+\end{theorem}
+
+\begin{proof}
+For the first claim use the rectangular computation in Section~\ref{sec:data}. The four keyed relations store the two step relations and their inverses. Enforce the inverse identities by guarded inclusion in each direction. Functionality and injectivity are then given by the keys. The computation constraints use only closed and unary negation: along an edge one compares availability predicates at its endpoints; the absence of a required commuting square is a failure test with one free corner; each forbidden tape update is a closed existential pattern. The initial and accepting requirements are as before. The witnessing grids are allowed in every minor-closed class of unbounded treewidth. Replacing a primary key with nullable uniqueness preserves this construction when the simulated facts are filtered to non-NULL endpoints.
+
+For the one-key claim, let \(F\) be the functional horizontal edge relation and \(V\) the unconstrained time relation. Modify the deterministic simulated machine so that between simulation steps it extends a unary clock on its tape. A run that never accepts visits unboundedly many cells and cannot repeat a complete configuration. After acceptance it enters a fixed configuration. Use unary predicates \(S,E,B\) for left boundary, right boundary, and initial row. Require a point in \(S\cap B\), no \(F\)-predecessor at an \(S\) point, and \(E\) exactly at points without \(F\)-successor. Propagate \(B\) along \(F\). Require \(V\) to preserve \(S,E\) in both directions, and give each \(S\) point some \(S\)-successor under \(V\). The alignment axiom is
+\[
+ \neg\exists x,y\,\bigl(V(x,y)\wedge F^+(x)\wedge
+    \neg\exists x',y'\,(F(x,x')\wedge F(y,y')\wedge V(x',y'))\bigr),
+\]
+where \(F^+\) means existence of an \(F\)-successor. The inner negation is guarded by \(V(x,y)\). Each cell has one tape/state label. Impose the initial labeling on \(B\), and on every \(V\) edge prohibit each illegal local update pattern, including the cases of a missing neighbor. For internal cells quantify all choices of a left predecessor and the right successor in the forbidden patterns. Missing left neighbors in the selected rows occur at their \(S\) starts; missing right neighbors occur at \(E\). These are positive patterns under closed negation and unary boundary tests.
+
+From the initial point repeatedly select an \(S\)-to-\(S\) time successor. In each row follow its unique horizontal successor, unfolding any cycle as an infinite sequence. Alignment and boundary propagation give \(V\) edges at all paired coordinates and equal termination of finite rows. Every actual neighbor in this unfolding is among the checked neighbors. Therefore these rows give the authentic deterministic run, with blanks beyond the finite right boundary when it exists. The structure is finite, so some chosen \(S\) point repeats and gives the same entire configuration. This forces acceptance. Conversely a finite accepting computation supplies a rectangle, appending a \(V\)-self-loop on each final-row cell. These loops preserve the support graph. The syntax uses one functional horizontal relation. If only that keyed binary table and unary tables are permitted, the equality support graph is a pseudoforest, of treewidth at most two, and Theorem~\ref{thm:data} applies to the full base language. The second binary relation allows the lower bound.
+
+For the disequality claim replace functionality by a closed prohibition of \(F(x,y)\wedge F(x,z)\wedge y\ne z\) and do the same for inverses, or directly for injectivity. With free order, \(y<z\) or \(z<y\) expresses disequality. To attain the matching threshold, interpret the grid relations by ordered matching as before. The owner formula for a marker \(m\) and endpoint \(p\) is
+\[
+ \operatorname{Marker}(m)\wedge m<p\wedge
+ \neg\exists m'\,(\operatorname{Marker}(m')\wedge m<m'\wedge m'<p).
+\]
+Here \(m<p\) is the guard for the two free variables. Substitute the interpreted steps at positive occurrences and under unary or closed negations in the grid conditions. Injectivity and functionality use closed prohibitions of positive patterns and order comparisons. No interpreted step formula is needed as a replacement for a guard atom. This gives the claimed \(\GNFO\) lower bound with order guards. Each satisfiability reduction also yields a bag non-equivalence test via the interface, even when the witness output is just one constant.
+\end{proof}
+
+\subsection{Quantitative support arguments at the same interface}
+
+\begin{proposition}[Acyclic target closure]\label{prop:fk}
+For positive bag queries using scans, filters, projection, \texttt{UNION ALL}, and inner joins, let a source read at most \(r\) facts. Assume the foreign-key graph of tables is acyclic of height \(h\), each fact triggers at most \(b\) references, and each trigger has a unique legal target fact. If the queries differ on a database in a minor-closed class, they differ on a support of at most \(r\sum_{i=0}^h b^i\) facts, with at most \(d_A\) extra copies in table \(A\).
+\end{proposition}
+
+\begin{proof}
+Fix a witness database and an output with different multiplicity. Group its source contributions by the closure of the set of read facts under the actual foreign-key references. Choose an inclusion-minimal such closure with nonzero net contribution. Any source on the restriction to this closed set was present originally, and belongs there exactly when its entire reference closure is contained in the restriction. Contributions of smaller closures cancel by minimality. Keys and other local support constraints are preserved by restriction; reference closure preserves the foreign keys. The restricted support graph is a subgraph of the original. The height and branching bound the number of retained facts. Apply Lemma~\ref{lem:coeff} to lower the multiplicities.
+\end{proof}
+
+For a shared ordered join tree without self-joins or intermediate \texttt{DISTINCT}, with independent multiplicities and the same output projection, a monomial and output identify a unique source in each plan when one exists. To preserve a difference, preserve one specified source and prevent new sources in both plans. At a join with \(k\) requested sources across the two versions, first retain the left sources. If the restricted left child has at most \(d_L\) sources per version, each version of a left join can request one right match for each retained left source that had an original \texttt{ON} match. Add at most \(k\) requests for the actual right parts of specified sources. The right budget is therefore \(k+j d_L\) for \(j\) left-join versions. If the left child is a scan, each retained left tuple is already requested in at least one version, where its matching or padding behavior is already justified; only the other version may require one extra witness. The right budget is then at most \(2k\). Disjoint leaves let the right restriction preserve the left result. Induction gives \(2^h\) retained tuples in the deepest table of a right spine of depth \(h\) with scan left children, and the degree-one interpolation adds at most one copy per table. The recurrence bounds simultaneous source preservation. The least counterexample over all possible sources and supports is a separate extremal question.
+
+\section{Counting ideals in two-variable logic}\label{sec:c2}
+
+The key lower bounds above permit conditions with arbitrarily many variables. The variable restriction \(\CL\) offers a different positive region. The input is a \(\CL\) sentence \(\Gamma\) and formulas \(\varphi_j\) with up to two free variables. We count their actual ordered assignments, not merely the number of elements having some witness. Free parameters in a given test are interpreted as constants, and the ideal is taken over all allowed interpretations. The domain can carry one free linear order and its actual successor. With no order we use the same construction with unordered color pairs.
+
+\begin{theorem}[Full counting ideals]\label{thm:ideal}
+One can compute a finite rational basis for the ideal of all polynomial identities of the vectors
+\[
+ \bigl(\#\bar x_j\,\varphi_j(\bar x_j)\bigr)_{j=1}^s
+\]
+over the finite models of \(\Gamma\), with equality or with one freely chosen linear order and its successor. Each \(\bar x_j\) has length at most two. No bound on the fibers of a binary count is required.
+\end{theorem}
+
+In SQL this decision procedure applies if the formulas in a coefficient test admit the indicated syntax after naming its parameters. It includes a binary relation with a non-NULL source key, since functionality is \(\forall x\,\exists^{\le1} y\,R(x,y)\). A nullable unique key restricts that test to \(x\ne\NULL\). A single-column foreign key is a unary implication between projections or columns, and a full-row binary inclusion is a two-variable condition. Cycles of such inclusions are permitted. This criterion concerns the translated formulas, including the domain and schema conditions; a bound on the number of SQL aliases alone does not enforce it.
+
+\subsection{Colors, essential witnesses, and free pairs}
+
+Name each quantified subformula by a unary predicate or a global Boolean bit, as it has at most one free variable. Impose its defining equivalence and process nested definitions inside-out. Each original formula is now quantifier free on its at most two free variables, and its quantified definitions give local count thresholds on complete one- and two-types. Constants can be represented by singleton unary predicates. When flattening a signature with constants in higher-arity atoms, use the finitely many occurrence patterns with these names and at most two variable positions. Name their Boolean, unary, or binary restrictions and enforce agreement on every overlapping pattern by the corresponding equality-type consistency checks. These checks use only the two available variables. They preserve exactly the relational reduct of each model on the facts the formulas read.
+
+Choose \(K\) larger than all thresholds. For each element \(a\) and every complete directed type \(\tau\) on distinct pairs, mark \(\min(K,d_\tau(a))\) of its outgoing pairs of type \(\tau\), where \(d_\tau(a)\) is their number. Store the base one-type and these truncated degrees in its first color. Do not include later color refinements in the definition of \(\tau\). Check the colors and marks by \(\CL\) local count tests. The diagonal assignment is handled separately by the one-type. The opposite endpoint has its own directed degree and mark. A free pair has no mark in either direction. Its type can be replaced by any compatible type that is saturated at both endpoints, including the reversal when the direction is reversed. In the ordered case retain both order direction and adjacency status. A small degree is unchanged and a saturated degree retains its marked witnesses, so independent replacements on free pairs preserve every threshold and every defining condition.
+
+Bucket unordered pairs by their first colors. With order, index the two colors by first and second position and include the successor bit. Choose a default feasible type for each bucket. If a bucket has no feasible free type, all actual pairs in the bucket are marked; use a formal zero default there. With no order and equal colors, the total contribution of the two orientations to any count is independent of which endpoint is chosen first. For every vertex, add a second color recording the number of pairs it marks, split by target first color, original pair type, direction and adjacency when present, and whether the other endpoint also marked the pair. Each of these counts is bounded as there are only finitely many original types and each has at most \(K\) marks. Its definition therefore uses counting quantifiers with fixed thresholds.
+
+For a marked pair the difference between its actual contribution and the default is charged once to its only marker or by halves to the two markers. The same accounting gives the number of marked pairs in each bucket. Let \(z\) denote the second-color populations, earlier--later pair counts, and adjacent pair counts. In the unordered case use just the populations: a pair of distinct colors contributes a product, and a same-color pair contributes a binomial coefficient. In the ordered case adjacent counts are singled out from earlier--later counts to account for successor. Both the default-completed count vector \(D(z)\) and each free capacity \(F_b(z)\) are rational polynomials in \(z\) and have integer interpretation on actual summaries. The formula for \(F_b\) subtracts the number of marked pairs from the total in bucket \(b\). Unary counts, diagonal counts, and global bits are read separately.
+
+\subsection{The exact language of ordered colors}\label{sec:words}
+
+\begin{lemma}[Word preservation]\label{lem:words}
+For a finite \(\CL\) theory with one order and successor and a specified finite color readout on one-types, the color words of all its models of size at least two form an effectively constructible exact VASS language with silent transitions.
+\end{lemma}
+
+\begin{proof}
+Use the frames and machine \(H_F\) of Charatonik and Witkowski~\cite[Section 6]{CW}. We require preservation of a word for each model. First normalize the local count bounds on a fixed domain by introducing witness slots. After evaluating the diagonal case, a lower bound \(k\) uses \(k\) distinct off-diagonal witnesses. An upper bound \(k\) chooses, in a unary flag at the source, how many of \(k\) slots are enabled and requires every eligible off-diagonal neighbor to occur in an enabled slot. Every slot is implemented by a separate witness relation pointing to exactly one off-diagonal vertex. Disabled slots may point to any off-diagonal vertex and are ignored by the defining constraints. This is why sizes below two are treated directly. Boolean branches and one-type conditions can be fixed by finite control and universally imposed. Normalization both expands each model without changing its colored ordered domain and projects each expanded model to a model of the original theory.
+
+The normal expansion of~\cite[Lemmas 6.4--6.5]{CW} adds messages and refines one-types on the same domain, retaining the original predicates and order. With sufficiently many fixed fresh names we enumerate its finite frames. In Figure 4's main loop, emit the current star type's color once after the terminal-type branch has been excluded, before processing its messages. All other steps emit the empty word. Lemma 6.16 constructs a run directly from the ordered elements of each normal model, emitting exactly the prescribed word.
+
+For the converse we strengthen the final test. At the macro boundary require the terminal star type, the required set of visited royal types, zero in every nonempty partial-type \(\mathsf{Cut}\) counter, and zero in every \(\mathsf{Processed}\) counter. A finite flag also enforces at least two emissions. A model-induced run already satisfies these requirements by returning all processed tokens each round. The \(\mathsf{Processed}\) test is needed for the word-preserving use of the proof: transferring an unmatched residual to \(\mathsf{Processed}\) can make its \(\mathsf{Cut}\) counter zero, and the transfer loop can stop early. Zero \(\mathsf{Cut}\) alone does not rule out that residual.
+
+For each iteration boundary of a raw accepting run, keep the finite registers and replace the vectors by
+\[
+ (\mathsf{Cut},\mathsf{Processed})\;\longmapsto\;(\mathsf{Cut}+\mathsf{Processed},0).
+\]
+The prefix of the iteration only draws tokens from \(\mathsf{Cut}\) and stores residuals in \(\mathsf{Processed}\). The additional tokens preserve the chosen operations. At the end, return all processed tokens. The sum at each boundary is unchanged, and the strengthened tests ensure the final sum has no unresolved messages. The normalization behind Lemma 6.17 therefore preserves the star-type sequence. The extra bookkeeping emits nothing. Lemma 6.18 reconstructs the same star type at each position. Lemma 6.19 completes the remaining pairs while keeping these positions and one-types. Projection recovers the emitted color word in a genuine model.
+
+Proposition 6.12 encodes each program location and finite valuation in a control state. Put the emission on a separate control edge and preserve it in that encoding. In a private terminal region, drain only the unconstrained empty-partial-type \(\mathsf{Cut}\) coordinates. All these operations are silent. A single precise all-zero counter target enforces the remaining zero requirements. This compilation gives equality of the languages with which we started. To collect adjacent pairs, the product with a finite-state transducer stores the preceding color and emits it as a decoration of the current color, with a sentinel at the beginning. Silent transitions leave this register unchanged.
+\end{proof}
+
+\subsection{Algebraic closure of color summaries}
+
+Without order, the effective multivariate spectrum theorem of Kopczy\'nski and Tan~\cite{KT} gives a semilinear set of color populations for the augmented theory, including all its witness tests. A linear component \(b+\sum_i\NN p_i\) has affine closure \(b+\operatorname{span}\{p_i\}\). In the ordered case let \(\mathcal A\) be the rational associative algebra of noncommuting words in \(X_a\) for the emitted alphabet, truncated above length two. Give \(a\) the right-multiplication matrix \(M_a\) of \(1+X_a\) on the row-vector word basis. The matrix is invertible, with inverse induced by \(1-X_a+X_a^2\). Then
+\[
+ M_{a_1\cdots a_n}=M_{a_1}\cdots M_{a_n},\qquad
+ M_{wa}=M_wM_a.
+\]
+The row of the empty-word basis vector has the coefficients of \(\prod_i(1+X_{a_i})\). The coefficient of \(X_aX_b\) counts strict earlier--later pairs \(a,b\); the coefficient of \(X_a\) counts single positions. In the transducer's decorated alphabet, summing coefficients over decorations recovers the original pair counts and reads adjacent pairs from single positions. The identity label on silent edges contributes no letter.
+
+Appendix~\ref{sec:unipotent} proves the effective exact VASS closure needed for these truncated products. Applying the linear summary map and taking the image closure therefore computes \(X=\cl(Z)\), where \(Z\) is the set of actual summary vectors. This applies for each finite Boolean branch. The finitely many models on domains of size zero and one, when admitted, are evaluated separately and included as points.
+
+\subsection{From summaries to all polynomial identities}
+
+For each bucket \(b\) let \(y_{b,t}\) count the free pairs assigned a nondefault allowed type \(t\), and let \(\Delta_{b,t}\) be the resulting fixed vector of changes relative to the default. If there are no free choices there are no such coordinates. The actual vectors over any summary \(z\) are exactly
+\begin{equation}\label{eq:fiber}
+ D(z)+\sum_{b,t}\Delta_{b,t}y_{b,t},\qquad
+ y_{b,t}\in\NN,\qquad \sum_t y_{b,t}\le F_b(z).
+\end{equation}
+Indeed any feasible allocation uses disjoint subsets of free pairs in each bucket, and all such allocations preserve the witnesses and local conditions. Conversely every actual assignment of types appears among those allocations.
+
+\begin{lemma}[Capacity closure]\label{lem:capacity}
+Compute the irreducible components \(V\) of \(X=\cl(Z)\). For each \(V\), if \(F_b\) is constant on \(V\), retain precisely its finitely many feasible integer allocations. For each other bucket, allow unrestricted affine coordinates there. The union of these products, over all components and all constant allocations, is exactly the closure of the feasible pairs \((z,y)\) in \eqref{eq:fiber}.
+\end{lemma}
+
+\begin{proof}
+On a given \(V\), the points of \(Z\) outside all other components are dense in \(V\), so a constant capacity is a nonnegative integer. All actual pairs lie in the proposed finite closed union. Conversely let \(P\) vanish on the actual pairs, fix a component and an allowed constant allocation, and let \(d\) be the total degree of \(P\) in the remaining allocation variables. For every nonconstant \(F_b\), delete the levels \(F_b=0,\ldots,d-1\) on \(V\), and delete all intersections with the other components. These are proper closed subsets. A dense set of actual \(z\) remains. For any such \(z\), the whole nonnegative integer simplex of total coordinate sum at most \(d\) gives feasible allocations. On this simplex the binomial basis has a triangular, invertible evaluation matrix. Hence each coefficient of \(P\) as a polynomial in the unrestricted variables vanishes on a dense set of \(z\), and thus on \(V\). This proves vanishing on all the proposed products and gives the reverse inclusion.
+\end{proof}
+
+Constancy is checked by reduction modulo the prime ideal of each component, using effective algebraic geometry over \(\kk\). Componentwise constancy is essential. If actual summaries lie on the two coordinate axes and the capacities are the two coordinates, both capacities are globally nonconstant. At each actual summary one allocation block must nevertheless be zero. Allowing both blocks to vary freely on both components would lose this identity.
+
+Apply the polynomial map in \eqref{eq:fiber} to the computed closure and take the closure of the image, by elimination. Finite union over the Boolean branches corresponds to intersection of the vanishing ideals. All actual vectors are rational; rational generators can be obtained using conjugates of defining equations over any finite algebraic extension, expansion in a rational basis and radical computation. This proves Theorem~\ref{thm:ideal}. In particular a single count equality and arbitrary Boolean choices of \(\Gamma\) reduce to ideal membership. When a given identity fails, enumeration of finite models gives a concrete counterexample. This is an all-degree computation; no bound on the degree of an input polynomial is needed in the construction.
+
+\subsection{The logical boundaries}
+
+\begin{corollary}\label{cor:boundaries}
+On arbitrary relational signatures of the indicated width, one freely chosen order is a decidable case for these two-variable identities and two independent orders give undecidability. In the unrestricted three-variable first-order fragment, even with no order and one free binary relation symbol, universal count identity is undecidable.
+\end{corollary}
+
+\begin{proof}
+With two orders use the undecidability of finite satisfiability for \(\CL\) with two orders and ordinary binary predicates~\cite[Corollary 3.3]{CW}. Nonempty finite satisfiability is equivalent to failure of the identity \(\#x(x=x)=0\). For three variables, finite nonemptiness of an expression of binary relation algebra with difference and composition is undecidable even over one binary relation~\cite{TVZ}. Union, intersection, and difference translate into Boolean connectives. Composition uses a third variable at the outer connective and can reuse the variables independently inside the recursive subformulas. The binary count for the resulting expression is identically zero exactly when that expression is always empty.
+\end{proof}
+
+The logical lower bounds do not by themselves classify all SQL order combinations, since compiling an arbitrary source formula is a separate issue. In the correspondence covered by Lemma~\ref{lem:coeff}, the positive logic fragments give uniform computable counterexample bounds: enumerate inputs up to the desired encoding length, decide identity, and enumerate minimum finite witnesses for the nonidentities. The lower-bound fragments admit no such bound, by bounded finite-model enumeration. Similarly, the positive theorem concerns universal polynomial equalities. Whether a polynomial can \emph{attain} zero is already undecidable with freely varying counts of disjoint unary predicates, by Hilbert's tenth problem.
+
+\section{Related work and scope}
+
+Green, Karvounarakis, and Tannen's provenance semirings give a polynomial account of positive queries~\cite{GKT}. Under fixed support our coefficient argument additionally treats absence, padding, and set-valued intermediate operators. SQL with NULL can be translated to a core logic with its truth tests made explicit~\cite{GL}. The top-level bag operations build on the use of bags to encode integer polynomials in earlier containment results~\cite{IR}. The new case split concerns whether multiplicities alone can grow on a fixed empty active graph.
+
+Classical MSO methods on bounded-width graphs give finite presentations and algorithms for definable sets~\cite{CMR}. \v{C}ern\'y and Seppelt use multiplicity automata for homomorphism indistinguishability on graph classes~\cite{Seppelt}. We use linear-space equivalence to compare SQL coefficients, including counts of unmarked positions left after fixing an input monomial and the special values that need no marked position. Ordered matching interpretations and arithmetic coding explain why the different scalar languages interact differently with support graphs~\cite{Twin,HVW}. Guarded negation was introduced as a sufficiently expressive decidable logic for database queries~\cite{BCO}. Our guarded proof compares cardinalities of definable relations by varying fiber sizes. We use guarded finite satisfiability after extracting a candidate count coefficient.
+
+The unordered \(\CL\) proof uses effective multivariate spectra~\cite{KT}. The ordered proof uses the frame construction~\cite{CW}, adds a word-preserving transfer condition, and observes binary counts via products of truncated words. The algebraic closure of those products and the capacity argument are needed to obtain all polynomial relations. One-counter matrix closure~\cite{AMNSW} and the companion high-dimensional result~\cite{VASScomp} concern algebraic images of counter languages. Appendix~\ref{sec:unipotent} gives the narrower unipotent argument needed here.
+
+The data-axis dichotomies require minor closure, the stated scalar hypotheses, and freely varying query syntax and schema. The query-axis results classify the stated families of logical tests. They leave open a joint classification of every syntax/constraint combination on every graph class. In particular, cloning need not preserve a proper minor-closed family of unbounded treewidth, and a single prescribed schema can land on a different side from the worst case for a schema family.
+
+\appendix
+\section{The exact VASS closure used for ordered words}\label{sec:unipotent}
+
+This appendix gives the specialization needed for Section~\ref{sec:c2}. Let \(J\) be the ideal of positive-degree words in \(\mathcal A\); then \(J^3=0\). The group \(1+J\) has polynomial isomorphisms of varieties
+\[
+ \log(1+j)=j-j^2/2,\qquad \exp(j)=1+j+j^2/2.
+\]
+Multiplication in log coordinates is \(x+y+[x,y]/2\), with \([x,y]=xy-yx\) central. These facts also hold for finite products of copies.
+
+\begin{lemma}\label{lem:unipotent}
+For a VASS with exact initial and terminal configurations and rational labels in \(1+J\), the affine closure of the accepted products is computable.
+\end{lemma}
+
+\begin{proof}
+Take the full exact-run perfect decomposition of Leroux and Schmitz~\cite[Definition 7.2 and Section 8]{LS}. Encode control and labeled edge identities by a one-hot VAS representation if needed. In a perfect leaf, each stage has a strongly connected decorated graph and consumes a loop at its base state, followed by a fixed bridge. Decorated coordinates are always respected. Temporarily ignore nonnegativity on internal untracked coordinates while retaining the boundary conditions and nonnegative stage endpoints.
+
+For completeness of this relaxation at the level of identities, use the forward and backward pumps of the perfect stage and a simultaneous positive homogeneous solution of the leaf's characteristic equations. Such a solution is the sum of a period for each separately unbounded coordinate and edge count. Write its stage shifts as \(U_j,V_j\) and its positive balanced edge circulation as \(m_j\). The adjacent shifts agree across bridges, and the outer ones are zero. Let \(p_j\) be a forward pump, \(q_j\) the forward orientation of a reverse pump. Scale the homogeneous solution until \(a_j=U_j+\delta(p_j)\) and \(b_j=V_j-\delta(q_j)\) are positive in untracked coordinates, and \(m_j-\Parikh(p_j)-\Parikh(q_j)\) is positive on each edge. Positivity for a boundary-fixed, untracked coordinate uses the corresponding pump. An Euler loop \(v_j\) of this remaining circulation has displacement \(b_j-a_j\).
+
+For a fixed relaxed tuple \(w_j\), the words \(p_j^n v_j^n w_j q_j^n\) form true stages for all sufficiently large \(n\) when the boundary shifts are multiplied by \(n\). To see this, the \(p_j\) block starts at the shifted input and reaches the input plus \(n a_j\). On untracked free coordinates the starting and ending shifts yield buffers growing uniformly with \(n\); on untracked fixed coordinates the pump is already enabled and then increases the resource. The \(v_j\) block interpolates between \(n a_j\) and \(n b_j\), and the latter buffer pays for every fixed prefix deficit of \(w_j\). The \(q_j\) block is enabled by the corresponding backwards argument. Tracked coordinates follow the graph, and the bridges and global endpoints agree. Each output matrix entry is a polynomial of \(n\) for fixed \(w_j\), since powers of a unipotent matrix of this form are polynomials in \(n\). A vanishing identity on actual runs vanishes at \(n=0\), proving equality of ideals with the relaxation for tuples of stage products.
+
+We may also insert formal inverses of edges inside a stage and drop the nonnegativity of free boundaries while retaining their integer equations. For every inverse of \(e\) insert an Euler loop of \(m_j\) ending in \(e\), repeated \(n\) times, and insert the other stages' loops of the same global period. Add one extra copy of each stage loop repeated \(n\) times. For \(n>0\) each inverse cancels a final occurrence of \(e\); free boundary shifts are multiples of the positive homogeneous solution and for large \(n\) restore nonnegativity. The resulting tuple is relaxed. Its matrix entries are again polynomials of \(n\), so identities at all sufficiently large integers hold also at \(n=0\). This reduces the closure to signed loop tuples.
+
+The signed loops form a product of free groups \(F_j\), with finite bases from the stage graphs. The boundary constraints are \(\lambda(g)=b\), where the integer homomorphism \(\lambda\) is calculated by signed counts along the bases. Smith normal form gives either no solutions or \(g_0 N\), with \(N=\ker\lambda\). A finite normal generating set \(S\) for \(N\) consists of generator commutators and lifts of a basis of the integer kernel of the linear map from the abelianization. This follows by quotienting first by commutators and then by the integer kernel.
+
+Represent \(F=\prod_j F_j\) in a product of copies of \(1+J\). Let \(x_i\) be the logarithms of its generator images and \(s_k\) the logarithms of the images of \(S\). In log coordinates the closure of \(N\)'s image is the linear span of \(s_k\) and \([x_i,s_k]\). Indeed this span exponentiates to a closed subgroup containing all conjugates of the generators of \(N\): brackets with any group generator stay inside the span, and all double brackets vanish. The \(x_i\) and their brackets span a Lie space containing the \(s_k\), so brackets of two vectors in the span also remain in it. Conversely the closure contains the whole line \(\exp(t s_k)\) by taking integer powers, and by normality it contains its conjugate by each generator image. Multiplication by \(\exp(-t s_k)\) yields the line \(\exp(t[x_i,s_k])\). Products give the exponential of every linear combination of these directions, with central commutator corrections in their bracket span, using the multiplication formula. Thus the closure is effective by rational linear algebra. Left translation by the image of \(g_0\), insertion of the fixed bridge labels, and multiplication in stage order are polynomial. Close the image and take the union over the finitely many leaves.
+\end{proof}
+
+\begin{thebibliography}{30}
+\bibitem{AMNSW} R. Ait El Manssour, M. Naraghi, M. Shirmohammadi, and J. Worrell.
+Algebraic closure of matrix sets recognized by 1-VASS. \emph{SODA}, 2026.
+\href{https://arxiv.org/abs/2507.09373}{arXiv:2507.09373}.
+\bibitem{BCO} V. B\'ar\'any, B. ten Cate, and M. Otto.
+Queries with guarded negation. \emph{PVLDB}, 2012 and \emph{LMCS}, 2015.
+\href{https://arxiv.org/abs/1203.0077}{arXiv:1203.0077}.
+\bibitem{GNFO} V. B\'ar\'any, M. Benedikt, and B. ten Cate.
+Some model theory of guarded negation. \href{https://arxiv.org/abs/2005.06299}{arXiv:2005.06299}, 2020.
+\bibitem{Twin} \'E. Bonnet et al. Twin-width IV: ordered graphs and matrices.
+\href{https://doi.org/10.1145/3651151}{\emph{JACM}, 2024}.
+\bibitem{CW} W. Charatonik and P. Witkowski. Two-variable logic with counting and a linear order.
+\emph{LMCS}, 12(2:8), 2016. \href{https://arxiv.org/abs/1604.06038}{arXiv:1604.06038}.
+\bibitem{CMR} B. Courcelle, J. A. Makowsky, and U. Rotics.
+Linear time solvable optimization problems on graphs of bounded clique-width.
+\href{https://doi.org/10.1007/s002249910009}{\emph{Theory of Computing Systems}, 2000}.
+\bibitem{GL} P. Guagliardo and L. Libkin. A formal semantics of SQL queries, its validation, and applications.
+\emph{PVLDB}, 11(1), 2017.
+\bibitem{GKT} T. J. Green, G. Karvounarakis, and V. Tannen.
+Provenance semirings. \emph{PODS}, 2007.
+\bibitem{HVW} M. Horbach, M. Voigt, and C. Weidenbach.
+The universal fragment of Presburger arithmetic with unary uninterpreted predicates is undecidable.
+\href{https://arxiv.org/abs/1703.01212}{arXiv:1703.01212}, 2017.
+\bibitem{IR} Y. E. Ioannidis and R. Ramakrishnan.
+Containment of conjunctive queries: beyond relations as sets. \emph{ACM TODS}, 20(3), 1995.
+\bibitem{Trakhtenbrot} D. Kirst and D. Larchey-Wendling.
+Trakhtenbrot's theorem in Coq: finite model theory through the constructive lens.
+\emph{LMCS}, 18(2), 2022. \href{https://arxiv.org/abs/2104.14445}{arXiv:2104.14445}.
+\bibitem{KT} E. Kopczy\'nski and T. Tan.
+Regular graphs and the spectra of two-variable logic with counting.
+\href{https://arxiv.org/abs/1304.0829}{arXiv:1304.0829}.
+\bibitem{LS} J. Leroux and S. Schmitz.
+Demystifying reachability in vector addition systems. \emph{LICS}, 2015.
+\href{https://arxiv.org/abs/1503.00745}{arXiv:1503.00745}.
+\bibitem{VASScomp} Y. Li. Matrix Zariski closures for high-dimensional vector addition systems.
+Companion manuscript, 2026.
+\bibitem{Mat} Y. Matiyasevich. Enumerable sets are Diophantine.
+\emph{Soviet Mathematics Doklady}, 11, 1970.
+\bibitem{RST} N. Robertson, P. D. Seymour, and R. Thomas.
+Quickly excluding a planar graph. \emph{JCT B}, 62(2), 1994.
+\bibitem{Seppelt} M. \v{C}ern\'y and T. Seppelt.
+Homomorphism indistinguishability, multiplicity automata equivalence, and polynomial identity testing.
+\emph{STACS}, 2026. \href{https://doi.org/10.4230/LIPIcs.STACS.2026.25}{LIPIcs 364, Article 25}.
+\bibitem{TVZ} T. Tan, J. Van den Bussche, and X. Zhang.
+Undecidability of satisfiability in the algebra of finite binary relations with union, composition, and difference.
+\href{https://arxiv.org/abs/1406.0349}{arXiv:1406.0349}, 2014.
+\end{thebibliography}
+\end{document}

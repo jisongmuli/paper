@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "incomplete_files": [],
+  "snapshots": [
+    {
+      "file": "roundtrip-0001.json",
+      "sha256": "ea31ccb888521bf66b6839aa5bdbde29b7b66827753f472c5ee092ac611c85b2"
+    }
+  ],
+  "timed_out": false
+}

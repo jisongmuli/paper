@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1.17cm,y=.78cm,font=\small]
+\node[panelname] (hl) at (1.15,1.92) {Input classes};
+\node[panelname] (hr) at (5.87,1.92) {Concrete witness};
+\node[ruletext] (rule0) at (0,1.25) {$A\;::=\;\mathsf{Arg} \mid \mathsf{state}(B)$};
+\node[ruletext] (rule1) at (0,0.76) {$B\;::=\;\mathsf{read}(A)$};
+\node[ruletext] (rule2) at (0,0.27) {$P\;::=\;\mathsf{value}(B)$};
+\node[ruletext] (rule3) at (0,-0.21999999999999997) {$R\;::=\;\mathsf{finish}(A,P)$};
+\node[enode] (n0) at (3.75,0.89) {$\mathsf{Arg}_{A}$};
+\node[enode] (n1) at (4.95,0.89) {$\mathsf{read}_{B}$};
+\node[enode] (n2) at (6.34,0.89) {$\mathsf{state}_{A}$};
+\node[enode] (n3) at (6.34,-0.17) {$\mathsf{value}_{P}$};
+\node[enode] (n4) at (7.89,0.89) {$\mathsf{finish}_{R}$};
+\draw[stateedge,->] (n0) -- (n1);
+\draw[stateedge,->] (n1) -- (n2);
+\draw[valueedge,->] (n1) -- (n3);
+\draw[stateedge,->] (n2) -- (n4);
+\draw[valueedge,->] (n3) -- (n4);
+\end{tikzpicture}

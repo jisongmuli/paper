@@ -1,0 +1,98 @@
+[
+  {
+    "m": 2,
+    "fully_saturated_root_keys": 4,
+    "all_keys_including_intermediate": 14,
+    "cost": 1003,
+    "seconds": [
+      2.3999999939405825e-05,
+      5.699999746866524e-06,
+      3.9000005926936865e-06
+    ],
+    "median": 5.699999746866524e-06
+  },
+  {
+    "m": 4,
+    "fully_saturated_root_keys": 16,
+    "all_keys_including_intermediate": 62,
+    "cost": 2005,
+    "seconds": [
+      1.140000040322775e-05,
+      7.300000106624793e-06,
+      6.299999768089037e-06
+    ],
+    "median": 7.300000106624793e-06
+  },
+  {
+    "m": 6,
+    "fully_saturated_root_keys": 64,
+    "all_keys_including_intermediate": 254,
+    "cost": 3007,
+    "seconds": [
+      3.0299999707494862e-05,
+      2.700000004551839e-05,
+      1.9500000234984327e-05
+    ],
+    "median": 2.700000004551839e-05
+  },
+  {
+    "m": 8,
+    "fully_saturated_root_keys": 256,
+    "all_keys_including_intermediate": 1022,
+    "cost": 4009,
+    "seconds": [
+      8.379999962926377e-05,
+      6.800000028306386e-05,
+      6.519999988086056e-05
+    ],
+    "median": 6.800000028306386e-05
+  },
+  {
+    "m": 10,
+    "fully_saturated_root_keys": 1024,
+    "all_keys_including_intermediate": 4094,
+    "cost": 5011,
+    "seconds": [
+      0.00032620000001770677,
+      0.0002522000004319125,
+      0.00024229999962699367
+    ],
+    "median": 0.0002522000004319125
+  },
+  {
+    "m": 12,
+    "fully_saturated_root_keys": 4096,
+    "all_keys_including_intermediate": 16382,
+    "cost": 6013,
+    "seconds": [
+      0.0011810000005425536,
+      0.0011552999994819402,
+      0.0011463999999250518
+    ],
+    "median": 0.0011552999994819402
+  },
+  {
+    "m": 14,
+    "fully_saturated_root_keys": 16384,
+    "all_keys_including_intermediate": 65534,
+    "cost": 7015,
+    "seconds": [
+      0.00515949999953591,
+      0.00468410000030417,
+      0.00468899999941641
+    ],
+    "median": 0.00468899999941641
+  },
+  {
+    "m": 16,
+    "fully_saturated_root_keys": 65536,
+    "all_keys_including_intermediate": 262142,
+    "cost": 8017,
+    "seconds": [
+      0.023658300000533927,
+      0.023660700000618817,
+      0.024878500000340864
+    ],
+    "median": 0.023660700000618817
+  }
+]

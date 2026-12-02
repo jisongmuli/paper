@@ -1,0 +1,18 @@
+# ARGS: 1
+@main(input: int) {
+  ten: int = const 10;  
+  five: int = const 5;
+  cond1: bool = lt input ten;
+  br cond1 .then .else;
+  .then:
+    x: int = const 2;
+    y: int = add x five;
+    jmp .end;
+  .else:
+    x: int = const 3;
+    y: int = const 3;
+    jmp .end;
+  .end:
+    z: bool = lt ten y;
+    print z;
+}

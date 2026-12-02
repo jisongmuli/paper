@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1.17cm,y=.78cm,font=\small]
+\node[panelname] (headl) at (1.1,2.0) {E-graph};
+\node[panelname] (headr) at (6.4,2.0) {Incidence graph $H$};
+\node[eclass] (es) at (0.15,1.4) {$S:\mathsf{Arg}$};
+\node[eclass] (ek) at (0.15,-0.25) {$K:\mathsf{k}$};
+\node[eclass] (et) at (2.25,0.57) {$T:\mathsf{emit}$};
+\draw[stateedge,->] (es) -- node[above,sloped,edgelabel]{state 1} (et);
+\draw[valueedge,->] (ek) -- node[below,sloped,edgelabel]{value 2} (et);
+\node[eclass] (v0) at (5,1.4) {$S$};
+\node[eclass] (v1) at (5,-0.25) {$K$};
+\node[eclass] (v2) at (8.35,0.57) {$T$};
+\node[enode] (v3) at (3.92,1.4) {$\mathsf{Arg}$};
+\node[enode] (v4) at (3.92,-0.25) {$\mathsf{k}$};
+\node[enode] (v5) at (7.12,0.57) {$\mathsf{emit}$};
+\node[namedport] (v6) at (6.04,1.4) {$p_1$};
+\node[namedport] (v7) at (6.04,-0.25) {$p_2$};
+\draw[owneredge] (v0) -- (v3);
+\draw[owneredge] (v1) -- (v4);
+\draw[owneredge] (v2) -- (v5);
+\draw[stateedge] (v5) -- (v6);
+\draw[stateedge] (v0) -- (v6);
+\draw[valueedge] (v5) -- (v7);
+\draw[valueedge] (v1) -- (v7);
+\end{tikzpicture}

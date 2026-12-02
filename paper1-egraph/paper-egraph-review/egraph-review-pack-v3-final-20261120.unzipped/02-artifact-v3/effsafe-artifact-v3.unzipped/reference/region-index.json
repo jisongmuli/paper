@@ -1,0 +1,2576 @@
+[
+  {
+    "applicable": false,
+    "body_root": 62,
+    "counts": {
+      "classes": 70,
+      "effectful_classes": 19,
+      "enodes": 70,
+      "positions": 95
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p01/roundtrip/01/body-62/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access.bril",
+    "program_id": "p01",
+    "raw_snapshot": "raw/p01/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 65,
+    "counts": {
+      "classes": 83,
+      "effectful_classes": 20,
+      "enodes": 126,
+      "positions": 200
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p01/default/01/body-65/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access.bril",
+    "program_id": "p01",
+    "raw_snapshot": "raw/p01/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 67,
+    "counts": {
+      "classes": 89,
+      "effectful_classes": 19,
+      "enodes": 130,
+      "positions": 206
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p01/default/02/body-67/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access.bril",
+    "program_id": "p01",
+    "raw_snapshot": "raw/p01/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 64,
+    "counts": {
+      "classes": 81,
+      "effectful_classes": 19,
+      "enodes": 122,
+      "positions": 193
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p01/default/03/body-64/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access.bril",
+    "program_id": "p01",
+    "raw_snapshot": "raw/p01/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 68,
+    "counts": {
+      "classes": 78,
+      "effectful_classes": 19,
+      "enodes": 78,
+      "positions": 106
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p02/roundtrip/01/body-68/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access_many.bril",
+    "program_id": "p02",
+    "raw_snapshot": "raw/p02/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 72,
+    "counts": {
+      "classes": 95,
+      "effectful_classes": 20,
+      "enodes": 143,
+      "positions": 228
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p02/default/01/body-72/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access_many.bril",
+    "program_id": "p02",
+    "raw_snapshot": "raw/p02/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 74,
+    "counts": {
+      "classes": 100,
+      "effectful_classes": 19,
+      "enodes": 146,
+      "positions": 232
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p02/default/02/body-74/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access_many.bril",
+    "program_id": "p02",
+    "raw_snapshot": "raw/p02/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 71,
+    "counts": {
+      "classes": 93,
+      "effectful_classes": 19,
+      "enodes": 139,
+      "positions": 221
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p02/default/03/body-71/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access_many.bril",
+    "program_id": "p02",
+    "raw_snapshot": "raw/p02/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 73,
+    "counts": {
+      "classes": 81,
+      "effectful_classes": 22,
+      "enodes": 81,
+      "positions": 114
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p03/roundtrip/01/body-73/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access_ptr.bril",
+    "program_id": "p03",
+    "raw_snapshot": "raw/p03/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 74,
+    "counts": {
+      "classes": 96,
+      "effectful_classes": 24,
+      "enodes": 141,
+      "positions": 225
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p03/default/01/body-74/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access_ptr.bril",
+    "program_id": "p03",
+    "raw_snapshot": "raw/p03/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 76,
+    "counts": {
+      "classes": 99,
+      "effectful_classes": 23,
+      "enodes": 142,
+      "positions": 226
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p03/default/02/body-76/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access_ptr.bril",
+    "program_id": "p03",
+    "raw_snapshot": "raw/p03/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 74,
+    "counts": {
+      "classes": 94,
+      "effectful_classes": 23,
+      "enodes": 137,
+      "positions": 218
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p03/default/03/body-74/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/access_ptr.bril",
+    "program_id": "p03",
+    "raw_snapshot": "raw/p03/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 56,
+    "counts": {
+      "classes": 62,
+      "effectful_classes": 16,
+      "enodes": 62,
+      "positions": 79
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p04/roundtrip/01/body-56/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/alloc_large.bril",
+    "program_id": "p04",
+    "raw_snapshot": "raw/p04/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 60,
+    "counts": {
+      "classes": 75,
+      "effectful_classes": 18,
+      "enodes": 113,
+      "positions": 174
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p04/default/01/body-60/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/alloc_large.bril",
+    "program_id": "p04",
+    "raw_snapshot": "raw/p04/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 63,
+    "counts": {
+      "classes": 83,
+      "effectful_classes": 18,
+      "enodes": 121,
+      "positions": 187
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p04/default/02/body-63/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/alloc_large.bril",
+    "program_id": "p04",
+    "raw_snapshot": "raw/p04/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 60,
+    "counts": {
+      "classes": 75,
+      "effectful_classes": 18,
+      "enodes": 113,
+      "positions": 174
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p04/default/03/body-60/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/alloc_large.bril",
+    "program_id": "p04",
+    "raw_snapshot": "raw/p04/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 49,
+    "counts": {
+      "classes": 53,
+      "effectful_classes": 16,
+      "enodes": 53,
+      "positions": 69
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p05/roundtrip/01/body-49/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/alloc_many.bril",
+    "program_id": "p05",
+    "raw_snapshot": "raw/p05/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 53,
+    "counts": {
+      "classes": 66,
+      "effectful_classes": 18,
+      "enodes": 99,
+      "positions": 154
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p05/default/01/body-53/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/alloc_many.bril",
+    "program_id": "p05",
+    "raw_snapshot": "raw/p05/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 55,
+    "counts": {
+      "classes": 71,
+      "effectful_classes": 18,
+      "enodes": 104,
+      "positions": 162
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p05/default/02/body-55/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/alloc_many.bril",
+    "program_id": "p05",
+    "raw_snapshot": "raw/p05/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 53,
+    "counts": {
+      "classes": 66,
+      "effectful_classes": 18,
+      "enodes": 99,
+      "positions": 154
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p05/default/03/body-53/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/alloc_many.bril",
+    "program_id": "p05",
+    "raw_snapshot": "raw/p05/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 144,
+    "counts": {
+      "classes": 175,
+      "effectful_classes": 37,
+      "enodes": 175,
+      "positions": 275
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p06/roundtrip/01/body-144/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/fib_test.bril",
+    "program_id": "p06",
+    "raw_snapshot": "raw/p06/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 109,
+    "counts": {
+      "classes": 169,
+      "effectful_classes": 40,
+      "enodes": 278,
+      "positions": 496
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p06/default/01/body-109/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/fib_test.bril",
+    "program_id": "p06",
+    "raw_snapshot": "raw/p06/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 179,
+    "counts": {
+      "classes": 350,
+      "effectful_classes": 87,
+      "enodes": 651,
+      "positions": 1234
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p06/default/02/body-179/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/fib_test.bril",
+    "program_id": "p06",
+    "raw_snapshot": "raw/p06/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 102,
+    "counts": {
+      "classes": 175,
+      "effectful_classes": 36,
+      "enodes": 296,
+      "positions": 550
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p06/default/03/body-102/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/fib_test.bril",
+    "program_id": "p06",
+    "raw_snapshot": "raw/p06/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "absolute_saving": "0",
+    "applicable": true,
+    "body_root": 30,
+    "counts": {
+      "classes": 26,
+      "effectful_classes": 10,
+      "enodes": 26,
+      "positions": 33
+    },
+    "decomposition_seconds": 0.09044314199991277,
+    "decomposition_status": "ok",
+    "exact_cost": "3525",
+    "exact_seconds": 0.0037205549999725918,
+    "exact_status": "ok",
+    "exact_trials": 3,
+    "exact_wall_seconds": 0.1231154960000822,
+    "final_complete": true,
+    "mode": "roundtrip",
+    "native_cost": "3525",
+    "native_seconds": 0.009608658,
+    "native_status": "ok",
+    "native_trials": 3,
+    "native_wall_seconds": 0.013846725999883347,
+    "observation": "observations/p07/roundtrip/01/body-30/result.json",
+    "paired": true,
+    "program": "tests/passing/brils/mem/mem_id.bril",
+    "program_id": "p07",
+    "raw_snapshot": "raw/p07/roundtrip/roundtrip-0001.json",
+    "reasons": [],
+    "relative_saving": 0.0,
+    "snapshot": 1,
+    "width": 4
+  },
+  {
+    "applicable": false,
+    "body_root": 27,
+    "counts": {
+      "classes": 28,
+      "effectful_classes": 11,
+      "enodes": 36,
+      "positions": 48
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p07/default/01/body-27/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/mem_id.bril",
+    "program_id": "p07",
+    "raw_snapshot": "raw/p07/default/tiger_egraph_0001.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 25,
+    "counts": {
+      "classes": 24,
+      "effectful_classes": 9,
+      "enodes": 28,
+      "positions": 35
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p07/default/02/body-25/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/mem_id.bril",
+    "program_id": "p07",
+    "raw_snapshot": "raw/p07/default/tiger_egraph_0002.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 25,
+    "counts": {
+      "classes": 24,
+      "effectful_classes": 9,
+      "enodes": 28,
+      "positions": 35
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p07/default/03/body-25/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/mem_id.bril",
+    "program_id": "p07",
+    "raw_snapshot": "raw/p07/default/tiger_egraph_0003.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "absolute_saving": "0",
+    "applicable": true,
+    "body_root": 28,
+    "counts": {
+      "classes": 21,
+      "effectful_classes": 10,
+      "enodes": 21,
+      "positions": 25
+    },
+    "decomposition_seconds": 0.09308325599999989,
+    "decomposition_status": "ok",
+    "exact_cost": "502014",
+    "exact_seconds": 0.002146072999948956,
+    "exact_status": "ok",
+    "exact_trials": 3,
+    "exact_wall_seconds": 0.1151639750000868,
+    "final_complete": true,
+    "mode": "roundtrip",
+    "native_cost": "502014",
+    "native_seconds": 0.014335453,
+    "native_status": "ok",
+    "native_trials": 3,
+    "native_wall_seconds": 0.01872115500009386,
+    "observation": "observations/p08/roundtrip/01/body-28/result.json",
+    "paired": true,
+    "program": "tests/passing/brils/mem/ptr_call.bril",
+    "program_id": "p08",
+    "raw_snapshot": "raw/p08/roundtrip/roundtrip-0001.json",
+    "reasons": [],
+    "relative_saving": 0.0,
+    "snapshot": 1,
+    "width": 3
+  },
+  {
+    "absolute_saving": "0",
+    "applicable": true,
+    "body_root": 29,
+    "counts": {
+      "classes": 4,
+      "effectful_classes": 3,
+      "enodes": 4,
+      "positions": 3
+    },
+    "decomposition_seconds": 0.1009497239999746,
+    "decomposition_status": "ok",
+    "exact_cost": "1",
+    "exact_seconds": 0.00034568699993542396,
+    "exact_status": "ok",
+    "exact_trials": 3,
+    "exact_wall_seconds": 0.12060110700008408,
+    "final_complete": true,
+    "mode": "roundtrip",
+    "native_cost": "1",
+    "native_seconds": 0.010498433,
+    "native_status": "ok",
+    "native_trials": 3,
+    "native_wall_seconds": 0.014925910999863845,
+    "observation": "observations/p08/roundtrip/01/body-29/result.json",
+    "paired": true,
+    "program": "tests/passing/brils/mem/ptr_call.bril",
+    "program_id": "p08",
+    "raw_snapshot": "raw/p08/roundtrip/roundtrip-0001.json",
+    "reasons": [],
+    "relative_saving": 0.0,
+    "snapshot": 1,
+    "width": 1
+  },
+  {
+    "applicable": false,
+    "body_root": 28,
+    "counts": {
+      "classes": 20,
+      "effectful_classes": 9,
+      "enodes": 26,
+      "positions": 33
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p08/default/01/body-28/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_call.bril",
+    "program_id": "p08",
+    "raw_snapshot": "raw/p08/default/tiger_egraph_0001.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 29,
+    "counts": {
+      "classes": 7,
+      "effectful_classes": 3,
+      "enodes": 10,
+      "positions": 12
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p08/default/01/body-29/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_call.bril",
+    "program_id": "p08",
+    "raw_snapshot": "raw/p08/default/tiger_egraph_0001.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 25,
+    "counts": {
+      "classes": 17,
+      "effectful_classes": 7,
+      "enodes": 21,
+      "positions": 26
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p08/default/02/body-25/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_call.bril",
+    "program_id": "p08",
+    "raw_snapshot": "raw/p08/default/tiger_egraph_0002.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 26,
+    "counts": {
+      "classes": 7,
+      "effectful_classes": 3,
+      "enodes": 10,
+      "positions": 12
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p08/default/02/body-26/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_call.bril",
+    "program_id": "p08",
+    "raw_snapshot": "raw/p08/default/tiger_egraph_0002.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 24,
+    "counts": {
+      "classes": 17,
+      "effectful_classes": 7,
+      "enodes": 21,
+      "positions": 26
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p08/default/03/body-24/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_call.bril",
+    "program_id": "p08",
+    "raw_snapshot": "raw/p08/default/tiger_egraph_0003.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 25,
+    "counts": {
+      "classes": 7,
+      "effectful_classes": 3,
+      "enodes": 10,
+      "positions": 12
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p08/default/03/body-25/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_call.bril",
+    "program_id": "p08",
+    "raw_snapshot": "raw/p08/default/tiger_egraph_0003.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "absolute_saving": "0",
+    "applicable": true,
+    "body_root": 29,
+    "counts": {
+      "classes": 21,
+      "effectful_classes": 10,
+      "enodes": 21,
+      "positions": 25
+    },
+    "decomposition_seconds": 0.08507137399988096,
+    "decomposition_status": "ok",
+    "exact_cost": "502014",
+    "exact_seconds": 0.0018397250000816712,
+    "exact_status": "ok",
+    "exact_trials": 3,
+    "exact_wall_seconds": 0.11783221899986529,
+    "final_complete": true,
+    "mode": "roundtrip",
+    "native_cost": "502014",
+    "native_seconds": 0.012402734,
+    "native_status": "ok",
+    "native_trials": 3,
+    "native_wall_seconds": 0.017135435000000143,
+    "observation": "observations/p09/roundtrip/01/body-29/result.json",
+    "paired": true,
+    "program": "tests/passing/brils/mem/ptr_ret.bril",
+    "program_id": "p09",
+    "raw_snapshot": "raw/p09/roundtrip/roundtrip-0001.json",
+    "reasons": [],
+    "relative_saving": 0.0,
+    "snapshot": 1,
+    "width": 3
+  },
+  {
+    "absolute_saving": "0",
+    "applicable": true,
+    "body_root": 33,
+    "counts": {
+      "classes": 8,
+      "effectful_classes": 4,
+      "enodes": 8,
+      "positions": 8
+    },
+    "decomposition_seconds": 0.08312018500009799,
+    "decomposition_status": "ok",
+    "exact_cost": "2",
+    "exact_seconds": 0.0007195669998054655,
+    "exact_status": "ok",
+    "exact_trials": 3,
+    "exact_wall_seconds": 0.11107713499995953,
+    "final_complete": true,
+    "mode": "roundtrip",
+    "native_cost": "2",
+    "native_seconds": 0.009626031,
+    "native_status": "ok",
+    "native_trials": 3,
+    "native_wall_seconds": 0.01372629299999062,
+    "observation": "observations/p09/roundtrip/01/body-33/result.json",
+    "paired": true,
+    "program": "tests/passing/brils/mem/ptr_ret.bril",
+    "program_id": "p09",
+    "raw_snapshot": "raw/p09/roundtrip/roundtrip-0001.json",
+    "reasons": [],
+    "relative_saving": 0.0,
+    "snapshot": 1,
+    "width": 2
+  },
+  {
+    "applicable": false,
+    "body_root": 28,
+    "counts": {
+      "classes": 21,
+      "effectful_classes": 10,
+      "enodes": 27,
+      "positions": 35
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p09/default/01/body-28/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_ret.bril",
+    "program_id": "p09",
+    "raw_snapshot": "raw/p09/default/tiger_egraph_0001.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 9,
+    "counts": {
+      "classes": 7,
+      "effectful_classes": 3,
+      "enodes": 10,
+      "positions": 12
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p09/default/01/body-9/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_ret.bril",
+    "program_id": "p09",
+    "raw_snapshot": "raw/p09/default/tiger_egraph_0001.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 25,
+    "counts": {
+      "classes": 19,
+      "effectful_classes": 8,
+      "enodes": 23,
+      "positions": 28
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p09/default/02/body-25/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_ret.bril",
+    "program_id": "p09",
+    "raw_snapshot": "raw/p09/default/tiger_egraph_0002.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 9,
+    "counts": {
+      "classes": 7,
+      "effectful_classes": 3,
+      "enodes": 10,
+      "positions": 12
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p09/default/02/body-9/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_ret.bril",
+    "program_id": "p09",
+    "raw_snapshot": "raw/p09/default/tiger_egraph_0002.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 23,
+    "counts": {
+      "classes": 17,
+      "effectful_classes": 7,
+      "enodes": 21,
+      "positions": 26
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p09/default/03/body-23/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_ret.bril",
+    "program_id": "p09",
+    "raw_snapshot": "raw/p09/default/tiger_egraph_0003.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 9,
+    "counts": {
+      "classes": 7,
+      "effectful_classes": 3,
+      "enodes": 10,
+      "positions": 12
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p09/default/03/body-9/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/ptr_ret.bril",
+    "program_id": "p09",
+    "raw_snapshot": "raw/p09/default/tiger_egraph_0003.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 144,
+    "counts": {
+      "classes": 175,
+      "effectful_classes": 37,
+      "enodes": 175,
+      "positions": 275
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p10/roundtrip/01/body-144/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/test-fib.bril",
+    "program_id": "p10",
+    "raw_snapshot": "raw/p10/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 109,
+    "counts": {
+      "classes": 169,
+      "effectful_classes": 40,
+      "enodes": 278,
+      "positions": 496
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p10/default/01/body-109/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/test-fib.bril",
+    "program_id": "p10",
+    "raw_snapshot": "raw/p10/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 179,
+    "counts": {
+      "classes": 350,
+      "effectful_classes": 87,
+      "enodes": 651,
+      "positions": 1234
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p10/default/02/body-179/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/test-fib.bril",
+    "program_id": "p10",
+    "raw_snapshot": "raw/p10/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 102,
+    "counts": {
+      "classes": 175,
+      "effectful_classes": 36,
+      "enodes": 296,
+      "positions": 550
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p10/default/03/body-102/result.json",
+    "paired": false,
+    "program": "tests/passing/brils/mem/test-fib.bril",
+    "program_id": "p10",
+    "raw_snapshot": "raw/p10/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "absolute_saving": "0",
+    "applicable": true,
+    "body_root": 18,
+    "counts": {
+      "classes": 14,
+      "effectful_classes": 4,
+      "enodes": 14,
+      "positions": 13
+    },
+    "decomposition_seconds": 0.08764253999993343,
+    "decomposition_status": "ok",
+    "exact_cost": "621",
+    "exact_seconds": 0.0007700539999859757,
+    "exact_status": "ok",
+    "exact_trials": 3,
+    "exact_wall_seconds": 0.11689756400005535,
+    "final_complete": true,
+    "mode": "roundtrip",
+    "native_cost": "621",
+    "native_seconds": 0.009932993,
+    "native_status": "ok",
+    "native_trials": 3,
+    "native_wall_seconds": 0.014295394999862765,
+    "observation": "observations/p11/roundtrip/01/body-18/result.json",
+    "paired": true,
+    "program": "tests/passing/small/add.bril",
+    "program_id": "p11",
+    "raw_snapshot": "raw/p11/roundtrip/roundtrip-0001.json",
+    "reasons": [],
+    "relative_saving": 0.0,
+    "snapshot": 1,
+    "width": 1
+  },
+  {
+    "applicable": false,
+    "body_root": 19,
+    "counts": {
+      "classes": 16,
+      "effectful_classes": 4,
+      "enodes": 20,
+      "positions": 21
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p11/default/01/body-19/result.json",
+    "paired": false,
+    "program": "tests/passing/small/add.bril",
+    "program_id": "p11",
+    "raw_snapshot": "raw/p11/default/tiger_egraph_0001.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 12,
+    "counts": {
+      "classes": 9,
+      "effectful_classes": 4,
+      "enodes": 11,
+      "positions": 11
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p11/default/02/body-12/result.json",
+    "paired": false,
+    "program": "tests/passing/small/add.bril",
+    "program_id": "p11",
+    "raw_snapshot": "raw/p11/default/tiger_egraph_0002.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 12,
+    "counts": {
+      "classes": 9,
+      "effectful_classes": 4,
+      "enodes": 11,
+      "positions": 11
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p11/default/03/body-12/result.json",
+    "paired": false,
+    "program": "tests/passing/small/add.bril",
+    "program_id": "p11",
+    "raw_snapshot": "raw/p11/default/tiger_egraph_0003.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "absolute_saving": "0",
+    "applicable": true,
+    "body_root": 18,
+    "counts": {
+      "classes": 14,
+      "effectful_classes": 4,
+      "enodes": 14,
+      "positions": 13
+    },
+    "decomposition_seconds": 0.08451601499996286,
+    "decomposition_status": "ok",
+    "exact_cost": "621",
+    "exact_seconds": 0.0008191680001345958,
+    "exact_status": "ok",
+    "exact_trials": 3,
+    "exact_wall_seconds": 0.12249009099991781,
+    "final_complete": true,
+    "mode": "roundtrip",
+    "native_cost": "621",
+    "native_seconds": 0.010162265,
+    "native_status": "ok",
+    "native_trials": 3,
+    "native_wall_seconds": 0.014430828000058682,
+    "observation": "observations/p12/roundtrip/01/body-18/result.json",
+    "paired": true,
+    "program": "tests/passing/small/add_block_indirection.bril",
+    "program_id": "p12",
+    "raw_snapshot": "raw/p12/roundtrip/roundtrip-0001.json",
+    "reasons": [],
+    "relative_saving": 0.0,
+    "snapshot": 1,
+    "width": 1
+  },
+  {
+    "applicable": false,
+    "body_root": 19,
+    "counts": {
+      "classes": 16,
+      "effectful_classes": 4,
+      "enodes": 20,
+      "positions": 21
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p12/default/01/body-19/result.json",
+    "paired": false,
+    "program": "tests/passing/small/add_block_indirection.bril",
+    "program_id": "p12",
+    "raw_snapshot": "raw/p12/default/tiger_egraph_0001.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 12,
+    "counts": {
+      "classes": 9,
+      "effectful_classes": 4,
+      "enodes": 11,
+      "positions": 11
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p12/default/02/body-12/result.json",
+    "paired": false,
+    "program": "tests/passing/small/add_block_indirection.bril",
+    "program_id": "p12",
+    "raw_snapshot": "raw/p12/default/tiger_egraph_0002.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 12,
+    "counts": {
+      "classes": 9,
+      "effectful_classes": 4,
+      "enodes": 11,
+      "positions": 11
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p12/default/03/body-12/result.json",
+    "paired": false,
+    "program": "tests/passing/small/add_block_indirection.bril",
+    "program_id": "p12",
+    "raw_snapshot": "raw/p12/default/tiger_egraph_0003.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 129,
+    "counts": {
+      "classes": 157,
+      "effectful_classes": 40,
+      "enodes": 157,
+      "positions": 237
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p13/roundtrip/01/body-129/result.json",
+    "paired": false,
+    "program": "tests/passing/small/block-diamond.bril",
+    "program_id": "p13",
+    "raw_snapshot": "raw/p13/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 130,
+    "counts": {
+      "classes": 212,
+      "effectful_classes": 24,
+      "enodes": 401,
+      "positions": 739
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p13/default/01/body-130/result.json",
+    "paired": false,
+    "program": "tests/passing/small/block-diamond.bril",
+    "program_id": "p13",
+    "raw_snapshot": "raw/p13/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "invalid_arg",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 84,
+    "counts": {
+      "classes": 122,
+      "effectful_classes": 5,
+      "enodes": 193,
+      "positions": 328
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p13/default/02/body-84/result.json",
+    "paired": false,
+    "program": "tests/passing/small/block-diamond.bril",
+    "program_id": "p13",
+    "raw_snapshot": "raw/p13/default/tiger_egraph_0002.json",
+    "reasons": [
+      "hashcons_collision",
+      "invalid_arg",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 87,
+    "counts": {
+      "classes": 120,
+      "effectful_classes": 5,
+      "enodes": 202,
+      "positions": 371
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p13/default/03/body-87/result.json",
+    "paired": false,
+    "program": "tests/passing/small/block-diamond.bril",
+    "program_id": "p13",
+    "raw_snapshot": "raw/p13/default/tiger_egraph_0003.json",
+    "reasons": [
+      "hashcons_collision",
+      "invalid_arg",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "absolute_saving": "0",
+    "applicable": true,
+    "body_root": 13,
+    "counts": {
+      "classes": 9,
+      "effectful_classes": 4,
+      "enodes": 9,
+      "positions": 8
+    },
+    "decomposition_seconds": 0.08165909800004556,
+    "decomposition_status": "ok",
+    "exact_cost": "511",
+    "exact_seconds": 0.0006523970000671397,
+    "exact_status": "ok",
+    "exact_trials": 3,
+    "exact_wall_seconds": 0.12043924199997491,
+    "final_complete": true,
+    "mode": "roundtrip",
+    "native_cost": "511",
+    "native_seconds": 0.010055018,
+    "native_status": "ok",
+    "native_trials": 3,
+    "native_wall_seconds": 0.0146114739998211,
+    "observation": "observations/p14/roundtrip/01/body-13/result.json",
+    "paired": true,
+    "program": "tests/passing/small/bool.bril",
+    "program_id": "p14",
+    "raw_snapshot": "raw/p14/roundtrip/roundtrip-0001.json",
+    "reasons": [],
+    "relative_saving": 0.0,
+    "snapshot": 1,
+    "width": 1
+  },
+  {
+    "applicable": false,
+    "body_root": 12,
+    "counts": {
+      "classes": 9,
+      "effectful_classes": 4,
+      "enodes": 11,
+      "positions": 11
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p14/default/01/body-12/result.json",
+    "paired": false,
+    "program": "tests/passing/small/bool.bril",
+    "program_id": "p14",
+    "raw_snapshot": "raw/p14/default/tiger_egraph_0001.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 12,
+    "counts": {
+      "classes": 9,
+      "effectful_classes": 4,
+      "enodes": 11,
+      "positions": 11
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p14/default/02/body-12/result.json",
+    "paired": false,
+    "program": "tests/passing/small/bool.bril",
+    "program_id": "p14",
+    "raw_snapshot": "raw/p14/default/tiger_egraph_0002.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 12,
+    "counts": {
+      "classes": 9,
+      "effectful_classes": 4,
+      "enodes": 11,
+      "positions": 11
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p14/default/03/body-12/result.json",
+    "paired": false,
+    "program": "tests/passing/small/bool.bril",
+    "program_id": "p14",
+    "raw_snapshot": "raw/p14/default/tiger_egraph_0003.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 41,
+    "counts": {
+      "classes": 39,
+      "effectful_classes": 16,
+      "enodes": 39,
+      "positions": 55
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p15/roundtrip/01/body-41/result.json",
+    "paired": false,
+    "program": "tests/passing/small/branch_duplicate_work.bril",
+    "program_id": "p15",
+    "raw_snapshot": "raw/p15/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 45,
+    "counts": {
+      "classes": 52,
+      "effectful_classes": 12,
+      "enodes": 91,
+      "positions": 154
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p15/default/01/body-45/result.json",
+    "paired": false,
+    "program": "tests/passing/small/branch_duplicate_work.bril",
+    "program_id": "p15",
+    "raw_snapshot": "raw/p15/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "invalid_arg",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 31,
+    "counts": {
+      "classes": 30,
+      "effectful_classes": 5,
+      "enodes": 44,
+      "positions": 66
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p15/default/02/body-31/result.json",
+    "paired": false,
+    "program": "tests/passing/small/branch_duplicate_work.bril",
+    "program_id": "p15",
+    "raw_snapshot": "raw/p15/default/tiger_egraph_0002.json",
+    "reasons": [
+      "hashcons_collision",
+      "invalid_arg",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 34,
+    "counts": {
+      "classes": 33,
+      "effectful_classes": 5,
+      "enodes": 49,
+      "positions": 79
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p15/default/03/body-34/result.json",
+    "paired": false,
+    "program": "tests/passing/small/branch_duplicate_work.bril",
+    "program_id": "p15",
+    "raw_snapshot": "raw/p15/default/tiger_egraph_0003.json",
+    "reasons": [
+      "hashcons_collision",
+      "invalid_arg",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 168,
+    "counts": {
+      "classes": 218,
+      "effectful_classes": 38,
+      "enodes": 218,
+      "positions": 330
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p16/roundtrip/01/body-168/result.json",
+    "paired": false,
+    "program": "tests/passing/small/collatz_redundant_computation.bril",
+    "program_id": "p16",
+    "raw_snapshot": "raw/p16/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 118,
+    "counts": {
+      "classes": 182,
+      "effectful_classes": 31,
+      "enodes": 358,
+      "positions": 642
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p16/default/01/body-118/result.json",
+    "paired": false,
+    "program": "tests/passing/small/collatz_redundant_computation.bril",
+    "program_id": "p16",
+    "raw_snapshot": "raw/p16/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "invalid_arg",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 107,
+    "counts": {
+      "classes": 169,
+      "effectful_classes": 19,
+      "enodes": 271,
+      "positions": 464
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p16/default/02/body-107/result.json",
+    "paired": false,
+    "program": "tests/passing/small/collatz_redundant_computation.bril",
+    "program_id": "p16",
+    "raw_snapshot": "raw/p16/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "invalid_arg",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 93,
+    "counts": {
+      "classes": 130,
+      "effectful_classes": 19,
+      "enodes": 244,
+      "positions": 447
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p16/default/03/body-93/result.json",
+    "paired": false,
+    "program": "tests/passing/small/collatz_redundant_computation.bril",
+    "program_id": "p16",
+    "raw_snapshot": "raw/p16/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "invalid_arg",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "absolute_saving": "0",
+    "applicable": true,
+    "body_root": 22,
+    "counts": {
+      "classes": 18,
+      "effectful_classes": 4,
+      "enodes": 18,
+      "positions": 19
+    },
+    "decomposition_seconds": 0.08725491400014107,
+    "decomposition_status": "ok",
+    "exact_cost": "1421",
+    "exact_seconds": 0.0012657889999445615,
+    "exact_status": "ok",
+    "exact_trials": 3,
+    "exact_wall_seconds": 0.1174417300001096,
+    "final_complete": true,
+    "mode": "roundtrip",
+    "native_cost": "1421",
+    "native_seconds": 0.009631883,
+    "native_status": "ok",
+    "native_trials": 3,
+    "native_wall_seconds": 0.013700142000061533,
+    "observation": "observations/p17/roundtrip/01/body-22/result.json",
+    "paired": true,
+    "program": "tests/passing/small/constant_fold_simple.bril",
+    "program_id": "p17",
+    "raw_snapshot": "raw/p17/roundtrip/roundtrip-0001.json",
+    "reasons": [],
+    "relative_saving": 0.0,
+    "snapshot": 1,
+    "width": 2
+  },
+  {
+    "applicable": false,
+    "body_root": 22,
+    "counts": {
+      "classes": 19,
+      "effectful_classes": 4,
+      "enodes": 25,
+      "positions": 30
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p17/default/01/body-22/result.json",
+    "paired": false,
+    "program": "tests/passing/small/constant_fold_simple.bril",
+    "program_id": "p17",
+    "raw_snapshot": "raw/p17/default/tiger_egraph_0001.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 17,
+    "counts": {
+      "classes": 14,
+      "effectful_classes": 4,
+      "enodes": 16,
+      "positions": 16
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p17/default/02/body-17/result.json",
+    "paired": false,
+    "program": "tests/passing/small/constant_fold_simple.bril",
+    "program_id": "p17",
+    "raw_snapshot": "raw/p17/default/tiger_egraph_0002.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 17,
+    "counts": {
+      "classes": 14,
+      "effectful_classes": 4,
+      "enodes": 16,
+      "positions": 16
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p17/default/03/body-17/result.json",
+    "paired": false,
+    "program": "tests/passing/small/constant_fold_simple.bril",
+    "program_id": "p17",
+    "raw_snapshot": "raw/p17/default/tiger_egraph_0003.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 119,
+    "counts": {
+      "classes": 133,
+      "effectful_classes": 38,
+      "enodes": 133,
+      "positions": 215
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p18/roundtrip/01/body-119/result.json",
+    "paired": false,
+    "program": "tests/passing/small/count.bril",
+    "program_id": "p18",
+    "raw_snapshot": "raw/p18/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 99,
+    "counts": {
+      "classes": 140,
+      "effectful_classes": 42,
+      "enodes": 217,
+      "positions": 392
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p18/default/01/body-99/result.json",
+    "paired": false,
+    "program": "tests/passing/small/count.bril",
+    "program_id": "p18",
+    "raw_snapshot": "raw/p18/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 167,
+    "counts": {
+      "classes": 258,
+      "effectful_classes": 85,
+      "enodes": 425,
+      "positions": 825
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p18/default/02/body-167/result.json",
+    "paired": false,
+    "program": "tests/passing/small/count.bril",
+    "program_id": "p18",
+    "raw_snapshot": "raw/p18/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 90,
+    "counts": {
+      "classes": 116,
+      "effectful_classes": 31,
+      "enodes": 186,
+      "positions": 352
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p18/default/03/body-90/result.json",
+    "paired": false,
+    "program": "tests/passing/small/count.bril",
+    "program_id": "p18",
+    "raw_snapshot": "raw/p18/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 31,
+    "counts": {
+      "classes": 25,
+      "effectful_classes": 14,
+      "enodes": 25,
+      "positions": 31
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p19/roundtrip/01/body-31/result.json",
+    "paired": false,
+    "program": "tests/passing/small/diamond.bril",
+    "program_id": "p19",
+    "raw_snapshot": "raw/p19/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 32,
+    "counts": {
+      "classes": 26,
+      "effectful_classes": 11,
+      "enodes": 35,
+      "positions": 53
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p19/default/01/body-32/result.json",
+    "paired": false,
+    "program": "tests/passing/small/diamond.bril",
+    "program_id": "p19",
+    "raw_snapshot": "raw/p19/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 29,
+    "counts": {
+      "classes": 23,
+      "effectful_classes": 11,
+      "enodes": 30,
+      "positions": 41
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p19/default/02/body-29/result.json",
+    "paired": false,
+    "program": "tests/passing/small/diamond.bril",
+    "program_id": "p19",
+    "raw_snapshot": "raw/p19/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 29,
+    "counts": {
+      "classes": 23,
+      "effectful_classes": 11,
+      "enodes": 30,
+      "positions": 41
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p19/default/03/body-29/result.json",
+    "paired": false,
+    "program": "tests/passing/small/diamond.bril",
+    "program_id": "p19",
+    "raw_snapshot": "raw/p19/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 164,
+    "counts": {
+      "classes": 212,
+      "effectful_classes": 46,
+      "enodes": 212,
+      "positions": 320
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p20/roundtrip/01/body-164/result.json",
+    "paired": false,
+    "program": "tests/passing/small/double-for.bril",
+    "program_id": "p20",
+    "raw_snapshot": "raw/p20/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 123,
+    "counts": {
+      "classes": 241,
+      "effectful_classes": 39,
+      "enodes": 474,
+      "positions": 887
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p20/default/01/body-123/result.json",
+    "paired": false,
+    "program": "tests/passing/small/double-for.bril",
+    "program_id": "p20",
+    "raw_snapshot": "raw/p20/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "invalid_arg",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 157,
+    "counts": {
+      "classes": 287,
+      "effectful_classes": 56,
+      "enodes": 557,
+      "positions": 1035
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p20/default/02/body-157/result.json",
+    "paired": false,
+    "program": "tests/passing/small/double-for.bril",
+    "program_id": "p20",
+    "raw_snapshot": "raw/p20/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 84,
+    "counts": {
+      "classes": 134,
+      "effectful_classes": 29,
+      "enodes": 227,
+      "positions": 410
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p20/default/03/body-84/result.json",
+    "paired": false,
+    "program": "tests/passing/small/double-for.bril",
+    "program_id": "p20",
+    "raw_snapshot": "raw/p20/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 34,
+    "counts": {
+      "classes": 31,
+      "effectful_classes": 16,
+      "enodes": 31,
+      "positions": 41
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p21/roundtrip/01/body-34/result.json",
+    "paired": false,
+    "program": "tests/passing/small/duplicate_branch.bril",
+    "program_id": "p21",
+    "raw_snapshot": "raw/p21/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 34,
+    "counts": {
+      "classes": 30,
+      "effectful_classes": 9,
+      "enodes": 48,
+      "positions": 73
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p21/default/01/body-34/result.json",
+    "paired": false,
+    "program": "tests/passing/small/duplicate_branch.bril",
+    "program_id": "p21",
+    "raw_snapshot": "raw/p21/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "invalid_arg",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 17,
+    "counts": {
+      "classes": 13,
+      "effectful_classes": 5,
+      "enodes": 17,
+      "positions": 20
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p21/default/02/body-17/result.json",
+    "paired": false,
+    "program": "tests/passing/small/duplicate_branch.bril",
+    "program_id": "p21",
+    "raw_snapshot": "raw/p21/default/tiger_egraph_0002.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 17,
+    "counts": {
+      "classes": 13,
+      "effectful_classes": 5,
+      "enodes": 17,
+      "positions": 20
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p21/default/03/body-17/result.json",
+    "paired": false,
+    "program": "tests/passing/small/duplicate_branch.bril",
+    "program_id": "p21",
+    "raw_snapshot": "raw/p21/default/tiger_egraph_0003.json",
+    "reasons": [
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 29,
+    "counts": {
+      "classes": 26,
+      "effectful_classes": 14,
+      "enodes": 26,
+      "positions": 31
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p22/roundtrip/01/body-29/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_gamma.bril",
+    "program_id": "p22",
+    "raw_snapshot": "raw/p22/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 26,
+    "counts": {
+      "classes": 23,
+      "effectful_classes": 8,
+      "enodes": 30,
+      "positions": 43
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p22/default/01/body-26/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_gamma.bril",
+    "program_id": "p22",
+    "raw_snapshot": "raw/p22/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 22,
+    "counts": {
+      "classes": 19,
+      "effectful_classes": 8,
+      "enodes": 23,
+      "positions": 28
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p22/default/02/body-22/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_gamma.bril",
+    "program_id": "p22",
+    "raw_snapshot": "raw/p22/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 19,
+    "counts": {
+      "classes": 17,
+      "effectful_classes": 6,
+      "enodes": 21,
+      "positions": 25
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p22/default/03/body-19/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_gamma.bril",
+    "program_id": "p22",
+    "raw_snapshot": "raw/p22/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 51,
+    "counts": {
+      "classes": 51,
+      "effectful_classes": 16,
+      "enodes": 51,
+      "positions": 66
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p23/roundtrip/01/body-51/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_gamma_interval.bril",
+    "program_id": "p23",
+    "raw_snapshot": "raw/p23/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 55,
+    "counts": {
+      "classes": 70,
+      "effectful_classes": 12,
+      "enodes": 127,
+      "positions": 216
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p23/default/01/body-55/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_gamma_interval.bril",
+    "program_id": "p23",
+    "raw_snapshot": "raw/p23/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "invalid_arg",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 41,
+    "counts": {
+      "classes": 44,
+      "effectful_classes": 5,
+      "enodes": 65,
+      "positions": 96
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p23/default/02/body-41/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_gamma_interval.bril",
+    "program_id": "p23",
+    "raw_snapshot": "raw/p23/default/tiger_egraph_0002.json",
+    "reasons": [
+      "hashcons_collision",
+      "invalid_arg",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 46,
+    "counts": {
+      "classes": 48,
+      "effectful_classes": 5,
+      "enodes": 73,
+      "positions": 111
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p23/default/03/body-46/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_gamma_interval.bril",
+    "program_id": "p23",
+    "raw_snapshot": "raw/p23/default/tiger_egraph_0003.json",
+    "reasons": [
+      "hashcons_collision",
+      "invalid_arg",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 25,
+    "counts": {
+      "classes": 23,
+      "effectful_classes": 11,
+      "enodes": 23,
+      "positions": 25
+    },
+    "final_complete": true,
+    "mode": "roundtrip",
+    "observation": "observations/p24/roundtrip/01/body-25/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_loop.bril",
+    "program_id": "p24",
+    "raw_snapshot": "raw/p24/roundtrip/roundtrip-0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 21,
+    "counts": {
+      "classes": 20,
+      "effectful_classes": 7,
+      "enodes": 27,
+      "positions": 32
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p24/default/01/body-21/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_loop.bril",
+    "program_id": "p24",
+    "raw_snapshot": "raw/p24/default/tiger_egraph_0001.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 1,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 17,
+    "counts": {
+      "classes": 16,
+      "effectful_classes": 7,
+      "enodes": 22,
+      "positions": 27
+    },
+    "final_complete": false,
+    "mode": "default",
+    "observation": "observations/p24/default/02/body-17/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_loop.bril",
+    "program_id": "p24",
+    "raw_snapshot": "raw/p24/default/tiger_egraph_0002.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 2,
+    "width": null
+  },
+  {
+    "applicable": false,
+    "body_root": 20,
+    "counts": {
+      "classes": 21,
+      "effectful_classes": 10,
+      "enodes": 35,
+      "positions": 52
+    },
+    "final_complete": true,
+    "mode": "default",
+    "observation": "observations/p24/default/03/body-20/result.json",
+    "paired": false,
+    "program": "tests/passing/small/eliminate_loop.bril",
+    "program_id": "p24",
+    "raw_snapshot": "raw/p24/default/tiger_egraph_0003.json",
+    "reasons": [
+      "crosses_subregion_boundary",
+      "hashcons_collision",
+      "multiple_state_inputs",
+      "state_class_cycle"
+    ],
+    "snapshot": 3,
+    "width": null
+  }
+]

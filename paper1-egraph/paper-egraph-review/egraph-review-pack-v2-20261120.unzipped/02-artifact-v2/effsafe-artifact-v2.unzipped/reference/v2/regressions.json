@@ -1,0 +1,20 @@
+[
+  "4465-digit reduced denominator: compact",
+  "4465-digit reduced denominator: full",
+  "field-order invariance",
+  "reject missing leaf",
+  "reject duplicate key",
+  "reject wrong table price",
+  "reject altered normalized bag",
+  "reject wrong witness price",
+  "simple infeasibility certificate and global domain rejection",
+  "reject damaged simple infeasibility table",
+  "pure multiple direct effects with repeated positions",
+  "foreign direct effect makes multi-input pure use unsafe",
+  "safe split choices and feasible suboptimal short certificate",
+  "reject false walk",
+  "reject bad cost",
+  "reject duplicate term",
+  "reject unreachable term",
+  "reject forward reference"
+]

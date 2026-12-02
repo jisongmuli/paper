@@ -1,0 +1,1718 @@
+{
+  "summary": {
+    "snapshots": 72,
+    "bodies": 78,
+    "admitted": 29,
+    "simple_feasible": 29,
+    "programs_with_solution": 8,
+    "widths": {
+      "2": 11,
+      "3": 16,
+      "4": 1,
+      "5": 1
+    },
+    "paired": 29,
+    "tiger_simple": 29,
+    "ties": 29,
+    "exact_lower": 0,
+    "exact_higher": 0,
+    "median_ms": {
+      "exact_seconds": 2.648651000001223,
+      "native_seconds": 11.05981,
+      "decomposition_seconds": 0.6902870000011774,
+      "native_wall_with_validation_seconds": 15.508861000000707
+    }
+  },
+  "rows": [
+    {
+      "program_id": "p01",
+      "program": "tests/passing/brils/mem/access.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 65,
+      "raw_snapshot": "raw/p01/default/tiger_egraph_0001.json",
+      "raw_sha256": "948fb9b8d0b47edc406d97549423ba9397582c9de2fd54f791624b01599775c5",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p01",
+      "program": "tests/passing/brils/mem/access.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 67,
+      "raw_snapshot": "raw/p01/default/tiger_egraph_0002.json",
+      "raw_sha256": "b1f1adaeccc92a865573462703f3e66fa5050df89bcead7c1c80e95d1b818deb",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p01",
+      "program": "tests/passing/brils/mem/access.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 64,
+      "raw_snapshot": "raw/p01/default/tiger_egraph_0003.json",
+      "raw_sha256": "59d5bfbec3e80d08198a2ee077b2c3314e7846079af3407f6ecf7aacd9ecc99f",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p02",
+      "program": "tests/passing/brils/mem/access_many.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 72,
+      "raw_snapshot": "raw/p02/default/tiger_egraph_0001.json",
+      "raw_sha256": "acb4ea99360101ba6cf36e3614dced1f6c0b711914ac678d9fb4617b9a4682c5",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p02",
+      "program": "tests/passing/brils/mem/access_many.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 74,
+      "raw_snapshot": "raw/p02/default/tiger_egraph_0002.json",
+      "raw_sha256": "77b8f53010ec7b6a98e5230361e67ea97897ff82aea90c98f2b25ff26a173526",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p02",
+      "program": "tests/passing/brils/mem/access_many.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 71,
+      "raw_snapshot": "raw/p02/default/tiger_egraph_0003.json",
+      "raw_sha256": "5d319093d36bf98e0698b145eeb6e80104e48e2f31f207ac8c9eed725c5030ec",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p03",
+      "program": "tests/passing/brils/mem/access_ptr.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 74,
+      "raw_snapshot": "raw/p03/default/tiger_egraph_0001.json",
+      "raw_sha256": "6115bc60421665fdb1972570c804074c86787bd138490e88739479be4270b68e",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p03",
+      "program": "tests/passing/brils/mem/access_ptr.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 76,
+      "raw_snapshot": "raw/p03/default/tiger_egraph_0002.json",
+      "raw_sha256": "2caf7481e236cd218fd7cf38a6e87c08e09e55ae860c3c815915271bb54143e3",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p03",
+      "program": "tests/passing/brils/mem/access_ptr.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 74,
+      "raw_snapshot": "raw/p03/default/tiger_egraph_0003.json",
+      "raw_sha256": "8ae9f5b0fa6f21855274f03418b2c11335480d6dc13a457b2109a00a33a40f5a",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p04",
+      "program": "tests/passing/brils/mem/alloc_large.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 60,
+      "raw_snapshot": "raw/p04/default/tiger_egraph_0001.json",
+      "raw_sha256": "7f9e60012103b523f57d5cbc416405c5003a32c6601790e3b4c6f494c444aed8",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p04",
+      "program": "tests/passing/brils/mem/alloc_large.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 63,
+      "raw_snapshot": "raw/p04/default/tiger_egraph_0002.json",
+      "raw_sha256": "6429e4f745b4b5b83489739d2355fe15cc42e3e35dab722ec9e07ab531f2aa9e",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p04",
+      "program": "tests/passing/brils/mem/alloc_large.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 60,
+      "raw_snapshot": "raw/p04/default/tiger_egraph_0003.json",
+      "raw_sha256": "753096c2fe7fc1aa787df9ed0cca0723e9db774e6c8302ae1ac9fefb907beb74",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p05",
+      "program": "tests/passing/brils/mem/alloc_many.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 53,
+      "raw_snapshot": "raw/p05/default/tiger_egraph_0001.json",
+      "raw_sha256": "17982148de42538eb2afa4e03e81fa7db26cd598989b60aa317b64eeead33a7a",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p05",
+      "program": "tests/passing/brils/mem/alloc_many.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 55,
+      "raw_snapshot": "raw/p05/default/tiger_egraph_0002.json",
+      "raw_sha256": "ac9fc2d88dcbd142a696c4430500f84b0f205d567a31ad9362ee646ee7805cf1",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p05",
+      "program": "tests/passing/brils/mem/alloc_many.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 53,
+      "raw_snapshot": "raw/p05/default/tiger_egraph_0003.json",
+      "raw_sha256": "15e5fd64599bdf9d357f25095053e668121ad8d58695e205cb45eda1a2e92779",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p06",
+      "program": "tests/passing/brils/mem/fib_test.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 109,
+      "raw_snapshot": "raw/p06/default/tiger_egraph_0001.json",
+      "raw_sha256": "20fe41a6f424f0cde50a3ed55f087fd25d8484346d987d50cefe2908261c12a5",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p06",
+      "program": "tests/passing/brils/mem/fib_test.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 179,
+      "raw_snapshot": "raw/p06/default/tiger_egraph_0002.json",
+      "raw_sha256": "2d139316759ab7c4ea97d859084c43f8fe3049b575de2aea4da039b6610f0ee3",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p06",
+      "program": "tests/passing/brils/mem/fib_test.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 102,
+      "raw_snapshot": "raw/p06/default/tiger_egraph_0003.json",
+      "raw_sha256": "9d10382605a67e310629e689591060423857fe3734d6ecdd64e1c64e534762ee",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p07",
+      "program": "tests/passing/brils/mem/mem_id.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 27,
+      "raw_snapshot": "raw/p07/default/tiger_egraph_0001.json",
+      "raw_sha256": "e768f59c3e10dfbdf08e599a01a0d9abba848600819d7c60926bb6f2fe6550cf",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 5,
+      "decomposition_seconds": 0.19170954599999845,
+      "status": "feasible",
+      "exact": "3023",
+      "tiger": "3023",
+      "tiger_simple": true,
+      "exact_seconds": 0.09551241800000199,
+      "native_seconds": 0.013416317,
+      "native_wall_with_validation_seconds": 0.019673116999999962,
+      "trial_file": "trials/p07-1-27.json"
+    },
+    {
+      "program_id": "p07",
+      "program": "tests/passing/brils/mem/mem_id.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 25,
+      "raw_snapshot": "raw/p07/default/tiger_egraph_0002.json",
+      "raw_sha256": "ad5eb99c854c3ec50296325b1c14b4a2a382359ae93e27084d851d13dc64ad1d",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.001201332000000832,
+      "status": "feasible",
+      "exact": "3023",
+      "tiger": "3023",
+      "tiger_simple": true,
+      "exact_seconds": 0.0030674269999977355,
+      "native_seconds": 0.011145077,
+      "native_wall_with_validation_seconds": 0.01529931299999987,
+      "trial_file": "trials/p07-2-25.json"
+    },
+    {
+      "program_id": "p07",
+      "program": "tests/passing/brils/mem/mem_id.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 25,
+      "raw_snapshot": "raw/p07/default/tiger_egraph_0003.json",
+      "raw_sha256": "ad5eb99c854c3ec50296325b1c14b4a2a382359ae93e27084d851d13dc64ad1d",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0014449650000010195,
+      "status": "feasible",
+      "exact": "3023",
+      "tiger": "3023",
+      "tiger_simple": true,
+      "exact_seconds": 0.003122942999997491,
+      "native_seconds": 0.010615486,
+      "native_wall_with_validation_seconds": 0.015108461000000517,
+      "trial_file": "trials/p07-3-25.json"
+    },
+    {
+      "program_id": "p08",
+      "program": "tests/passing/brils/mem/ptr_call.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 28,
+      "raw_snapshot": "raw/p08/default/tiger_egraph_0001.json",
+      "raw_sha256": "4bc305bbb4d2e4b9867e4e5a0b08a08d92d030d866045c7a3200c0711bfc5316",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0014153690000000552,
+      "status": "feasible",
+      "exact": "502013",
+      "tiger": "502013",
+      "tiger_simple": true,
+      "exact_seconds": 0.004460904000001875,
+      "native_seconds": 0.013174297,
+      "native_wall_with_validation_seconds": 0.018744398999999135,
+      "trial_file": "trials/p08-1-28.json"
+    },
+    {
+      "program_id": "p08",
+      "program": "tests/passing/brils/mem/ptr_call.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 29,
+      "raw_snapshot": "raw/p08/default/tiger_egraph_0001.json",
+      "raw_sha256": "4bc305bbb4d2e4b9867e4e5a0b08a08d92d030d866045c7a3200c0711bfc5316",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.00037961100000316605,
+      "status": "feasible",
+      "exact": "1",
+      "tiger": "1",
+      "tiger_simple": true,
+      "exact_seconds": 0.0021414479999997127,
+      "native_seconds": 0.01105981,
+      "native_wall_with_validation_seconds": 0.01622871500000045,
+      "trial_file": "trials/p08-1-29.json"
+    },
+    {
+      "program_id": "p08",
+      "program": "tests/passing/brils/mem/ptr_call.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 25,
+      "raw_snapshot": "raw/p08/default/tiger_egraph_0002.json",
+      "raw_sha256": "03233601fc72c38ce64f83c74152028260e9e707a7c701f1a3a478c210f09415",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0011616369999991605,
+      "status": "feasible",
+      "exact": "502013",
+      "tiger": "502013",
+      "tiger_simple": true,
+      "exact_seconds": 0.0034735089999990976,
+      "native_seconds": 0.015307871,
+      "native_wall_with_validation_seconds": 0.02056280100000052,
+      "trial_file": "trials/p08-2-25.json"
+    },
+    {
+      "program_id": "p08",
+      "program": "tests/passing/brils/mem/ptr_call.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 26,
+      "raw_snapshot": "raw/p08/default/tiger_egraph_0002.json",
+      "raw_sha256": "03233601fc72c38ce64f83c74152028260e9e707a7c701f1a3a478c210f09415",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0007162309999984018,
+      "status": "feasible",
+      "exact": "1",
+      "tiger": "1",
+      "tiger_simple": true,
+      "exact_seconds": 0.0024456350000008342,
+      "native_seconds": 0.016243264,
+      "native_wall_with_validation_seconds": 0.021670257000000248,
+      "trial_file": "trials/p08-2-26.json"
+    },
+    {
+      "program_id": "p08",
+      "program": "tests/passing/brils/mem/ptr_call.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 24,
+      "raw_snapshot": "raw/p08/default/tiger_egraph_0003.json",
+      "raw_sha256": "135b176597b4ac7043ea28a83068b0ba2fda9b2bc452ce94dc81ca2db61c8fc1",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0012814880000000528,
+      "status": "feasible",
+      "exact": "2013",
+      "tiger": "2013",
+      "tiger_simple": true,
+      "exact_seconds": 0.002648651000001223,
+      "native_seconds": 0.01237531,
+      "native_wall_with_validation_seconds": 0.01688979099999699,
+      "trial_file": "trials/p08-3-24.json"
+    },
+    {
+      "program_id": "p08",
+      "program": "tests/passing/brils/mem/ptr_call.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 25,
+      "raw_snapshot": "raw/p08/default/tiger_egraph_0003.json",
+      "raw_sha256": "135b176597b4ac7043ea28a83068b0ba2fda9b2bc452ce94dc81ca2db61c8fc1",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0005832380000008186,
+      "status": "feasible",
+      "exact": "1",
+      "tiger": "1",
+      "tiger_simple": true,
+      "exact_seconds": 0.0027561459999994042,
+      "native_seconds": 0.015330399,
+      "native_wall_with_validation_seconds": 0.019840160000001106,
+      "trial_file": "trials/p08-3-25.json"
+    },
+    {
+      "program_id": "p09",
+      "program": "tests/passing/brils/mem/ptr_ret.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 28,
+      "raw_snapshot": "raw/p09/default/tiger_egraph_0001.json",
+      "raw_sha256": "3bf8cf8d9851d24d918d25b62a0d947f9d381112ab4d7fc3ccc46aae2a5dfcac",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 4,
+      "decomposition_seconds": 0.0013117920000027539,
+      "status": "feasible",
+      "exact": "502013",
+      "tiger": "502013",
+      "tiger_simple": true,
+      "exact_seconds": 0.006189617999996955,
+      "native_seconds": 0.010311689,
+      "native_wall_with_validation_seconds": 0.014980097999998776,
+      "trial_file": "trials/p09-1-28.json"
+    },
+    {
+      "program_id": "p09",
+      "program": "tests/passing/brils/mem/ptr_ret.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 9,
+      "raw_snapshot": "raw/p09/default/tiger_egraph_0001.json",
+      "raw_sha256": "3bf8cf8d9851d24d918d25b62a0d947f9d381112ab4d7fc3ccc46aae2a5dfcac",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0006186859999992578,
+      "status": "feasible",
+      "exact": "0",
+      "tiger": "0",
+      "tiger_simple": true,
+      "exact_seconds": 0.0026667719999977635,
+      "native_seconds": 0.010960958,
+      "native_wall_with_validation_seconds": 0.015927761000000373,
+      "trial_file": "trials/p09-1-9.json"
+    },
+    {
+      "program_id": "p09",
+      "program": "tests/passing/brils/mem/ptr_ret.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 25,
+      "raw_snapshot": "raw/p09/default/tiger_egraph_0002.json",
+      "raw_sha256": "38bff79ee2866adac1bed5206601c7835936e71f13f4f9d9b3de016c521f7001",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0009273520000014912,
+      "status": "feasible",
+      "exact": "502013",
+      "tiger": "502013",
+      "tiger_simple": true,
+      "exact_seconds": 0.0028818090000015673,
+      "native_seconds": 0.011311849,
+      "native_wall_with_validation_seconds": 0.01596679700000081,
+      "trial_file": "trials/p09-2-25.json"
+    },
+    {
+      "program_id": "p09",
+      "program": "tests/passing/brils/mem/ptr_ret.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 9,
+      "raw_snapshot": "raw/p09/default/tiger_egraph_0002.json",
+      "raw_sha256": "38bff79ee2866adac1bed5206601c7835936e71f13f4f9d9b3de016c521f7001",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0004126940000013235,
+      "status": "feasible",
+      "exact": "0",
+      "tiger": "0",
+      "tiger_simple": true,
+      "exact_seconds": 0.002645335000000415,
+      "native_seconds": 0.012964404,
+      "native_wall_with_validation_seconds": 0.017790986000001396,
+      "trial_file": "trials/p09-2-9.json"
+    },
+    {
+      "program_id": "p09",
+      "program": "tests/passing/brils/mem/ptr_ret.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 23,
+      "raw_snapshot": "raw/p09/default/tiger_egraph_0003.json",
+      "raw_sha256": "e516636d0b038b87ef75fe3b0a22d1c07e8a002a33e2763b0401afd4a08fae51",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0009433419999993475,
+      "status": "feasible",
+      "exact": "2013",
+      "tiger": "2013",
+      "tiger_simple": true,
+      "exact_seconds": 0.0028174619999994377,
+      "native_seconds": 0.016009723,
+      "native_wall_with_validation_seconds": 0.02244212899999809,
+      "trial_file": "trials/p09-3-23.json"
+    },
+    {
+      "program_id": "p09",
+      "program": "tests/passing/brils/mem/ptr_ret.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 9,
+      "raw_snapshot": "raw/p09/default/tiger_egraph_0003.json",
+      "raw_sha256": "e516636d0b038b87ef75fe3b0a22d1c07e8a002a33e2763b0401afd4a08fae51",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0007165609999972844,
+      "status": "feasible",
+      "exact": "0",
+      "tiger": "0",
+      "tiger_simple": true,
+      "exact_seconds": 0.003072345999999726,
+      "native_seconds": 0.015576921,
+      "native_wall_with_validation_seconds": 0.020895980999998898,
+      "trial_file": "trials/p09-3-9.json"
+    },
+    {
+      "program_id": "p10",
+      "program": "tests/passing/brils/mem/test-fib.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 109,
+      "raw_snapshot": "raw/p10/default/tiger_egraph_0001.json",
+      "raw_sha256": "20fe41a6f424f0cde50a3ed55f087fd25d8484346d987d50cefe2908261c12a5",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p10",
+      "program": "tests/passing/brils/mem/test-fib.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 179,
+      "raw_snapshot": "raw/p10/default/tiger_egraph_0002.json",
+      "raw_sha256": "2d139316759ab7c4ea97d859084c43f8fe3049b575de2aea4da039b6610f0ee3",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p10",
+      "program": "tests/passing/brils/mem/test-fib.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 102,
+      "raw_snapshot": "raw/p10/default/tiger_egraph_0003.json",
+      "raw_sha256": "9d10382605a67e310629e689591060423857fe3734d6ecdd64e1c64e534762ee",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p11",
+      "program": "tests/passing/small/add.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 19,
+      "raw_snapshot": "raw/p11/default/tiger_egraph_0001.json",
+      "raw_sha256": "9662ef6f5e4112715d89d5175d2b304cdc513f65890b7cce689077bc86334016",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.0007264599999992072,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.0017426609999979803,
+      "native_seconds": 0.014662183,
+      "native_wall_with_validation_seconds": 0.019979535000000936,
+      "trial_file": "trials/p11-1-19.json"
+    },
+    {
+      "program_id": "p11",
+      "program": "tests/passing/small/add.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 12,
+      "raw_snapshot": "raw/p11/default/tiger_egraph_0002.json",
+      "raw_sha256": "b86e5c9245a681baa5bd536385cfa00e7ef9882423ee08eeb1a92e620d684c18",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.0003481809999996699,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.0009051599999985172,
+      "native_seconds": 0.010918621,
+      "native_wall_with_validation_seconds": 0.01497382000000158,
+      "trial_file": "trials/p11-2-12.json"
+    },
+    {
+      "program_id": "p11",
+      "program": "tests/passing/small/add.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 12,
+      "raw_snapshot": "raw/p11/default/tiger_egraph_0003.json",
+      "raw_sha256": "b86e5c9245a681baa5bd536385cfa00e7ef9882423ee08eeb1a92e620d684c18",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.00040523999999919624,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.0007695620000021108,
+      "native_seconds": 0.010197668,
+      "native_wall_with_validation_seconds": 0.014511923000000593,
+      "trial_file": "trials/p11-3-12.json"
+    },
+    {
+      "program_id": "p12",
+      "program": "tests/passing/small/add_block_indirection.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 19,
+      "raw_snapshot": "raw/p12/default/tiger_egraph_0001.json",
+      "raw_sha256": "9662ef6f5e4112715d89d5175d2b304cdc513f65890b7cce689077bc86334016",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.0008073479999985977,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.0015895850000013922,
+      "native_seconds": 0.0108385,
+      "native_wall_with_validation_seconds": 0.015508861000000707,
+      "trial_file": "trials/p12-1-19.json"
+    },
+    {
+      "program_id": "p12",
+      "program": "tests/passing/small/add_block_indirection.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 12,
+      "raw_snapshot": "raw/p12/default/tiger_egraph_0002.json",
+      "raw_sha256": "b86e5c9245a681baa5bd536385cfa00e7ef9882423ee08eeb1a92e620d684c18",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.000558711000000045,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.0010211590000004378,
+      "native_seconds": 0.010903347,
+      "native_wall_with_validation_seconds": 0.015478784999999107,
+      "trial_file": "trials/p12-2-12.json"
+    },
+    {
+      "program_id": "p12",
+      "program": "tests/passing/small/add_block_indirection.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 12,
+      "raw_snapshot": "raw/p12/default/tiger_egraph_0003.json",
+      "raw_sha256": "b86e5c9245a681baa5bd536385cfa00e7ef9882423ee08eeb1a92e620d684c18",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.00034191800000016315,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.0007497460000003286,
+      "native_seconds": 0.010997325,
+      "native_wall_with_validation_seconds": 0.01541833399999959,
+      "trial_file": "trials/p12-3-12.json"
+    },
+    {
+      "program_id": "p13",
+      "program": "tests/passing/small/block-diamond.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 130,
+      "raw_snapshot": "raw/p13/default/tiger_egraph_0001.json",
+      "raw_sha256": "e755c5b4a5708342bda658dc34026d068cac58d7b325553b4a4236fae3162f6e",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p13",
+      "program": "tests/passing/small/block-diamond.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 84,
+      "raw_snapshot": "raw/p13/default/tiger_egraph_0002.json",
+      "raw_sha256": "ae782382fcc008fd4c43da850154f25ce0a29cc463119ed1b7e9da4b4a170077",
+      "original_flags": [
+        "hashcons_collision",
+        "invalid_arg",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "hashcons_collision",
+        "invalid_arg"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p13",
+      "program": "tests/passing/small/block-diamond.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 87,
+      "raw_snapshot": "raw/p13/default/tiger_egraph_0003.json",
+      "raw_sha256": "2e0d620624882507d98a8b417792e1f4ea41d312f561813f52cdf7289039db53",
+      "original_flags": [
+        "hashcons_collision",
+        "invalid_arg",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "hashcons_collision",
+        "invalid_arg"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p14",
+      "program": "tests/passing/small/bool.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 12,
+      "raw_snapshot": "raw/p14/default/tiger_egraph_0001.json",
+      "raw_sha256": "872b7802965900811e3f4350a5cbe3cde7b79e0944ff34950b563926534e9f2b",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.00036338499999999385,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.0007674589999986381,
+      "native_seconds": 0.011085572,
+      "native_wall_with_validation_seconds": 0.01539221300000193,
+      "trial_file": "trials/p14-1-12.json"
+    },
+    {
+      "program_id": "p14",
+      "program": "tests/passing/small/bool.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 12,
+      "raw_snapshot": "raw/p14/default/tiger_egraph_0002.json",
+      "raw_sha256": "872b7802965900811e3f4350a5cbe3cde7b79e0944ff34950b563926534e9f2b",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.0006902870000011774,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.0008441979999993521,
+      "native_seconds": 0.010917501,
+      "native_wall_with_validation_seconds": 0.015495236000003132,
+      "trial_file": "trials/p14-2-12.json"
+    },
+    {
+      "program_id": "p14",
+      "program": "tests/passing/small/bool.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 12,
+      "raw_snapshot": "raw/p14/default/tiger_egraph_0003.json",
+      "raw_sha256": "872b7802965900811e3f4350a5cbe3cde7b79e0944ff34950b563926534e9f2b",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.00044051600000116764,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.0008703849999989188,
+      "native_seconds": 0.01237948,
+      "native_wall_with_validation_seconds": 0.016773537999998922,
+      "trial_file": "trials/p14-3-12.json"
+    },
+    {
+      "program_id": "p15",
+      "program": "tests/passing/small/branch_duplicate_work.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 45,
+      "raw_snapshot": "raw/p15/default/tiger_egraph_0001.json",
+      "raw_sha256": "426477087352a6cdbe0cff4371d8ff686c22d5cc5f10ab6265b211106968f750",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p15",
+      "program": "tests/passing/small/branch_duplicate_work.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 31,
+      "raw_snapshot": "raw/p15/default/tiger_egraph_0002.json",
+      "raw_sha256": "5e7fb8424301b04c29003607643ffd55aa0bedd8974ceb7bba4e75783d3f3304",
+      "original_flags": [
+        "hashcons_collision",
+        "invalid_arg",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "hashcons_collision",
+        "invalid_arg"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p15",
+      "program": "tests/passing/small/branch_duplicate_work.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 34,
+      "raw_snapshot": "raw/p15/default/tiger_egraph_0003.json",
+      "raw_sha256": "0ae5219942c63dbaa79eef6f0ec34d20b40c390021bf5d221e72fe2f536b0c91",
+      "original_flags": [
+        "hashcons_collision",
+        "invalid_arg",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "hashcons_collision",
+        "invalid_arg"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p16",
+      "program": "tests/passing/small/collatz_redundant_computation.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 118,
+      "raw_snapshot": "raw/p16/default/tiger_egraph_0001.json",
+      "raw_sha256": "c4f4961ff29b1f50b028c7300c67f0e6c9dbacab14a7c24c0fcd6b1a4c6bb241",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p16",
+      "program": "tests/passing/small/collatz_redundant_computation.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 107,
+      "raw_snapshot": "raw/p16/default/tiger_egraph_0002.json",
+      "raw_sha256": "108f7e65adb7d71b2458b6434b6eef4b256bb5e9a50122ac7bed91e1c533c460",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p16",
+      "program": "tests/passing/small/collatz_redundant_computation.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 93,
+      "raw_snapshot": "raw/p16/default/tiger_egraph_0003.json",
+      "raw_sha256": "8f458f78145e9de1410057732fb5f2c7cee9243245e17339c921d37ecdab3928",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p17",
+      "program": "tests/passing/small/constant_fold_simple.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 22,
+      "raw_snapshot": "raw/p17/default/tiger_egraph_0001.json",
+      "raw_sha256": "d6624ca4fef03d02a896ac25c2ae750002037b3e3ed3d4c763d083acbbcf9644",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.00119941100000176,
+      "status": "feasible",
+      "exact": "1021",
+      "tiger": "1021",
+      "tiger_simple": true,
+      "exact_seconds": 0.003686705999999873,
+      "native_seconds": 0.010568966,
+      "native_wall_with_validation_seconds": 0.014967624000000512,
+      "trial_file": "trials/p17-1-22.json"
+    },
+    {
+      "program_id": "p17",
+      "program": "tests/passing/small/constant_fold_simple.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 17,
+      "raw_snapshot": "raw/p17/default/tiger_egraph_0002.json",
+      "raw_sha256": "4c252d10cf3dc34a1bc2763fb1b758a9943a7d1e136257fa76e1d23376b79218",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.00045832000000345374,
+      "status": "feasible",
+      "exact": "1021",
+      "tiger": "1021",
+      "tiger_simple": true,
+      "exact_seconds": 0.0009368579999993187,
+      "native_seconds": 0.010866497,
+      "native_wall_with_validation_seconds": 0.015196874000000804,
+      "trial_file": "trials/p17-2-17.json"
+    },
+    {
+      "program_id": "p17",
+      "program": "tests/passing/small/constant_fold_simple.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 17,
+      "raw_snapshot": "raw/p17/default/tiger_egraph_0003.json",
+      "raw_sha256": "4c252d10cf3dc34a1bc2763fb1b758a9943a7d1e136257fa76e1d23376b79218",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 2,
+      "decomposition_seconds": 0.0005489569999994615,
+      "status": "feasible",
+      "exact": "1021",
+      "tiger": "1021",
+      "tiger_simple": true,
+      "exact_seconds": 0.001145568000001873,
+      "native_seconds": 0.010220033,
+      "native_wall_with_validation_seconds": 0.014757256999999413,
+      "trial_file": "trials/p17-3-17.json"
+    },
+    {
+      "program_id": "p18",
+      "program": "tests/passing/small/count.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 99,
+      "raw_snapshot": "raw/p18/default/tiger_egraph_0001.json",
+      "raw_sha256": "e3c371d5ba9231d9809859f4b5141a1fc026cb12c61899e9690f27b51efcd9cb",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p18",
+      "program": "tests/passing/small/count.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 167,
+      "raw_snapshot": "raw/p18/default/tiger_egraph_0002.json",
+      "raw_sha256": "fcb09473286ab8afee3361159c10afaf4ab1154b616018d23b546c6817501d53",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p18",
+      "program": "tests/passing/small/count.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 90,
+      "raw_snapshot": "raw/p18/default/tiger_egraph_0003.json",
+      "raw_sha256": "2e3d954b9a51deacf9d63221e69eb377442a3ac85f1e681419826e1910fd1e43",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p19",
+      "program": "tests/passing/small/diamond.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 32,
+      "raw_snapshot": "raw/p19/default/tiger_egraph_0001.json",
+      "raw_sha256": "855768d7d109686c13c13aa5c5eaecdd723061635ab1b8c1b797b8cbb8383682",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p19",
+      "program": "tests/passing/small/diamond.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 29,
+      "raw_snapshot": "raw/p19/default/tiger_egraph_0002.json",
+      "raw_sha256": "5edaf6e0ea4fd55816cb9cf4d2cb32ac1ce693127c9eefbfa5cccc85d430bc36",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p19",
+      "program": "tests/passing/small/diamond.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 29,
+      "raw_snapshot": "raw/p19/default/tiger_egraph_0003.json",
+      "raw_sha256": "5edaf6e0ea4fd55816cb9cf4d2cb32ac1ce693127c9eefbfa5cccc85d430bc36",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p20",
+      "program": "tests/passing/small/double-for.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 123,
+      "raw_snapshot": "raw/p20/default/tiger_egraph_0001.json",
+      "raw_sha256": "5652394219810765297cb1182e985336c6466762ae043554b5acb2f979d6e5cd",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p20",
+      "program": "tests/passing/small/double-for.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 157,
+      "raw_snapshot": "raw/p20/default/tiger_egraph_0002.json",
+      "raw_sha256": "cea654e23e527703e710afaed2ba1444285e25b8598730bf5d33dfeb77dc3ef1",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p20",
+      "program": "tests/passing/small/double-for.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 84,
+      "raw_snapshot": "raw/p20/default/tiger_egraph_0003.json",
+      "raw_sha256": "fbada7ac1f731dbb0e9f75f351dbc6e0e37f5c4df75649f25277d1c69b46330c",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p21",
+      "program": "tests/passing/small/duplicate_branch.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 34,
+      "raw_snapshot": "raw/p21/default/tiger_egraph_0001.json",
+      "raw_sha256": "6cd1046d493140715e081dbca5f62452b72e2709b6a42e8daecd31859c7a608e",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p21",
+      "program": "tests/passing/small/duplicate_branch.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 17,
+      "raw_snapshot": "raw/p21/default/tiger_egraph_0002.json",
+      "raw_sha256": "6f7b1de554aef83fe084c121a680598c755be9bed635f77c87ac7665c6af1f16",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0006510669999997276,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.00614898299999922,
+      "native_seconds": 0.010460808,
+      "native_wall_with_validation_seconds": 0.014894397999999143,
+      "trial_file": "trials/p21-2-17.json"
+    },
+    {
+      "program_id": "p21",
+      "program": "tests/passing/small/duplicate_branch.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 17,
+      "raw_snapshot": "raw/p21/default/tiger_egraph_0003.json",
+      "raw_sha256": "6f7b1de554aef83fe084c121a680598c755be9bed635f77c87ac7665c6af1f16",
+      "original_flags": [
+        "state_class_cycle"
+      ],
+      "exclusions": [],
+      "width": 3,
+      "decomposition_seconds": 0.0006732489999983216,
+      "status": "feasible",
+      "exact": "511",
+      "tiger": "511",
+      "tiger_simple": true,
+      "exact_seconds": 0.005407449999999869,
+      "native_seconds": 0.010637874,
+      "native_wall_with_validation_seconds": 0.015129403999999624,
+      "trial_file": "trials/p21-3-17.json"
+    },
+    {
+      "program_id": "p22",
+      "program": "tests/passing/small/eliminate_gamma.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 26,
+      "raw_snapshot": "raw/p22/default/tiger_egraph_0001.json",
+      "raw_sha256": "82f02e63158418114b20dec7b3c524d98540667c55255d6665580da9983aa6ce",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p22",
+      "program": "tests/passing/small/eliminate_gamma.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 22,
+      "raw_snapshot": "raw/p22/default/tiger_egraph_0002.json",
+      "raw_sha256": "3d11af3f9883eb1db1b447a751a20059c2fac9df18419460614587dd838819af",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p22",
+      "program": "tests/passing/small/eliminate_gamma.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 19,
+      "raw_snapshot": "raw/p22/default/tiger_egraph_0003.json",
+      "raw_sha256": "7c77dc3786b25d83a6203ed6503dbe25cd339c514a6bc67a1fc94089e5ed5d5a",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p23",
+      "program": "tests/passing/small/eliminate_gamma_interval.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 55,
+      "raw_snapshot": "raw/p23/default/tiger_egraph_0001.json",
+      "raw_sha256": "1643b593a5783bc404c588fa69370d4e7fd563ff828fe25a3cd0d3c4614fa9c0",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "invalid_arg",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p23",
+      "program": "tests/passing/small/eliminate_gamma_interval.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 41,
+      "raw_snapshot": "raw/p23/default/tiger_egraph_0002.json",
+      "raw_sha256": "7f652d6152b38018275fee45ea5a97af0b715b6ae5643abc9f841f8189b62da8",
+      "original_flags": [
+        "hashcons_collision",
+        "invalid_arg",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "hashcons_collision",
+        "invalid_arg"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p23",
+      "program": "tests/passing/small/eliminate_gamma_interval.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 46,
+      "raw_snapshot": "raw/p23/default/tiger_egraph_0003.json",
+      "raw_sha256": "47fe85d29be73ef670ee9baa8aae1c3d5536b85a046d284fad5fb308c7cd404c",
+      "original_flags": [
+        "hashcons_collision",
+        "invalid_arg",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "hashcons_collision",
+        "invalid_arg"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p24",
+      "program": "tests/passing/small/eliminate_loop.bril",
+      "mode": "default",
+      "snapshot": 1,
+      "body_root": 21,
+      "raw_snapshot": "raw/p24/default/tiger_egraph_0001.json",
+      "raw_sha256": "a522eecea29fc133669ff875904061707a1c672d35c0d75918bca2356baf8005",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p24",
+      "program": "tests/passing/small/eliminate_loop.bril",
+      "mode": "default",
+      "snapshot": 2,
+      "body_root": 17,
+      "raw_snapshot": "raw/p24/default/tiger_egraph_0002.json",
+      "raw_sha256": "1a3fdd799eaaaa082fddf209b4193bbf5ea27fc7cae3e30eea247c615ddd1cad",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    },
+    {
+      "program_id": "p24",
+      "program": "tests/passing/small/eliminate_loop.bril",
+      "mode": "default",
+      "snapshot": 3,
+      "body_root": 20,
+      "raw_snapshot": "raw/p24/default/tiger_egraph_0003.json",
+      "raw_sha256": "8efae098f4d018fefbf66675501c7bf656c7bfbb84f3ab2d1ffe301f5968bf27",
+      "original_flags": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs",
+        "state_class_cycle"
+      ],
+      "exclusions": [
+        "crosses_subregion_boundary",
+        "hashcons_collision",
+        "multiple_state_inputs"
+      ],
+      "status": "outside"
+    }
+  ]
+}

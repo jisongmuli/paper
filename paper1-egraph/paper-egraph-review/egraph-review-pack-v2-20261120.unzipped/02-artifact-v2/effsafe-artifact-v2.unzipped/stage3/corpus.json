@@ -1,0 +1,126 @@
+{
+  "commit": "110794bf5509a02ad461233182d8f40fcc565fd3",
+  "prereg_sha256": "05601efc58e21a6efbebf765c85bdb1ae14835482440cba4c825cb76b0872230",
+  "programs": [
+    {
+      "id": "p01",
+      "path": "tests/passing/brils/mem/access.bril",
+      "sha256": "4d8772a463c62051121910abdc11a90fb87366a5efc40c43b88860c323fe1e04"
+    },
+    {
+      "id": "p02",
+      "path": "tests/passing/brils/mem/access_many.bril",
+      "sha256": "ae62df4cf83e530f4a341393d6c1d0d8fc8ac65d11dddcb524760f722c3138e4"
+    },
+    {
+      "id": "p03",
+      "path": "tests/passing/brils/mem/access_ptr.bril",
+      "sha256": "1a51593828d0993d0c4cad0514953f8223e3533e3511eb1c19193073d58e3f60"
+    },
+    {
+      "id": "p04",
+      "path": "tests/passing/brils/mem/alloc_large.bril",
+      "sha256": "4b3b86448aed78fcf8ad67f95397a3eae8c619778e4e2ba48c6f590ddcf587b3"
+    },
+    {
+      "id": "p05",
+      "path": "tests/passing/brils/mem/alloc_many.bril",
+      "sha256": "b1a1ece8cbe06306b669c0357ea3b6488a828ddf45814f2ef0d35dadd61732d6"
+    },
+    {
+      "id": "p06",
+      "path": "tests/passing/brils/mem/fib_test.bril",
+      "sha256": "b2a89a3512bd5ff1e2a8293bcfd864a63d9b597b32a004bf4fd24cb84551ca8a"
+    },
+    {
+      "id": "p07",
+      "path": "tests/passing/brils/mem/mem_id.bril",
+      "sha256": "e7eb4848e8569c46788d40a5ebf8a0154b603b8c140504935336e7ae51775094"
+    },
+    {
+      "id": "p08",
+      "path": "tests/passing/brils/mem/ptr_call.bril",
+      "sha256": "2812624fe2091681fcee6a29490f0d4fbfc5559cb33d075641d660c8ee01bac6"
+    },
+    {
+      "id": "p09",
+      "path": "tests/passing/brils/mem/ptr_ret.bril",
+      "sha256": "f01eff7e51732d318aba27d8aaa8483655b449d036752330e70c5a8eca4ecfc4"
+    },
+    {
+      "id": "p10",
+      "path": "tests/passing/brils/mem/test-fib.bril",
+      "sha256": "b2a89a3512bd5ff1e2a8293bcfd864a63d9b597b32a004bf4fd24cb84551ca8a"
+    },
+    {
+      "id": "p11",
+      "path": "tests/passing/small/add.bril",
+      "sha256": "752858c40c3801cf1023e8383c400f6add82c5a31e7759e343ac41a71c0828b1"
+    },
+    {
+      "id": "p12",
+      "path": "tests/passing/small/add_block_indirection.bril",
+      "sha256": "be21a6e0f5530f8f97a64b717cdaaaefd00fcb160fa4e1f35b8f3b31b07ad522"
+    },
+    {
+      "id": "p13",
+      "path": "tests/passing/small/block-diamond.bril",
+      "sha256": "4d64795cbb60e1f26c12d0da40f08e38b00c2cc14520936e41ec8c5102c96fec"
+    },
+    {
+      "id": "p14",
+      "path": "tests/passing/small/bool.bril",
+      "sha256": "45e5649b74fd6e50388953ad2482ce2fcccd548ebfbe625c7f77837128de8c26"
+    },
+    {
+      "id": "p15",
+      "path": "tests/passing/small/branch_duplicate_work.bril",
+      "sha256": "ba577c9d55220f38912dd042f245ca17a642078d5de54220a15b8e7e3b59aad4"
+    },
+    {
+      "id": "p16",
+      "path": "tests/passing/small/collatz_redundant_computation.bril",
+      "sha256": "a5688cfc63f0b589b7d3dbba0693b705f8a5b469e5459ccddc58a2d1773698ae"
+    },
+    {
+      "id": "p17",
+      "path": "tests/passing/small/constant_fold_simple.bril",
+      "sha256": "79667d92a05de14dd8d0e8f08493c8d2679c3b3f4f868f5f2e7dedc362278c20"
+    },
+    {
+      "id": "p18",
+      "path": "tests/passing/small/count.bril",
+      "sha256": "536e254bc88fdcb68331e42345cbbd8cf66dadbc10b0b1e428edab5b8880e280"
+    },
+    {
+      "id": "p19",
+      "path": "tests/passing/small/diamond.bril",
+      "sha256": "16cefcb0060cee31994417e4eb1883f38321ef6f45cb3728e353d444cf5c2895"
+    },
+    {
+      "id": "p20",
+      "path": "tests/passing/small/double-for.bril",
+      "sha256": "093f40a7fc7f3b2d5d3baf9def49f2fa250325b7b6aaefac65f2b49920290761"
+    },
+    {
+      "id": "p21",
+      "path": "tests/passing/small/duplicate_branch.bril",
+      "sha256": "9058fc16179b288d60720cfa83447c3e170e91c15492e5f5feec0ce02f352f83"
+    },
+    {
+      "id": "p22",
+      "path": "tests/passing/small/eliminate_gamma.bril",
+      "sha256": "55f15a80e94a639591a83fa4bfdbf162e62804efb2c272c7752bf6aadb1e686c"
+    },
+    {
+      "id": "p23",
+      "path": "tests/passing/small/eliminate_gamma_interval.bril",
+      "sha256": "581a43d886c5177ddd3bd9d1154fe98040df50aeee267cc8bc911102fe1e6a21"
+    },
+    {
+      "id": "p24",
+      "path": "tests/passing/small/eliminate_loop.bril",
+      "sha256": "d9a5f951594f53a89dbef34d5b777870ca399aa2afa1b1b6517f8758aff83e73"
+    }
+  ]
+}

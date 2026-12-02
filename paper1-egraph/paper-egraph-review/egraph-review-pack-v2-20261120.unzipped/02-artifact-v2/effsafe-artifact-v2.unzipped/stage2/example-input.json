@@ -1,0 +1,76 @@
+{
+  "effectful": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+  ],
+  "root": 6,
+  "nodes": [
+    {
+      "owner": 0,
+      "symbol": "Arg",
+      "args": [],
+      "weight": "0"
+    },
+    {
+      "owner": 1,
+      "symbol": "Arg.state",
+      "args": [
+        0
+      ],
+      "weight": "0"
+    },
+    {
+      "owner": 2,
+      "symbol": "read",
+      "args": [
+        1
+      ],
+      "weight": "1"
+    },
+    {
+      "owner": 3,
+      "symbol": "read.value",
+      "args": [
+        2
+      ],
+      "weight": "0"
+    },
+    {
+      "owner": 4,
+      "symbol": "read.state",
+      "args": [
+        2
+      ],
+      "weight": "0"
+    },
+    {
+      "owner": 5,
+      "symbol": "emit",
+      "args": [
+        3,
+        4
+      ],
+      "weight": "2"
+    },
+    {
+      "owner": 6,
+      "symbol": "finish",
+      "args": [
+        3,
+        5
+      ],
+      "weight": "1"
+    },
+    {
+      "owner": 3,
+      "symbol": "known_value",
+      "args": [],
+      "weight": "4"
+    }
+  ]
+}

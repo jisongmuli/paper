@@ -1,0 +1,440 @@
+{
+  "input": {
+    "effectful": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true
+    ],
+    "root": 0,
+    "nodes": [
+      {
+        "owner": 0,
+        "symbol": "Arg",
+        "args": [],
+        "weight": "0"
+      },
+      {
+        "owner": 0,
+        "symbol": "Concat",
+        "args": [
+          5,
+          6
+        ],
+        "weight": "0"
+      },
+      {
+        "owner": 1,
+        "symbol": "0",
+        "args": [],
+        "weight": "0"
+      },
+      {
+        "owner": 2,
+        "symbol": "1",
+        "args": [],
+        "weight": "0"
+      },
+      {
+        "owner": 3,
+        "symbol": "Get",
+        "args": [
+          0,
+          1
+        ],
+        "weight": "1"
+      },
+      {
+        "owner": 3,
+        "symbol": "Get",
+        "args": [
+          5,
+          1
+        ],
+        "weight": "1"
+      },
+      {
+        "owner": 4,
+        "symbol": "Get",
+        "args": [
+          0,
+          2
+        ],
+        "weight": "1"
+      },
+      {
+        "owner": 4,
+        "symbol": "Get",
+        "args": [
+          6,
+          1
+        ],
+        "weight": "1"
+      },
+      {
+        "owner": 5,
+        "symbol": "Single",
+        "args": [
+          3
+        ],
+        "weight": "0"
+      },
+      {
+        "owner": 6,
+        "symbol": "Single",
+        "args": [
+          4
+        ],
+        "weight": "0"
+      }
+    ]
+  },
+  "decomposition": {
+    "bags": [
+      [
+        0,
+        4,
+        6,
+        14
+      ],
+      [
+        0,
+        4,
+        23
+      ],
+      [
+        0,
+        6,
+        8,
+        14
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8,
+        11,
+        14
+      ],
+      [
+        0,
+        11,
+        19
+      ],
+      [
+        1,
+        5,
+        11,
+        12
+      ],
+      [
+        1,
+        5,
+        11,
+        14
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        1,
+        11,
+        20
+      ],
+      [
+        1,
+        12,
+        22
+      ],
+      [
+        1,
+        14,
+        26
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        24
+      ],
+      [
+        3,
+        5,
+        11,
+        12
+      ],
+      [
+        3,
+        5,
+        27
+      ],
+      [
+        4,
+        6,
+        28
+      ],
+      [
+        4,
+        13,
+        23
+      ],
+      [
+        5,
+        8,
+        11,
+        14
+      ],
+      [
+        5,
+        8,
+        17
+      ],
+      [
+        5,
+        12,
+        21
+      ],
+      [
+        5,
+        15,
+        27
+      ],
+      [
+        6,
+        8,
+        18
+      ],
+      [
+        6,
+        14,
+        25
+      ],
+      [
+        6,
+        16,
+        28
+      ],
+      [
+        13,
+        24
+      ]
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        1,
+        17
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        22
+      ],
+      [
+        2,
+        23
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        18
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        6,
+        20
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        25
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        15,
+        21
+      ],
+      [
+        16,
+        24
+      ],
+      [
+        17,
+        25
+      ],
+      [
+        18,
+        19
+      ]
+    ]
+  },
+  "trials": [
+    {
+      "exact_seconds": 0.002645335000000415,
+      "native_seconds": 0.009789147,
+      "native_wall_with_validation_seconds": 0.015210139000000567,
+      "exact": {
+        "version": 1,
+        "kind": "feasible",
+        "nodes": [
+          {
+            "enode": 0,
+            "children": []
+          }
+        ],
+        "root": 0,
+        "statewalk": [
+          0
+        ],
+        "cost": "0"
+      },
+      "tiger": {
+        "version": 1,
+        "kind": "feasible",
+        "root": 0,
+        "nodes": [
+          {
+            "enode": 0,
+            "children": []
+          }
+        ],
+        "cost": "0",
+        "statewalk": [
+          0
+        ]
+      }
+    },
+    {
+      "exact_seconds": 0.0024998590000002707,
+      "native_seconds": 0.013355641,
+      "native_wall_with_validation_seconds": 0.019233167999999523,
+      "exact": {
+        "version": 1,
+        "kind": "feasible",
+        "nodes": [
+          {
+            "enode": 0,
+            "children": []
+          }
+        ],
+        "root": 0,
+        "statewalk": [
+          0
+        ],
+        "cost": "0"
+      },
+      "tiger": {
+        "version": 1,
+        "kind": "feasible",
+        "root": 0,
+        "nodes": [
+          {
+            "enode": 0,
+            "children": []
+          }
+        ],
+        "cost": "0",
+        "statewalk": [
+          0
+        ]
+      }
+    },
+    {
+      "exact_seconds": 0.0027140460000012467,
+      "native_seconds": 0.012964404,
+      "native_wall_with_validation_seconds": 0.017790986000001396,
+      "exact": {
+        "version": 1,
+        "kind": "feasible",
+        "nodes": [
+          {
+            "enode": 0,
+            "children": []
+          }
+        ],
+        "root": 0,
+        "statewalk": [
+          0
+        ],
+        "cost": "0"
+      },
+      "tiger": {
+        "version": 1,
+        "kind": "feasible",
+        "root": 0,
+        "nodes": [
+          {
+            "enode": 0,
+            "children": []
+          }
+        ],
+        "cost": "0",
+        "statewalk": [
+          0
+        ]
+      }
+    }
+  ]
+}

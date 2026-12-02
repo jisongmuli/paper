@@ -1,0 +1,482 @@
+[
+  {
+    "id": 0,
+    "enodes": 10,
+    "width": 3,
+    "optimum": "520",
+    "native_cost": "520",
+    "gap": "0",
+    "percent_gap": 0.0,
+    "native_seconds": 0.021437145
+  },
+  {
+    "id": 1,
+    "enodes": 17,
+    "width": 3,
+    "optimum": "1244",
+    "native_cost": "1440",
+    "gap": "196",
+    "percent_gap": 15.755627009646302,
+    "native_seconds": 0.024290435
+  },
+  {
+    "id": 2,
+    "enodes": 25,
+    "width": 3,
+    "optimum": "1864",
+    "native_cost": "2060",
+    "gap": "196",
+    "percent_gap": 10.515021459227468,
+    "native_seconds": 0.020684412
+  },
+  {
+    "id": 3,
+    "enodes": 33,
+    "width": 3,
+    "optimum": "2484",
+    "native_cost": "2680",
+    "gap": "196",
+    "percent_gap": 7.890499194847021,
+    "native_seconds": 0.033149928
+  },
+  {
+    "id": 4,
+    "enodes": 41,
+    "width": 3,
+    "optimum": "3104",
+    "native_cost": "3300",
+    "gap": "196",
+    "percent_gap": 6.314432989690721,
+    "native_seconds": 0.014095534
+  },
+  {
+    "id": 5,
+    "enodes": 49,
+    "width": 3,
+    "optimum": "3726",
+    "native_cost": "4020",
+    "gap": "294",
+    "percent_gap": 7.890499194847021,
+    "native_seconds": 0.018756529
+  },
+  {
+    "id": 6,
+    "enodes": 64,
+    "width": 3,
+    "optimum": "4348",
+    "native_cost": "4740",
+    "gap": "392",
+    "percent_gap": 9.015639374425023,
+    "native_seconds": 0.026612668
+  },
+  {
+    "id": 7,
+    "enodes": 65,
+    "width": 3,
+    "optimum": "4970",
+    "native_cost": "5460",
+    "gap": "490",
+    "percent_gap": 9.859154929577464,
+    "native_seconds": 0.019527282
+  },
+  {
+    "id": 8,
+    "enodes": 9,
+    "width": 2,
+    "optimum": "620",
+    "native_cost": "620",
+    "gap": "0",
+    "percent_gap": 0.0,
+    "native_seconds": 0.019078637
+  },
+  {
+    "id": 9,
+    "enodes": 17,
+    "width": 3,
+    "optimum": "1242",
+    "native_cost": "1340",
+    "gap": "98",
+    "percent_gap": 7.890499194847021,
+    "native_seconds": 0.022505773
+  },
+  {
+    "id": 10,
+    "enodes": 25,
+    "width": 3,
+    "optimum": "1862",
+    "native_cost": "1960",
+    "gap": "98",
+    "percent_gap": 5.2631578947368425,
+    "native_seconds": 0.017005671
+  },
+  {
+    "id": 11,
+    "enodes": 33,
+    "width": 3,
+    "optimum": "2486",
+    "native_cost": "2780",
+    "gap": "294",
+    "percent_gap": 11.826226870474658,
+    "native_seconds": 0.057241372
+  },
+  {
+    "id": 12,
+    "enodes": 46,
+    "width": 3,
+    "optimum": "3104",
+    "native_cost": "3300",
+    "gap": "196",
+    "percent_gap": 6.314432989690721,
+    "native_seconds": 0.021187056
+  },
+  {
+    "id": 13,
+    "enodes": 49,
+    "width": 3,
+    "optimum": "3728",
+    "native_cost": "4120",
+    "gap": "392",
+    "percent_gap": 10.515021459227468,
+    "native_seconds": 0.023387412
+  },
+  {
+    "id": 14,
+    "enodes": 57,
+    "width": 3,
+    "optimum": "4248",
+    "native_cost": "4640",
+    "gap": "392",
+    "percent_gap": 9.227871939736346,
+    "native_seconds": 0.018498199
+  },
+  {
+    "id": 15,
+    "enodes": 65,
+    "width": 3,
+    "optimum": "4870",
+    "native_cost": "5360",
+    "gap": "490",
+    "percent_gap": 10.061601642710473,
+    "native_seconds": 0.022308176
+  },
+  {
+    "id": 16,
+    "enodes": 9,
+    "width": 2,
+    "optimum": "620",
+    "native_cost": "620",
+    "gap": "0",
+    "percent_gap": 0.0,
+    "native_seconds": 0.024240884
+  },
+  {
+    "id": 17,
+    "enodes": 17,
+    "width": 3,
+    "optimum": "1244",
+    "native_cost": "1440",
+    "gap": "196",
+    "percent_gap": 15.755627009646302,
+    "native_seconds": 0.022747896
+  },
+  {
+    "id": 18,
+    "enodes": 28,
+    "width": 3,
+    "optimum": "1764",
+    "native_cost": "1960",
+    "gap": "196",
+    "percent_gap": 11.11111111111111,
+    "native_seconds": 0.013829383
+  },
+  {
+    "id": 19,
+    "enodes": 33,
+    "width": 3,
+    "optimum": "2386",
+    "native_cost": "2680",
+    "gap": "294",
+    "percent_gap": 12.321877619446774,
+    "native_seconds": 0.011358502
+  },
+  {
+    "id": 20,
+    "enodes": 41,
+    "width": 3,
+    "optimum": "3006",
+    "native_cost": "3300",
+    "gap": "294",
+    "percent_gap": 9.780439121756487,
+    "native_seconds": 0.013389108
+  },
+  {
+    "id": 21,
+    "enodes": 49,
+    "width": 3,
+    "optimum": "3728",
+    "native_cost": "4120",
+    "gap": "392",
+    "percent_gap": 10.515021459227468,
+    "native_seconds": 0.0109406
+  },
+  {
+    "id": 22,
+    "enodes": 57,
+    "width": 3,
+    "optimum": "4348",
+    "native_cost": "4740",
+    "gap": "392",
+    "percent_gap": 9.015639374425023,
+    "native_seconds": 0.011141699
+  },
+  {
+    "id": 23,
+    "enodes": 65,
+    "width": 3,
+    "optimum": "4968",
+    "native_cost": "5360",
+    "gap": "392",
+    "percent_gap": 7.890499194847021,
+    "native_seconds": 0.011695047
+  },
+  {
+    "id": 24,
+    "enodes": 10,
+    "width": 3,
+    "optimum": "620",
+    "native_cost": "620",
+    "gap": "0",
+    "percent_gap": 0.0,
+    "native_seconds": 0.016254233
+  },
+  {
+    "id": 25,
+    "enodes": 17,
+    "width": 3,
+    "optimum": "1242",
+    "native_cost": "1340",
+    "gap": "98",
+    "percent_gap": 7.890499194847021,
+    "native_seconds": 0.011399221
+  },
+  {
+    "id": 26,
+    "enodes": 25,
+    "width": 3,
+    "optimum": "1864",
+    "native_cost": "2060",
+    "gap": "196",
+    "percent_gap": 10.515021459227468,
+    "native_seconds": 0.011311885
+  },
+  {
+    "id": 27,
+    "enodes": 33,
+    "width": 3,
+    "optimum": "2484",
+    "native_cost": "2680",
+    "gap": "196",
+    "percent_gap": 7.890499194847021,
+    "native_seconds": 0.01029316
+  },
+  {
+    "id": 28,
+    "enodes": 41,
+    "width": 3,
+    "optimum": "3104",
+    "native_cost": "3300",
+    "gap": "196",
+    "percent_gap": 6.314432989690721,
+    "native_seconds": 0.010040877
+  },
+  {
+    "id": 29,
+    "enodes": 49,
+    "width": 3,
+    "optimum": "3728",
+    "native_cost": "4120",
+    "gap": "392",
+    "percent_gap": 10.515021459227468,
+    "native_seconds": 0.009687075
+  },
+  {
+    "id": 30,
+    "enodes": 64,
+    "width": 3,
+    "optimum": "4346",
+    "native_cost": "4640",
+    "gap": "294",
+    "percent_gap": 6.764841233317994,
+    "native_seconds": 0.010097236
+  },
+  {
+    "id": 31,
+    "enodes": 65,
+    "width": 3,
+    "optimum": "4970",
+    "native_cost": "5460",
+    "gap": "490",
+    "percent_gap": 9.859154929577464,
+    "native_seconds": 0.011222132
+  },
+  {
+    "id": 32,
+    "enodes": 9,
+    "width": 2,
+    "optimum": "620",
+    "native_cost": "620",
+    "gap": "0",
+    "percent_gap": 0.0,
+    "native_seconds": 0.009899452
+  },
+  {
+    "id": 33,
+    "enodes": 17,
+    "width": 3,
+    "optimum": "1244",
+    "native_cost": "1440",
+    "gap": "196",
+    "percent_gap": 15.755627009646302,
+    "native_seconds": 0.009604013
+  },
+  {
+    "id": 34,
+    "enodes": 25,
+    "width": 3,
+    "optimum": "1862",
+    "native_cost": "1960",
+    "gap": "98",
+    "percent_gap": 5.2631578947368425,
+    "native_seconds": 0.009788127
+  },
+  {
+    "id": 35,
+    "enodes": 33,
+    "width": 3,
+    "optimum": "2484",
+    "native_cost": "2680",
+    "gap": "196",
+    "percent_gap": 7.890499194847021,
+    "native_seconds": 0.012299888
+  },
+  {
+    "id": 36,
+    "enodes": 46,
+    "width": 3,
+    "optimum": "3006",
+    "native_cost": "3300",
+    "gap": "294",
+    "percent_gap": 9.780439121756487,
+    "native_seconds": 0.012430101
+  },
+  {
+    "id": 37,
+    "enodes": 49,
+    "width": 3,
+    "optimum": "3630",
+    "native_cost": "4120",
+    "gap": "490",
+    "percent_gap": 13.49862258953168,
+    "native_seconds": 0.011953996
+  },
+  {
+    "id": 38,
+    "enodes": 57,
+    "width": 3,
+    "optimum": "4250",
+    "native_cost": "4740",
+    "gap": "490",
+    "percent_gap": 11.529411764705882,
+    "native_seconds": 0.009616205
+  },
+  {
+    "id": 39,
+    "enodes": 65,
+    "width": 3,
+    "optimum": "4870",
+    "native_cost": "5360",
+    "gap": "490",
+    "percent_gap": 10.061601642710473,
+    "native_seconds": 0.009799671
+  },
+  {
+    "id": 40,
+    "enodes": 9,
+    "width": 2,
+    "optimum": "520",
+    "native_cost": "520",
+    "gap": "0",
+    "percent_gap": 0.0,
+    "native_seconds": 0.014057853
+  },
+  {
+    "id": 41,
+    "enodes": 17,
+    "width": 3,
+    "optimum": "1244",
+    "native_cost": "1440",
+    "gap": "196",
+    "percent_gap": 15.755627009646302,
+    "native_seconds": 0.009689238
+  },
+  {
+    "id": 42,
+    "enodes": 28,
+    "width": 3,
+    "optimum": "1864",
+    "native_cost": "2060",
+    "gap": "196",
+    "percent_gap": 10.515021459227468,
+    "native_seconds": 0.019052993
+  },
+  {
+    "id": 43,
+    "enodes": 33,
+    "width": 3,
+    "optimum": "2484",
+    "native_cost": "2680",
+    "gap": "196",
+    "percent_gap": 7.890499194847021,
+    "native_seconds": 0.010505806
+  },
+  {
+    "id": 44,
+    "enodes": 41,
+    "width": 3,
+    "optimum": "3104",
+    "native_cost": "3300",
+    "gap": "196",
+    "percent_gap": 6.314432989690721,
+    "native_seconds": 0.009943202
+  },
+  {
+    "id": 45,
+    "enodes": 49,
+    "width": 3,
+    "optimum": "3726",
+    "native_cost": "4020",
+    "gap": "294",
+    "percent_gap": 7.890499194847021,
+    "native_seconds": 0.009975192
+  },
+  {
+    "id": 46,
+    "enodes": 57,
+    "width": 3,
+    "optimum": "4348",
+    "native_cost": "4740",
+    "gap": "392",
+    "percent_gap": 9.015639374425023,
+    "native_seconds": 0.010056597
+  },
+  {
+    "id": 47,
+    "enodes": 65,
+    "width": 3,
+    "optimum": "4970",
+    "native_cost": "5460",
+    "gap": "490",
+    "percent_gap": 9.859154929577464,
+    "native_seconds": 0.009817039
+  }
+]

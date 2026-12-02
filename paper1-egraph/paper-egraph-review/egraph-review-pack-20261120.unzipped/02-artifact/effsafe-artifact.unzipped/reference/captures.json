@@ -1,0 +1,482 @@
+[
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/brils/mem/access.bril",
+    "program_id": "p01",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/brils/mem/access.bril",
+    "program_id": "p01",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/brils/mem/access_many.bril",
+    "program_id": "p02",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/brils/mem/access_many.bril",
+    "program_id": "p02",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/brils/mem/access_ptr.bril",
+    "program_id": "p03",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/brils/mem/access_ptr.bril",
+    "program_id": "p03",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/brils/mem/alloc_large.bril",
+    "program_id": "p04",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/brils/mem/alloc_large.bril",
+    "program_id": "p04",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/brils/mem/alloc_many.bril",
+    "program_id": "p05",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/brils/mem/alloc_many.bril",
+    "program_id": "p05",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/brils/mem/fib_test.bril",
+    "program_id": "p06",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/brils/mem/fib_test.bril",
+    "program_id": "p06",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/brils/mem/mem_id.bril",
+    "program_id": "p07",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/brils/mem/mem_id.bril",
+    "program_id": "p07",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/brils/mem/ptr_call.bril",
+    "program_id": "p08",
+    "regions": 2,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/brils/mem/ptr_call.bril",
+    "program_id": "p08",
+    "regions": 6,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/brils/mem/ptr_ret.bril",
+    "program_id": "p09",
+    "regions": 2,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/brils/mem/ptr_ret.bril",
+    "program_id": "p09",
+    "regions": 6,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/brils/mem/test-fib.bril",
+    "program_id": "p10",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/brils/mem/test-fib.bril",
+    "program_id": "p10",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/add.bril",
+    "program_id": "p11",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/add.bril",
+    "program_id": "p11",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/add_block_indirection.bril",
+    "program_id": "p12",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/add_block_indirection.bril",
+    "program_id": "p12",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/block-diamond.bril",
+    "program_id": "p13",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/block-diamond.bril",
+    "program_id": "p13",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/bool.bril",
+    "program_id": "p14",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/bool.bril",
+    "program_id": "p14",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/branch_duplicate_work.bril",
+    "program_id": "p15",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/branch_duplicate_work.bril",
+    "program_id": "p15",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/collatz_redundant_computation.bril",
+    "program_id": "p16",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/collatz_redundant_computation.bril",
+    "program_id": "p16",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/constant_fold_simple.bril",
+    "program_id": "p17",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/constant_fold_simple.bril",
+    "program_id": "p17",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/count.bril",
+    "program_id": "p18",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/count.bril",
+    "program_id": "p18",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/diamond.bril",
+    "program_id": "p19",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/diamond.bril",
+    "program_id": "p19",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/double-for.bril",
+    "program_id": "p20",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/double-for.bril",
+    "program_id": "p20",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/duplicate_branch.bril",
+    "program_id": "p21",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/duplicate_branch.bril",
+    "program_id": "p21",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/eliminate_gamma.bril",
+    "program_id": "p22",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/eliminate_gamma.bril",
+    "program_id": "p22",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/eliminate_gamma_interval.bril",
+    "program_id": "p23",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/eliminate_gamma_interval.bril",
+    "program_id": "p23",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "roundtrip",
+    "parsed_snapshots": 1,
+    "program": "tests/passing/small/eliminate_loop.bril",
+    "program_id": "p24",
+    "regions": 1,
+    "snapshots": 1,
+    "timed_out": false
+  },
+  {
+    "exit_code": 0,
+    "mode": "default",
+    "parsed_snapshots": 3,
+    "program": "tests/passing/small/eliminate_loop.bril",
+    "program_id": "p24",
+    "regions": 3,
+    "snapshots": 3,
+    "timed_out": false
+  }
+]

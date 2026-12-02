@@ -1,0 +1,3167 @@
+[
+  {
+    "id": "yes-01",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "emit",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "MID"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "known_value",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 4,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "yes-02",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "emit",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "MID"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "known_value",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 3,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "yes-03",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "emit",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "VALUE",
+          "MID"
+        ],
+        "state": 3,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "known_value",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "yes-04",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 3,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "emit",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "MID"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "known_value",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "yes-05",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "emit",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "MID"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "known_value",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 4,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "yes-06",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "emit",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "VALUE",
+          "MID"
+        ],
+        "state": 3,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "known_value",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 3,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "yes-07",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "emit",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "MID"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "known_value",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "yes-08",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 3,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "emit",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "MID"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "known_value",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "no-01",
+    "effect": [
+      "ARG",
+      "NEXT",
+      "R",
+      "ROOT",
+      "SIDE",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read",
+        "cls": "SIDE",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read.value",
+        "cls": "SIDE_VALUE",
+        "children": [
+          "SIDE"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "SIDE_VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "no-02",
+    "effect": [
+      "ARG",
+      "NEXT",
+      "R",
+      "ROOT",
+      "SIDE",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read",
+        "cls": "SIDE",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read.value",
+        "cls": "SIDE_VALUE",
+        "children": [
+          "SIDE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "SIDE_VALUE",
+          "SIDE_VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "no-03",
+    "effect": [
+      "ARG",
+      "NEXT",
+      "R",
+      "ROOT",
+      "SIDE",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read",
+        "cls": "SIDE",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read.value",
+        "cls": "SIDE_VALUE",
+        "children": [
+          "SIDE"
+        ],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "SIDE_VALUE",
+          "SIDE_VALUE",
+          "SIDE_VALUE",
+          "NEXT"
+        ],
+        "state": 3,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "no-04",
+    "effect": [
+      "ARG",
+      "NEXT",
+      "R",
+      "ROOT",
+      "SIDE",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read",
+        "cls": "SIDE",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read.value",
+        "cls": "SIDE_VALUE",
+        "children": [
+          "SIDE"
+        ],
+        "state": null,
+        "cost": 3,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "SIDE_VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "no-05",
+    "effect": [
+      "ARG",
+      "NEXT",
+      "R",
+      "ROOT",
+      "SIDE",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read",
+        "cls": "SIDE",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read.value",
+        "cls": "SIDE_VALUE",
+        "children": [
+          "SIDE"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "SIDE_VALUE",
+          "SIDE_VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "no-06",
+    "effect": [
+      "ARG",
+      "NEXT",
+      "R",
+      "ROOT",
+      "SIDE",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read",
+        "cls": "SIDE",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read.value",
+        "cls": "SIDE_VALUE",
+        "children": [
+          "SIDE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "SIDE_VALUE",
+          "SIDE_VALUE",
+          "SIDE_VALUE",
+          "NEXT"
+        ],
+        "state": 3,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "no-07",
+    "effect": [
+      "ARG",
+      "NEXT",
+      "R",
+      "ROOT",
+      "SIDE",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read",
+        "cls": "SIDE",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read.value",
+        "cls": "SIDE_VALUE",
+        "children": [
+          "SIDE"
+        ],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "SIDE_VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "no-08",
+    "effect": [
+      "ARG",
+      "NEXT",
+      "R",
+      "ROOT",
+      "SIDE",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read",
+        "cls": "SIDE",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "side_read.value",
+        "cls": "SIDE_VALUE",
+        "children": [
+          "SIDE"
+        ],
+        "state": null,
+        "cost": 3,
+        "transparent_loop": false
+      },
+      {
+        "name": "read_on_chain.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "SIDE_VALUE",
+          "SIDE_VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "pure-loop-01",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "consume",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_value",
+        "cls": "VALUE",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": true
+      },
+      {
+        "name": "id_copy",
+        "cls": "COPY",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_again",
+        "cls": "COPY",
+        "children": [
+          "COPY"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": true
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "COPY",
+          "MID"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "pure-loop-02",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "consume",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_value",
+        "cls": "VALUE",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": true
+      },
+      {
+        "name": "id_copy",
+        "cls": "COPY",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_again",
+        "cls": "COPY",
+        "children": [
+          "COPY"
+        ],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": true
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "COPY",
+          "MID"
+        ],
+        "state": 3,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "pure-loop-03",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "consume",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_value",
+        "cls": "VALUE",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": true
+      },
+      {
+        "name": "id_copy",
+        "cls": "COPY",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_again",
+        "cls": "COPY",
+        "children": [
+          "COPY"
+        ],
+        "state": null,
+        "cost": 3,
+        "transparent_loop": true
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "VALUE",
+          "COPY",
+          "MID"
+        ],
+        "state": 4,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "pure-loop-04",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "consume",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_value",
+        "cls": "VALUE",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": true
+      },
+      {
+        "name": "id_copy",
+        "cls": "COPY",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_again",
+        "cls": "COPY",
+        "children": [
+          "COPY"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": true
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "COPY",
+          "MID"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "pure-loop-05",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "consume",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_value",
+        "cls": "VALUE",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": true
+      },
+      {
+        "name": "id_copy",
+        "cls": "COPY",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_again",
+        "cls": "COPY",
+        "children": [
+          "COPY"
+        ],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": true
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "COPY",
+          "MID"
+        ],
+        "state": 3,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "pure-loop-06",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "consume",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_value",
+        "cls": "VALUE",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": true
+      },
+      {
+        "name": "id_copy",
+        "cls": "COPY",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_again",
+        "cls": "COPY",
+        "children": [
+          "COPY"
+        ],
+        "state": null,
+        "cost": 3,
+        "transparent_loop": true
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "VALUE",
+          "COPY",
+          "MID"
+        ],
+        "state": 4,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "pure-loop-07",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "consume",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_value",
+        "cls": "VALUE",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": true
+      },
+      {
+        "name": "id_copy",
+        "cls": "COPY",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_again",
+        "cls": "COPY",
+        "children": [
+          "COPY"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": true
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "COPY",
+          "MID"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "pure-loop-08",
+    "effect": [
+      "ARG",
+      "MID",
+      "NEXT",
+      "R",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "read",
+        "cls": "R",
+        "children": [
+          "START"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.value",
+        "cls": "VALUE",
+        "children": [
+          "R"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "read.state",
+        "cls": "NEXT",
+        "children": [
+          "R"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "consume",
+        "cls": "MID",
+        "children": [
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_value",
+        "cls": "VALUE",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": true
+      },
+      {
+        "name": "id_copy",
+        "cls": "COPY",
+        "children": [
+          "VALUE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "id_again",
+        "cls": "COPY",
+        "children": [
+          "COPY"
+        ],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": true
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "COPY",
+          "MID"
+        ],
+        "state": 3,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "early-late-01",
+    "effect": [
+      "ARG",
+      "EARLY",
+      "LATE",
+      "NEXT",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "known",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "early",
+        "cls": "EARLY",
+        "children": [
+          "VALUE",
+          "START"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_a",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_b",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.value",
+        "cls": "VALUE",
+        "children": [
+          "LATE"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.state",
+        "cls": "NEXT",
+        "children": [
+          "LATE"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "early-late-02",
+    "effect": [
+      "ARG",
+      "EARLY",
+      "LATE",
+      "NEXT",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "known",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "early",
+        "cls": "EARLY",
+        "children": [
+          "VALUE",
+          "START"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_a",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_b",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.value",
+        "cls": "VALUE",
+        "children": [
+          "LATE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.state",
+        "cls": "NEXT",
+        "children": [
+          "LATE"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "early-late-03",
+    "effect": [
+      "ARG",
+      "EARLY",
+      "LATE",
+      "NEXT",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "known",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 3,
+        "transparent_loop": false
+      },
+      {
+        "name": "early",
+        "cls": "EARLY",
+        "children": [
+          "VALUE",
+          "START"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_a",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_b",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 3,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.value",
+        "cls": "VALUE",
+        "children": [
+          "LATE"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.state",
+        "cls": "NEXT",
+        "children": [
+          "LATE"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "early-late-04",
+    "effect": [
+      "ARG",
+      "EARLY",
+      "LATE",
+      "NEXT",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "known",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 4,
+        "transparent_loop": false
+      },
+      {
+        "name": "early",
+        "cls": "EARLY",
+        "children": [
+          "VALUE",
+          "START"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_a",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_b",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.value",
+        "cls": "VALUE",
+        "children": [
+          "LATE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.state",
+        "cls": "NEXT",
+        "children": [
+          "LATE"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "early-late-05",
+    "effect": [
+      "ARG",
+      "EARLY",
+      "LATE",
+      "NEXT",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "known",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 5,
+        "transparent_loop": false
+      },
+      {
+        "name": "early",
+        "cls": "EARLY",
+        "children": [
+          "VALUE",
+          "START"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_a",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_b",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.value",
+        "cls": "VALUE",
+        "children": [
+          "LATE"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.state",
+        "cls": "NEXT",
+        "children": [
+          "LATE"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "early-late-06",
+    "effect": [
+      "ARG",
+      "EARLY",
+      "LATE",
+      "NEXT",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "known",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "early",
+        "cls": "EARLY",
+        "children": [
+          "VALUE",
+          "START"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_a",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_b",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 3,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.value",
+        "cls": "VALUE",
+        "children": [
+          "LATE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.state",
+        "cls": "NEXT",
+        "children": [
+          "LATE"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "early-late-07",
+    "effect": [
+      "ARG",
+      "EARLY",
+      "LATE",
+      "NEXT",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "known",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "early",
+        "cls": "EARLY",
+        "children": [
+          "VALUE",
+          "START"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_a",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_b",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.value",
+        "cls": "VALUE",
+        "children": [
+          "LATE"
+        ],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.state",
+        "cls": "NEXT",
+        "children": [
+          "LATE"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  },
+  {
+    "id": "early-late-08",
+    "effect": [
+      "ARG",
+      "EARLY",
+      "LATE",
+      "NEXT",
+      "ROOT",
+      "START"
+    ],
+    "root": "ROOT",
+    "nodes": [
+      {
+        "name": "Arg",
+        "cls": "ARG",
+        "children": [],
+        "state": null,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "Arg.state",
+        "cls": "START",
+        "children": [
+          "ARG"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "known",
+        "cls": "VALUE",
+        "children": [],
+        "state": null,
+        "cost": 3,
+        "transparent_loop": false
+      },
+      {
+        "name": "early",
+        "cls": "EARLY",
+        "children": [
+          "VALUE",
+          "START"
+        ],
+        "state": 1,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_a",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read_b",
+        "cls": "LATE",
+        "children": [
+          "EARLY"
+        ],
+        "state": 0,
+        "cost": 2,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.value",
+        "cls": "VALUE",
+        "children": [
+          "LATE"
+        ],
+        "state": null,
+        "cost": 1,
+        "transparent_loop": false
+      },
+      {
+        "name": "late_read.state",
+        "cls": "NEXT",
+        "children": [
+          "LATE"
+        ],
+        "state": 0,
+        "cost": 0,
+        "transparent_loop": false
+      },
+      {
+        "name": "finish",
+        "cls": "ROOT",
+        "children": [
+          "VALUE",
+          "VALUE",
+          "NEXT"
+        ],
+        "state": 2,
+        "cost": 1,
+        "transparent_loop": false
+      }
+    ]
+  }
+]

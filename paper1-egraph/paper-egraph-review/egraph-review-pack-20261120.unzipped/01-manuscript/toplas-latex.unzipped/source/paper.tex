@@ -1,0 +1,265 @@
+% Chinese project title: 低树宽下单状态链 E-Graph 的精确副作用安全提取
+\ifdefined\ACMAnonymous
+  \PassOptionsToClass{anonymous}{acmart}
+\fi
+\ifdefined\ACMInitialReview
+  \documentclass[manuscript,review]{acmart}
+\else
+  \documentclass[acmsmall,review,nonacm]{acmart}
+\fi
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\acmJournal{TOPLAS}
+\acmDOI{}
+\setcopyright{none}
+\copyrightyear{}
+\settopmatter{printacmref=false,printfolios=true}
+\newcommand{\effsafe}{\ensuremath{\mathsf{EffSafe}}}
+\newcommand{\argterm}{\ensuremath{\mathsf{Arg}}}
+\newcommand{\sww}{\operatorname{sww}}
+\newcommand{\verts}{\mathcal{C}}
+\newcommand{\weight}{\kappa}
+
+\begin{document}
+\title[Exact Effect-Safe E-Graph Extraction at Low Treewidth]{Exact Effect-Safe E-Graph Extraction at Low Treewidth for a Single State Chain}
+\author{Yan Li}
+\affiliation{%
+  \institution{Xi'an University of Posts and Telecommunications}
+  \city{Xi'an}
+  \country{China}
+}
+
+\begin{abstract}
+We study exact extraction under \effsafe{} for a single region with an effectful root and an acyclic e-class graph induced by the unique state input of each usable effectful operation. Value dependencies in the input may be cyclic. The objective is a nonnegative sum over distinct concrete DAG nodes. We prove that an optimum can choose a single representative per used e-class, even though the extraction semantics permits occurrence-specific choices. Given a width-\(w\) tree decomposition of an incidence graph with separate argument-position vertices, we find an optimum or report infeasibility in \(2^{O(w\log(w+2))}N^{O(1)}\) time, independently of statewalk width in the exponent. We give a reconstruction algorithm, a compact certificate for safety and cost, and a full-table certificate for optimality or infeasibility. A width-two family realizes exponentially many statewalk keys in its number of stages. A preregistered scope study finds that state-input class cycles occur in every sampled body after default optimization, while some bodies are in scope in types-only roundtrip mode.
+\end{abstract}
+
+\input{ccs.tex}
+\keywords{e-graphs, equality saturation, effect-safe extraction, treewidth, dynamic programming, certifying algorithms}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+An e-graph can encode many alternatives for a program. Extracting a representative of a stateful program must account for the way those alternatives interact. For example, an operation that prints the value of a load must refer to the concrete load present on its state prefix. Choosing a load from an equivalent class is insufficient if that concrete load did not execute on the selected chain. Multiple operations can refer to the same earlier load or to its shared pure projections. The cost of the result then depends on the set of distinct concrete nodes, which may be smaller than the number of occurrences in an unfolded term.
+
+Flatt et al.\ formalize this constraint as \effsafe{} and show that statewalk DP finds a safe term when one exists. Their feasibility parameter counts distinct sets of pure classes available after possible state prefixes. Their implementation searches using cost estimates \cite{flatt2026,flatt2026full}. Pure e-graph extraction admits exact treewidth algorithms that handle DAG sharing \cite{sun2024,goharshady2024}. The state-prefix obligation creates an additional problem for reusing those methods. A class may be used both before and after an effect that some of its representatives reference, and one global representative must be safe at every use.
+
+We study the single-region fragment in which following state operands cannot revisit an e-class. The contribution is an exact fixed-parameter theorem for the nonnegative DAG objective. The proof first normalizes a safe concrete term using the latest effect and the height of its pure subterms. It then keeps a compatible topological order on the active vertices of a tree-decomposition bag. The same construction gives a backtracking algorithm and two independently checkable certificate formats. We also give a family with constant incidence treewidth and statewalk width exponential in the number of stages, and characterize the input boundary on preregistered public compiler snapshots.
+
+\section{Problem Definition}
+\label{sec:defs}
+
+\paragraph{E-graphs and state inputs.}
+The input \(G\) is a finite, well-typed e-graph from a single region. Its set of e-classes is \(\verts\). Each class contains at least one e-node and is effectful or pure according to whether it carries state. An e-node \(n\) has an owner \(C(n)\), a full constructor symbol \(\sigma(n)\), an ordered operand list \((D_1(n),\ldots,D_{d(n)}(n))\) of e-classes, and a fixed weight \(\weight(n)\geq 0\). Static parameters belong to \(\sigma(n)\). The signature consisting of the full symbol and the ordered operand classes identifies at most one e-node in the entire input. We assume that the input equivalences are sound. The extractor uses their representation and types.
+
+The designated root \(\rho\in\verts\) is effectful. The constructor \argterm{} is an effectful leaf. Each other usable effectful e-node has exactly one effectful operand, its \emph{state input}. Effectful e-nodes with more than one effectful operand are outside the input fragment. A non-\argterm{} effectful candidate with no effectful operand cannot occur on a statewalk. We may retain such a candidate in the input with its selection forced off. A pure e-node has at most one directly effectful operand. Such an operand is a value dependency and is not a state input of its pure parent. The \emph{state-input class graph} has an arc \(C(n)\to D_j(n)\) for the state input position \(j\) of each usable effectful \(n\). We require this graph to be acyclic. Other input dependencies may form cycles.
+
+\paragraph{Concrete terms, statewalks and cost.}
+To obtain a term from an e-class, choose an e-node of the class and recursively choose terms from its operands, using a finite unfolding. Choices at different occurrences of an e-class may differ. The concrete DAG identifies subterms with the same full symbol and the same ordered concrete children. Different instantiations of one input e-node can yield different concrete DAG nodes. Each distinct node contributes the weight of the e-node that instantiates it. A concrete term determines its instantiating e-node and e-class uniquely: induct on term height to identify its child classes, then use input signature uniqueness.
+
+A statewalk \(e_0,\ldots,e_\ell\) starts at \argterm. Each \(e_i\) is effectful and its effectful child is \(e_{i-1}\) when \(i>0\). Every effectful subterm of every child of \(e_i\) occurs in \(e_0,\ldots,e_{i-1}\). A term satisfies \effsafe{} under the statewalk if every effectful subterm of that term occurs on the walk \cite[Defs.~4.1--4.2]{flatt2026full}. Here subterm includes the term itself. An effectful root belongs to any witnessing statewalk. Each proper effectful subterm of the root occurs within one of its children, so the prefix condition at the root places it before the root. The prefix ending there is therefore also a witness. Conversely a valid walk ending at the root witnesses \effsafe{} if it contains every effectful subterm of the root. Thus for a concrete effectful root the candidate walk is determined by its state inputs. Throughout, membership in a statewalk is membership of a concrete subterm, with equality given by the concrete DAG.
+
+\paragraph{Incidence width.}
+The undirected graph \(H\) has e-class, e-node, and argument-position vertices. An e-node is joined to its owner. Its \(j\)-th position is joined to that e-node and to \(D_j(n)\). Repeated operands have separate position vertices. Vertices and incidences carry their types, and a position is marked state exactly when it is the state input of an effectful e-node. The algorithm receives a tree decomposition of \(H\) of width \(w\). The input length \(N\) includes the decomposition, all labels and incidences, and the weights, encoded as nonnegative integers or binary-encoded rational numbers. The output is an \effsafe{} concrete root DAG of minimum weight, or a report that none exists.
+
+\section{Exact Extraction}
+\label{sec:theorem}
+
+\begin{theorem}
+\label{thm:exact}
+For the input of Section~\ref{sec:defs}, there is an algorithm that returns a minimum-weight \effsafe{} DAG for \(\rho\) or correctly reports infeasibility in
+\[
+   2^{O(w\log(w+2))}N^{O(1)}
+\]
+time. The exponent depends on \(w\) alone.
+\end{theorem}
+
+\subsection{A cost-preserving normal form}
+\label{sec:normal}
+
+A \emph{representative selection} chooses a set \(I\subseteq\verts\) with \(\rho\in I\) and exactly one usable e-node \(n_C\) in each \(C\in I\). Each operand of \(n_C\) belongs to \(I\). Direct each selected dependency from its operand class to its owner class and require the resulting graph on \(I\) to be acyclic. Each selected nonroot class must have at least one use as an operand. Among uses labeled state, each selected nonroot effectful class must have exactly one use, and \(\rho\) must have none. The counts are by argument position. The weight is \(\sum_{C\in I}\weight(n_C)\).
+
+\begin{lemma}[Representative selection]
+\label{lem:normal}
+Every safe concrete term for \(\rho\) yields a representative selection of no greater weight. Every representative selection yields a safe concrete DAG for \(\rho\) of exactly the selection's weight.
+\end{lemma}
+\begin{proof}
+Fix a safe concrete root and its statewalk \(e_0,\ldots,e_\ell\), ending at that root. No two terms on this walk can have the same e-class. Otherwise, tracing the edges for the intervening concrete state inputs gives a nonempty directed closed walk in the state-input class graph. All effectful subterms of the root are on the statewalk. For each class on the walk, fix the e-node that instantiates its concrete effectful term.
+
+For a pure concrete subterm \(s\), let \(a(s)\) be the largest index of any effectful subterm of \(s\), using \(-1\) if there is none. Let \(h(s)\) be its height, with leaves of height zero. For each pure class \(C\) occurring in the concrete root, choose a subterm \(s_C\) from that class minimizing \((a(s),h(s))\) lexicographically. Fix its instantiating e-node. Give \(C\) rank \((a(s_C),h(s_C))\), and give the class of \(e_i\) rank \((i,-1)\).
+
+Use these representatives at all occurrences of their classes. Every dependency then goes from a strictly lower rank to a higher one. For a pure parent, an original pure child has no later maximum effect index, and its height is strictly smaller if the index is the same. Its replacement has rank no larger than the original child's rank. A directly effectful child of the pure parent has index at most the pure parent's index and has second coordinate \(-1\). For an effectful parent \(e_i\), its state operand is \(e_{i-1}\) if present. Its original pure operands have maximum effect index strictly less than \(i\), and their replacements preserve or decrease that index. These cases cover all selected edges.
+
+Rebuild the terms in increasing rank order and retain the classes reachable from the root by following operands. This keeps every original statewalk class because its state-input edges are unchanged. For each rebuilt pure term of rank \((a,h)\), induction along the dependencies shows that it can reach only statewalk terms of index at most \(a\). This holds directly for a pure term's effectful children and by induction for its pure children. Consequently the rebuilt statewalk satisfies the strict prefix condition. Every retained nonroot class has a use, and its state uses, if effectful, are exactly its statewalk successor's input. The new representatives therefore form a selection. Charge the selected e-node of each retained class to the original concrete \(s_C\) or \(e_i\) from which it was chosen. Distinct retained classes map to distinct original concrete nodes, each of the same weight as its representative. Omitted nodes have nonnegative weight. This proves the first direction.
+
+For the second direction, the finite acyclic dependency graph of a selection has exactly one sink, \(\rho\), since every other class has a use. Following uses thus leads from every selected class to \(\rho\). The state-only edges on the selected effectful classes give the same property: each nonroot class has one outgoing state use and the root has none. Each effectful class has indegree at most one in this state-only orientation. If its chosen e-node is \argterm, its indegree is zero, and otherwise it is one. Since every effectful class reaches the root, these classes form a single path from \argterm{} to \(\rho\).
+
+Build the terms in a topological order of the selected dependencies. If an operand of an effectful class contains a reference to an effectful class \(E\), there is a nonempty directed dependency path from \(E\) to the parent. Were \(E\) at or after the parent on the state path, this path would give a cycle when combined with that state path. Thus \(E\) strictly precedes the parent. Its reference denotes the unique concrete term constructed for \(E\). The resulting root contains only effects on the actual statewalk and meets its prefix conditions. By the signature uniqueness reasoning in Section~\ref{sec:defs}, distinct selected classes yield distinct concrete nodes. Every selected node is reachable. The resulting DAG thus has exactly the selected weight.
+\end{proof}
+
+The lemma permits minimizing over a finite set of normal forms even when infinitely many finite unfoldings are available. The height tie-break is essential to the argument. Choosing pure subterms solely by earliest availability would provide no strict order along a dependency whose endpoints have the same latest effect. Sharing one earlier effect across distinct pure uses leaves its state-use count unchanged.
+
+\subsection{Localizing the selection constraints}
+\label{sec:constraints}
+
+Each vertex of \(H\) has a selection bit. Fix \(\rho\) to one and each unusable e-node to zero. For an e-node \(n\), an owned position \(p\), its operand \(D\), and the owner class \(C\), apply the following rules.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Incidence & Active directed edge & Constraint or contribution \\
+\midrule
+\(n,C\) & \(n\to C\) when \(n\) is selected & Requires \(C\), contributes one representative \\
+\(p,n\) & \(p\to n\) when \(p\) is selected & Requires equal selection bits \\
+\(D,p\) & \(D\to p\) when \(p\) is selected & Requires \(D\), records a use of \(D\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last incidence also contributes one state use exactly when \(p\) is marked state. For each selected class, terminal checks require one representative, a use if the class is a nonroot, and the stated state-use count if it is effectful. Unselected classes have no contributions. A global topological order of the selected vertices must respect all active edges. Charge only selected e-nodes.
+
+The local rules enforce precisely the choice, closure and count constraints of Lemma~\ref{lem:normal}. Each selected argument dependency \(D\to C\) corresponds to an active incidence path \(D\to p\to n\to C\). Any closed walk on dependencies expands to a closed walk of active incidences. Conversely an active directed cycle must traverse an e-class and, between successive e-classes, traverse exactly one such path. Thus it gives a nonempty directed closed walk of selected dependencies. A topological order of the active graph exists exactly when those dependencies are acyclic.
+
+\subsection{Tree-decomposition dynamic program}
+\label{sec:dp}
+
+Root the supplied decomposition. Replace each parent--child link by a sequence that forgets child-only vertices before introducing parent-only vertices when traversed upwards. Use copies of a bag to obtain binary joins with equal parent and child bags. Add empty roots and leaves by single-vertex steps. For each original incidence edge choose one covering bag and add an equal-bag unary event at that location to introduce that edge. One can do so by copying the bag on its outgoing link to its parent, keeping adjacent join bags equal. These operations preserve all occurrence subtrees and do not increase the width. Drop redundant identical-bag unary nodes without edge events. For \(B\) original bags the nice decomposition has \(O((w+1)(B+1)+|E(H)|)\) nodes. An original vertex has a unique highest occurrence and thus exactly one forget event. At that event every incident edge has already been introduced in the vertex's occurrence subtree.
+
+At a decomposition node \(x\), let \(B_x\) be its bag, \(V_x\) the set of vertices occurring in its subtree, and \(E_x\) the edges introduced in that subtree. A partial witness selects vertices of \(V_x\) and gives a total order of its selected vertices. The introduced edges \(E_x\) must meet their local rules and all active edges there respect the order. For a class in \(V_x\setminus B_x\), the terminal checks must hold. Always reject more than one representative or more than one state use. The summary of the witness comprises the selection bits on \(B_x\), the order induced on selected bag vertices, and for each bag class a representative count, a use-existence bit, and a state-use count, all computed over \(E_x\). The value of an entry is the minimum sum of weights of selected e-nodes in \(V_x\setminus B_x\) over witnesses with that summary. Missing entries indicate no such witness.
+
+An empty leaf has the empty entry with value zero. Each transition takes the minimum over ways to reach a given parent entry.
+
+\begin{description}
+\item[Introduce a vertex.] Enumerate its allowed selection bit. Add zero counters if it is a class. If selected, insert it in any slot of the selected bag order. The charge remains unchanged. The new vertex has not occurred in the child subtree, and no processed edge touches it. Insert it into any corresponding interval in a child witness order. Removing it from a parent witness recovers such a child witness.
+\item[Introduce an edge.] Test the local bit constraint. If active, test its direction in the bag order and register its contribution. Reject overflow. Both endpoints are in the bag, so the tests hold exactly when the child witness also satisfies the new constraint. No e-node is charged here. Removing the edge's contribution gives the counters for the restricted child witness.
+\item[Forget a vertex.] Test terminal counters if the vertex is a class. Remove the vertex's bit, counters and position in the bag order. Add its weight if it is a selected e-node. All its incidences have been introduced. The full witness order stays the same. Given a parent witness, recover the forgotten summary from the vertex's status, incident contributions, and its position in that full order.
+\item[Join.] Match the bag bits and selected orders of the child entries. Add their representative and state-use counts, reject overflow, and take the Boolean disjunction of their use-existence bits. Sum their paid costs.
+\end{description}
+
+\begin{lemma}[Join invariant]
+\label{lem:join}
+Matching child bits and bag orders are necessary and sufficient for merging their witness selections and orders, subject to the stated counter checks. The paid costs add.
+\end{lemma}
+\begin{proof}
+The child vertex sets meet exactly in the common bag by the running-intersection condition. Their introduced edge sets are disjoint. There is no incidence edge from a vertex strictly in one child subtree to a vertex strictly in the other, since no bag could cover it. The witnesses give the same selection on the intersection. Mark the shared selected bag vertices in their shared order within both full orders. These marks split each order into the initial, intervening, and final intervals between marks. In each interval, put the left child's elements followed by the right child's elements, then place the next mark if any. For an empty bag order use one interval. The resulting total order restricts to both original orders and thus respects every active introduced edge. Counts combine over disjoint edge sets, and the sets of selected e-nodes charged outside the bag are disjoint.
+
+In the other direction, restricting any parent witness to the child vertex and edge sets yields matching bag summaries. A forgotten class in a child has no introduced edge in the opposite child, hence its terminal checks still hold in the restriction. The restricted contributions add to the parent values (or take their disjunction for any use). The decomposition of the charge is the same in either direction. This also shows that one may use minimizing witnesses for the child entries.
+\end{proof}
+
+\subsection{Correctness and running time}
+
+Induction on the nice decomposition uses the transition arguments and Lemma~\ref{lem:join} to obtain exactly the specified minimum for every summary. At the empty root, the edges and vertices cover all of \(H\). If an empty-state entry exists, it represents a global witness. The local constraints then give a representative selection, and Lemma~\ref{lem:normal} gives a concrete safe root DAG with exactly the charged weight. Each selected e-node is charged at its unique forget event. Conversely, every feasible concrete root term gives a representative selection of no greater weight. Topologically sort its active incidences and restrict this witness through the decomposition. The resulting summaries are admitted by the transitions, so the root minimum is no greater than the term's weight. This proves exactness and also proves that an empty root table is a valid report of infeasibility.
+
+For a bag of size \(k\leq w+1\), at most \(16^k k!\) summaries exist, since each vertex has at most sixteen combinations of bits and counts and the selected set has at most \(k!\) orders. A join costs at most the square of that bound times polynomial work per pair. A unary transition tries at most \(k+1\) possibilities per child entry. The decomposition normalization is polynomial in \(N\). For exact weight arithmetic, the product of the input denominators is a common denominator with bit length at most the sum of their bit lengths. All paid costs are sums over subsets of the input e-nodes, so arithmetic after scaling remains polynomial in \(N\). This establishes Theorem~\ref{thm:exact}.
+
+\section{Reconstruction and Certificates}
+\label{sec:cert}
+
+Each finite entry keeps one minimizing child pointer, or a pair for a join. Starting at the empty root summary, follow the pointers down the nice decomposition. At an e-node's unique forget event record its chosen e-node identifier if selected. The transition proof ensures that the choices along this trace can be combined and that the resulting selection satisfies the global constraints. Reconstruct the concrete DAG in a topological order of the selected dependencies, preserving the ordered list of arguments and any repeated references. Compute the statewalk by following the constructed state inputs backwards from the root. If the normalized decomposition has \(B'\) nodes, the trace takes \(O(B'(w+1))\) elementary steps with a linear scan of each bag, and the construction takes linear time in the selected classes and argument positions apart from encoding and arithmetic. The additional bit complexity is polynomial in \(N\). The resulting DAG has at most \(|\verts|\) terms and no more argument references than the input.
+
+\paragraph{Feasibility and reported cost.}
+The compact certificate contains a topologically ordered list of concrete nodes. Each lists its instantiating e-node ID and its ordered child IDs. It also lists the root, statewalk and weight. Check the root class, child classes, order, and reachability. Reject duplicate pairs of full symbols and identical ordered child IDs. Because child IDs precede their parent, this enforces structural hash-consing by induction. Recover the actual statewalk and check that its members are exactly all effectful nodes of the DAG. Propagate through each concrete node the maximum statewalk index of any effectful subterm, initialized at \(-1\) for empty sets. At an effectful node, the maximum among its children must be strictly smaller than its own statewalk index. This is precisely the strict prefix test once all effectful nodes are known to belong to that walk. Finally sum the input node weights once per DAG node. The check is polynomial in the input and witness lengths.
+
+\paragraph{Optimality and infeasibility.}
+A full certificate contains the supplied decomposition, its normalized form, and each finite table entry and value without duplicate keys. It also contains the compact witness when claiming optimality. The verifier checks the supplied decomposition and recomputes the normalization. It checks the empty leaf, then enumerates every parent candidate from already-verified child tables and compares the entire resulting minimum table with the submitted table. This checks omitted states as well as incorrect entries. At the root, an optimum must match the verified DAG price, and infeasibility requires an empty table. The verifier's work is polynomial in the input length plus the length of the \emph{explicit certificate}: a unary step enumerates at most \(O(w+1)\) candidates per entry and a join at most the pairwise product of child entry counts. The full certificate may be exponentially larger than the compact witness. The compact witness alone certifies only safety, membership and price.
+ 
+\section{Separation from Statewalk Width}
+\label{sec:separation}
+
+\begin{proposition}
+\label{prop:separation}
+For every positive integer \(m\), a single-region state-acyclic input \(G_m\) has incidence treewidth two and \(\sww(G_m)\geq 2^m\). Its incidence graph has \(5+17m\) vertices and \(4+18m\) edges.
+\end{proposition}
+
+\begin{proof}
+Start with an effectful argument containing a state and a projection \(S_0=\argterm[0]\) for the state. In stage \(i\), use two different fixed addresses and two unary effectful operations \(L_i^0,L_i^1\). Each operation reads its fixed address in the incoming state and returns the value and that state unchanged. Use total reads over a state domain that supplies values at these addresses. The addresses are distinct across stages and are static parts of the constructor symbols and take \(O(\log(m+1))\) bits each. Place \(L_i^b(S_{i-1})\) in its own effectful tuple class \(R_i^b\). Put the two state projections \(R_i^0[1]\) and \(R_i^1[1]\) in the same effectful class \(S_i\). This merge is sound since both projections return the input state. Equivalent state terms need not all be merged. Put \(R_i^b[0]\) in a separate pure class \(P_i^b\). Use \(S_m\) as the root and give every e-node a fixed unit weight. The state-input graph is acyclic because each state projection depends on a read that depends on the preceding stage.
+
+Choose a bit \(b_i\) for each stage. The root term follows the corresponding concrete reads and state projections, starting from \argterm. It is a valid statewalk. The pure term in \(P_i^{b_i}\) is safe under this walk because it refers to its concrete read on that walk. The only representative of \(P_i^{1-b_i}\) refers to a read from a different effectful class, which does not occur on the walk. The extractable set of pure classes for each such walk is exactly \(\{P_i^{b_i}:1\leq i\leq m\}\). This map from bit vectors is injective. The endpoint class is \(S_m\) in every case, so the statewalk-width definition gives the lower bound. We use \(\sww(G)\) for statewalk width on the effect-safe equivalence induced by \(G\) \cite[Defs.~6.1--6.3]{flatt2026full}.
+
+For the decomposition, the argument and its state projection give a path of four incidences. In each stage the two read branches form two paths of length six between \(S_{i-1}\) and \(S_i\). They make a cycle of length twelve. The pure projection at each read adds a pendant path of length three. At one stage, list the eleven cycle vertices other than \(S_{i-1}\) in path order. For every consecutive pair, make a bag with that pair and \(S_{i-1}\). Connect these bags in order, and attach three edge bags for each pendant path at a bag containing its read class. Link two consecutive stages via bags containing their shared state class. Use four edge bags for the initial path, joining it to a bag containing \(S_0\). Every incidence is covered and each vertex occurs in a connected set of bags. Each stage adds seventeen vertices and eighteen edges. The construction gives width two, with the cycle giving the matching lower bound.
+\end{proof}
+
+The artifact checks the decomposition and distinct extractable sets for the instances in Table~\ref{tab:separation}. This is a separation between parameters of the given input. In this family, the pure projections do not occur as operands in any root candidate. Their inclusion is specified by the original extractable-set definition on the full graph. The proposition makes no claim about statewalk width after deleting those classes, or about the running time of an implementation that prunes them.
+
+\begin{table}[t]
+\caption{Checked instances of the separation family.}
+\label{tab:separation}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Stages & Incidence vertices & Incidence edges & Width & Distinct sets \\
+\midrule
+4 & 73 & 76 & 2 & 16 \\
+8 & 141 & 148 & 2 & 256 \\
+16 & 277 & 292 & 2 & 65,536 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prototype Validation and Empirical Scope}
+\label{sec:empirical}
+
+\subsection{Computational checks on synthetic instances}
+\label{sec:synthetic}
+
+The reference CPU implementation validates a supplied decomposition, computes the tables, and reconstructs and checks witnesses. Given no decomposition, it supplies one by deterministic min-fill and uses its verified width. There is no promise that this heuristic finds minimum width.
+
+The reference implementation, concrete-term enumeration and an independently encoded Z3 model agreed on feasibility and exact cost for all \(512/512\) seeded synthetic instances and \(32/32\) fixed small instances. The seeded corpus uses four families of \(128\) cases each: feasible, infeasible, pure cycles, and early/late reuse. An independently formulated SciPy/HiGHS MILP agreed with the exact prototype on \(12/12\) medium synthetic instances. The concrete enumerator is specialized to the generated fixtures and their finite or eliminable transparent-loop structure.
+
+In a separate \emph{synthetic-only} comparison with the original C++ Tiger implementation, \(42/48\) constructed instances had a positive difference in additive DAG cost. The arithmetic mean over all \(48\) instances of \((c_{\mathrm{Tiger}}-c_{\mathrm{exact}})/c_{\mathrm{exact}}\) was \(8.45\%\). Each output was checked and charged under the same fixed DAG objective. The cases were designed to exercise subterm sharing. This result measures a cost discrepancy on synthetic inputs.
+
+\subsection{Preregistered scope study}
+\label{sec:scope}
+
+The sampling protocol and its hash were saved before the first formal capture. We selected \(24\) public Bril tests in lexical path order from the memory and small-test directories of the pinned eggcc artifact \cite{eggccartifact}. The protocol excluded the two programs used during piloting. We retained all snapshots in each of two modes. The types-only roundtrip mode uses eggcc's identity-check pipeline. The default mode executes the full optimizer with its original extraction configuration. An observation is a distinct top-level function-body class within a program, mode and snapshot. We retained its complete candidate closure from the official Tiger parser. We classified each observation using the input conditions in Section~\ref{sec:defs}, recording the failing conditions and a cycle witness when present. The admission test uses all input candidates. It separates membership in the fragment from the existence of a safe extraction.
+
+All \(24/24\) programs produced parseable snapshots in each mode. There were \(104\) total body observations. Table~\ref{tab:scope} gives separate denominators. The roundtrip mode yielded \(26\) observations, of which \(9\) were in scope. Verified min-fill decompositions for these nine bodies had widths \(1,2,3,4\) with frequencies \(4,2,2,1\), respectively. Both algorithms returned checked witnesses at the same additive DAG cost in all nine. The remaining \(17\) roundtrip bodies crossed subregion boundaries and had candidates with multiple effectful operands. The supplementary data retains all concurrent failure flags as well as each witnessed cost.
+
+The default run yielded \(78\) body observations from \(72\) snapshots. Every observed body contained a state-class cycle and was outside the theorem's input fragment. The first, middle, and final extraction snapshots each contributed \(26\) bodies with zero in scope. Thus the default mode supplies no paired cost observations. For one direct example, the first default snapshot for \texttt{mem\_id.bril} has classes \(6\) and \(22\) that use each other as state inputs. The two candidate identifiers and their argument positions appear in the corresponding supplementary cycle witness.
+
+\begin{table}[t]
+\caption{Preregistered observations by mode. Every default-mode body has a state-class cycle. The last row is a subset of the preceding row.}
+\label{tab:scope}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Mode & Snapshots & Bodies & In scope & Tied pairs \\
+\midrule
+Roundtrip & 24 & 26 & 9 & 9 \\
+Default, all passes & 72 & 78 & 0 & n/a \\
+Default, final pass & 24 & 26 & 0 & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Effect-safe extraction.}
+Flatt et al.\ define \effsafe{} and statewalk equivalence. Their statewalk DP establishes feasibility and is parameterized by the number of distinct extractable sets per class. The implementation chooses terms using estimated costs \cite[Secs.~4, 6 and 7.3]{flatt2026full}. In the extended paper, Appendix~C encodes feasibility on concrete statewalk prefixes. Appendix~D's ILP uses one instantiation per input e-node, permits more than one representative per e-class, and uses projected estimated coefficients for effectful candidates. In our fragment, an optimum in the normal form of Lemma~\ref{lem:normal} respects their instantiation limit. The projected coefficients specify a different objective, and their formulation gives no bound in our width parameter. The later egglog EffSafe implementation still describes search cost as heuristic \cite{egglogeffsafe}. Here acyclicity of the state-input class graph and the normal-form lemma justify a single representative per used class for both feasibility and actual DAG cost. The resulting parameter bound uses incidence width. The extended paper lists combining treewidth with effect-safe optimization among its future directions \cite[Sec.~10]{flatt2026full}.
+
+\paragraph{Treewidth algorithms for pure extraction.}
+Sun, Zhang, and Ni represent pure extraction by a cyclic monotone circuit and use a tree-decomposition algorithm with \(2^{O(w^2)}\) dependence under their graph representation \cite{sun2024}. Goharshady, Lam, and Parreaux develop an exact sparse e-graph extractor with treewidth and pathwidth algorithms, including DAG sharing \cite{goharshady2024}. Both treat well-founded dependency choices. Our additional constraint is that the data dependencies of each effectful operation refer to concrete effects on its strict state prefix. The new representation lemma connects that constraint to a finite, cost-preserving selection problem before applying the width method. Exact pattern-aware tree covering uses an unfolded expression tree and a different context-dependent objective \cite{pattern2026}.
+
+\paragraph{Ordering across tree decompositions.}
+Bag permutations have been used to retain extendible topological orders in directed problems, including Directed Feedback Vertex Set \cite{bonamy2018}. The contribution here is the reduction from concrete \effsafe{} DAGs to the active incidence graph with local state-use accounting. The ordering technique then composes these constraints while retaining only the bag order.
+
+\section{Limitations and Conclusion}
+\label{sec:limits}
+
+\paragraph{Measured input boundary.}
+Under the preregistered rule, \textbf{0 of 78 default-optimization bodies were in scope}. All 78 had witnessed state-class cycles, including every body in each program's final optimization snapshot. An input with a state-class cycle can still contain a safe concrete root, because a single extraction may avoid the cycle. The theorem and its prototype require acyclicity of the input's state-class graph. The study's unit is the top-level body closure at a given snapshot in one pinned compiler. Inner regions are outside the sampling rule. Repeated passes of one program are related observations, so the counts describe this corpus and do not estimate the prevalence of cycles in other compilers or workloads. The roundtrip observations measure the representation under types-only construction. The comparative synthetic statistics concern deliberately constructed inputs.
+
+\paragraph{Theoretical scope.}
+The supplied decomposition is part of the input, and the complexity depends on its width. The theorem assumes one region, unique state inputs, sound input equivalences, and fixed nonnegative weights for concrete DAG nodes. Multiple regions, split states, and state-class cycles are outside this guarantee. The statewalk-width separation concerns the specified full graph and need not be retained by every preprocessing procedure. Complete table certificates can be large because they also establish optimality or infeasibility.
+
+The exact extractor follows from a cost-preserving normal form and a dynamic program on the typed incidence graph. The algorithm returns a witness and can provide a full record of its minimization. The width-two construction shows that the two parameters can diverge. The preregistered study identifies where the theorem's state acyclicity assumption applies in these compiler inputs.
+
+\section*{Data and Artifact Availability}
+The companion archive contains the proof notes, source, tests, preregistration and digest, public-input snapshots and logs of the region classifications. A clean replay starts from the archived extractor inputs and reconstructs the empirical counts. The source compiler and original input acquisition procedure are also identified in the archive.
+
+\section*{AI Use in the Research}
+OpenAI Codex assisted with proof development, reference implementation, execution and checking of computational experiments, and manuscript preparation.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

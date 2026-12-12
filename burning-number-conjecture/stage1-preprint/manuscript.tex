@@ -1,60 +1,61 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={充分大阶连通图的燃烧数精确上界},
+  pdfauthor={李阳},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
 
-\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
-\usepackage[margin=2.6cm,top=2.4cm,bottom=2.4cm]{geometry}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{setspace}
-\usepackage{titlesec}
-\usepackage{enumitem}
-\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black,
-  pdftitle={充分大阶连通图的燃烧数精确上界},pdfauthor={李阳},
-  pdfsubject={图燃烧数；充分大阶连通图；度量树随机覆盖},
-  pdfkeywords={图燃烧,度量树,整数覆盖,分离点,线性规划对偶}}
-\setmainfont{Times New Roman}
-\setCJKmainfont{Noto Serif CJK SC}
-\setCJKsansfont{Noto Sans CJK SC}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[C]{\small 充分大阶连通图的燃烧数精确上界}
-\fancyfoot[C]{\small \thepage}
-\renewcommand{\headrulewidth}{0pt}
-\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{14pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
-\setlength{\parindent}{2em}
-\setlength{\parskip}{0.25em}
-\linespread{1.35}
+\title{充分大阶连通图的燃烧数精确上界}
+\author{李阳}
+\date{}
+
 \begin{document}
-\begin{center}
-{\zihao{2}\bfseries 充分大阶连通图的燃烧数精确上界\par}
-\vspace{1.2em}
-{\zihao{4} 李阳\par}
-\vspace{0.4em}
-（西安邮电大学 计算机学院，陕西 西安）\par
-\vspace{0.3em}
-{\small E-mail: li785755@gmail.com\quad ORCID: 0009-0008-1301-0917\par}
-\vspace{0.3em}
-2026 年 12 月 12 日\par
-\end{center}
-\vspace{0.6em}
-\noindent\textbf{摘要}\quad 设 $b(G)$ 表示有限连通图 $G$ 的燃烧数。本文论证了对充分大阶连通图成立的精确上界。存在绝对常数 $n_0$，当 $|V(G)|=n\ge n_0$ 时，有 $b(G)\le\lceil\sqrt n\rceil$。证明分两步。首先，借助 Wu 与 Lu 的度量树随机覆盖定理和球覆盖矩阵的整数性，证明任何阶数趋于无穷的反例树序列均含有近等长的末端路径族，其并覆盖几乎全部顶点。其次，在这类树上直接分配互异的整数半径。为处理没有空余半径的边界情形，我们利用不交邻域的顶点计数，把剩余任务化为等阶路径的覆盖。本文未给出具体的 $n_0$，也未处理所有较小阶数。
+\maketitle
 
-\noindent\textbf{关键词}\quad 图燃烧\quad 度量树\quad 整数覆盖\quad 分离点\quad 线性规划对偶
-
-\noindent 中图分类号：O157.5\qquad 数学主题分类（2020）：05C12，05C05
-
-\begin{center}
-{\large\bfseries The Exact Burning-Number Upper Bound for Connected Graphs of Sufficiently Large Order\par}
-\vspace{0.5em}
-Yang Li\par
-{\small (School of Computer Science, Xi'an University of Posts and Telecommunications, Xi'an, Shaanxi, China)\par}
-\end{center}
-\noindent\textbf{Abstract:} Let $b(G)$ denote the burning number of a finite connected graph $G$. This paper proves an exact upper bound for connected graphs of sufficiently large order: there is an absolute constant $n_0$ such that $b(G)\le\lceil\sqrt n\rceil$ whenever $|V(G)|=n\ge n_0$. The proof has two parts. First, using the random-cover theorem for metric trees of Wu and Lu and the integrality of ball-cover matrices, every sequence of counterexample trees whose orders tend to infinity is shown to contain a family of nearly equal terminal paths covering almost all vertices. Second, distinct integer radii are assigned directly on such trees; a vertex-counting argument for disjoint neighborhoods reduces the boundary case with no spare radius to covering equal-order paths. No explicit value of $n_0$ is given, and smaller orders are not treated.
-
-\noindent\textbf{Keywords:} graph burning; metric trees; integer covers; separated vertices; linear-programming duality
-
-\section*{1　问题与主要结论}
+\section{1 问题与主要结论}
 
 在有限简单连通图 \(G\)
 上，初始时所有顶点均未燃烧。每一轮选取一个尚未燃烧的顶点点火，此前已燃烧的顶点同时把火传至所有邻点。燃烧数
@@ -69,7 +70,7 @@ Yang Li\par
   Conjecture Holds Asymptotically},'' Journal of Combinatorial Theory,
   Series B 168 (2024), 208--235.}
 
-\textbf{定理 1（充分大阶的精确上界）}　存在 \(n_{0}\)，对每个
+\textbf{定理 1（充分大阶的精确上界）} 存在 \(n_{0}\)，对每个
 \(n \geq n_{0}\) 的 \(n\) 阶连通图 \(G\)，都有
 
 \[b(G) \leq \lceil\sqrt{n}\rceil.\]
@@ -88,12 +89,12 @@ Yang Li\par
 中，末端路径指外端为叶子且内点在 \(U\) 中度数为 2
 的路径。本文谈到不交的路径时要求顶点不交。下列两个命题的渐近量均沿所述序列取值，路径长度的误差对同一棵树的全部指定路径一致。
 
-\textbf{命题
-2（反例的结构）}　若反例树构成一个阶数趋于无穷的序列，则可在每棵树中选取连通子树
+\textbf{命题 2（反例的结构）}
+若反例树构成一个阶数趋于无穷的序列，则可在每棵树中选取连通子树
 \(U\)，使其含有 \(k - o(k)\) 条互不相交的末端路径，每条长度至少为
 \(k - o(k)\)。
 
-\textbf{命题 3（整数半径的分配）}　若
+\textbf{命题 3（整数半径的分配）} 若
 \(k \rightarrow \infty\)，树的阶数至多为 \(k^{2}\)，且满足命题 2
 的结构条件，则序列中充分靠后的树均可用半径 \(0,1,\ldots,k - 1\)
 各至多一次覆盖。这里允许在 \(U\) 外接入任意分支。
@@ -103,7 +104,7 @@ Yang Li\par
 2 和命题 3 共同给出矛盾。以下第 2 至 6 节证明命题 2，第 7 至 14
 节证明命题 3。附录证明第 2 节所需的森林覆盖引理。
 
-\subsection*{1.1　度量树上的两个输入}
+\subsection{1.1 度量树上的两个输入}
 
 把树的边实现为实线段，按弧长计距离。对度量树 \(S\)，记 \(|S|\)
 为总边长；离散树的阶数则写作 \(|V(T)|\) 或由上下文明确。本文用到 Wu 与
@@ -115,87 +116,177 @@ Lu {[}3{]} 的下列两个结果。\footnote{Qi Wu and Yong Lu,
 \textbf{质量估计。} 对长 \(l \geq 2r > 0\) 的有限度量树 \(S\)
 上的非负有限原子测度 \(\mu\)，有
 
-\[\mu(S) \leq \frac{l}{r^{2}}\int_{0}^{r}\max_{x \in S}\mu(B(x,s))\, ds.\]
+\[\mu(S) \leq \frac{l}{r^{2}}\int_{0}^{r}\max\limits_{x \in S}\mu(B(x,s))\, ds.\]
 
 这是 {[}3{]} 定理 1.3
 的直接推论。对随机覆盖中的每个球，按其半径所能覆盖的最大质量计价，再取期望，即得上式。
 
 \textbf{有限覆盖的整数性。}
 取有限个需求点和有限个候选球，记其点球关联矩阵为 \(A\)。{[}3{]} 引理
-2.18 给出多面体 \(\{ z \geq 0:Az \geq \mathbf{1}\}\)
+2.18 给出多面体 \(\left\{ z \geq 0:Az \geq \mathbf{1} \right\}\)
 的所有极点均为整数。因此每个分数覆盖均逐坐标支配一个随机整数覆盖的期望，利用此多面体是极点凸包与非负正交锥之和即可。这里的整数性仅用于无半径配额的单块覆盖；第
 3 节单独处理全局配额。
 
-\section*{2　反例树中分离端点的数目下界}
+\section{2 反例树中分离端点的数目下界}
 
-以下固定一个阶数趋于无穷的反例树序列，反证所需的估计对其任意子列仍然成立。取
-\(h = \lfloor k/10^{9}\rfloor\)。在当前树中取一条直径，凡从该路向侧面伸出深度超过
-\(h\) 的分支，切下整支递归处理。余下直径及浅枝为一块。记块数为
-\(m\)。每个非根块的直径至少为
-\(h\)，因为切下时入口到最远点至少有这么远。
+固定命题 2
+所设的阶数趋于无穷的反例树序列，以下估计对任一子列最终成立。沿用第 1
+节的记号：\(T\) 为一棵 \(n\)
+阶树，\(k = \lceil\sqrt{n}\rceil\)。本节只使用附录引理 A.1：森林有 \(p\)
+个非空分量，每个分量选一条有 \(N_{i}\) 个顶点的直径，\(h_{ij}\)
+为沿直径第 \(j\) 个投影点的最大侧深，\(H = \max h_{ij}\)。若
 
-附录引理 A.1 断言，若 \(p\) 个分量的直径顶点数是
-\(N_{i}\)，沿直径各投影处的最大侧深为
-\(h_{ij}\)，\(H = \max h_{ij}\)，则
+\[k \geq 10^{8}\max(p,H,1),\quad\sum_{i}\left( N_{i} + \frac{1}{2}\sum_{j}h_{ij} \right) + 20000p^{2} \leq k^{2},\]
 
-\[k \geq 10^{8}\max(p,H,1),\quad\sum_{i}^{}(N_{i} + \frac{1}{2}\sum_{j}^{}h_{ij}) + 20000p^{2} \leq k^{2}\]
+则半径 \(0,\ldots,k - 1\) 各至多一次可以覆盖森林。若森林由 \(T\)
+仅删边得到，同一覆盖也覆盖 \(T\)。
 
-足以覆盖森林。若 \(m = 1\)，直径外点数 \(W \geq 40000\) 时可直接用引理
-A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
-的整数段。以直径前端为起点连续排这些段。每个挂点 \(j\) 有 \(2h_{j}\)
-个禁止切口，避开这些切口即可使 \(\lbrack j - h_{j},j + h_{j}\rbrack\)
-位于一段内。把每段中心截回直径即可覆盖该段负责的挂点和侧枝。
+\textbf{本节目标。} 对充分大的 \(k\)，若 \(T\)
+不能如此覆盖，将每条边缩为长 \(1/k\) 后，存在原顶点集 \(Z\)，满足
 
-构造如下。令 \(b = 2\sum h_{j}\)，\(c = b + 1\)
-为奇数，\(k > 4c\)。取半径 \(i = 0,\ldots,c - 1\) 及其配偶
-\(k - 1 - i\)，每对段长之和为 \(2k\)。第 \(i\) 种排法先放
-\(i\)，随后依次放 \(c - 1\) 个完整对，先小后大，小项依次为
-\(i + 1,\ldots,i + c - 1\) 模
-\(c\)。然后以固定次序放全部未被选入的项，最后放
-\(k - 1 - i\)。不同排法的内切口互不相交：
+\[|Z| > k/10^{16},\quad d(z,z') \geq 1/\left( 2 \cdot 10^{9} \right)\quad(z \neq z').\]
+
+任意三个不同选点张成的三叉树，每臂长至少
+\(1/\left( 4 \cdot 10^{9} \right)\)。下述论证在
+\(k \geq 2 \cdot 10^{9}\) 时适用。除末段缩放外，长度均为边数。
+
+\subsection{2.1 切分与两种树关系}
+
+设 \(h = \lfloor k/10^{9}\rfloor\)。在当前递归子树中选一条直径
+\(P\)。把从 \(P\) 出发、高度超过 \(h\) 的每一侧支整支切下：删去它与
+\(P\) 之间的第一条边，在该支上递归。其余顶点即 \(P\)
+及浅侧支构成一块。最终得到 \(m\) 块。对块 \(V\)，记 \(P_{V}\)
+为所选直径，\(S_{V}\) 为当初选它时尚未切走本轮侧支的递归子树。于是
+\(P_{V}\) 同时是 \(V\) 和 \(S_{V}\) 的直径，\(V\) 中各点距 \(P_{V}\)
+至多 \(h\)。非初始块选径时，整支自父侧挂点起高至少 \(h + 1\)，故
+\(P_{V}\) 至少长 \(h\)。若
+\(m > 1\)，初始块也满足此界（至少有一条深侧支）。
+
+把最终各块缩为点，在每条原切边两端的实际所属块间连边，得到一棵 \(m\)
+点树
+\(F\)。每条切边另记一个切割方向：从实施该次切割、在其直径上保留一端的块，指向包含另一端的最终块。若记为
+\(V \rightarrow U\)，则：
+
+\begin{enumerate}
+\item
+  在 \(V\) 中的端口位于 \(P_{V}\)，距该径两端均大于
+  \(h\)；否则那条深侧支可替代较短的一段，使原直径变长。
+\item
+  \(U \subset S_{V}\)，且连接两块的这条边属于 \(S_{V}\)。
+\end{enumerate}
+
+切割方向不必等同于把 \(F\)
+定根后的父子方向。一个块可能接到多条入边；递归子树最初的入口也可能已被后一次切割分走。
+
+\subsection{2.2 单块情形}
+
+若 \(m = 1\)，令 \(W\) 为直径外的点数。因 \(\sum_{j}h_{j} \leq W\)，当
+\(W \geq 40000\) 时引理 A.1 已给出覆盖。下设
+\(W < 40000\)。把直径各点依次编号为 \(0,\ldots,N - 1\)，每个投影点 \(j\)
+的需求区间为 \(\lbrack j - h_{j},j + h_{j} + 1)\)，均含在
+\(\lbrack 0,N)\) 内。各半径 \(r\) 对应长 \(2r + 1\)
+的整数段，从左至右连续排放。避开每个需求内部的 \(2h_{j}\)
+个整数切口即可；此时每个需求都包含在某一段内，从整数 \(a\) 开始的段包含
+\(a,\ldots,a + 2r\)，在 \(a + r\) 放球并把越界中心截回最近直径端点便可。
+
+令 \(b = 2\sum_{j}h_{j}\)，\(c = b + 1\) 为奇数，有 \(k > 4c\)。对
+\(i = 0,\ldots,c - 1\)，第 \(i\) 种排法先放半径 \(i\)，再依次放
+\(c - 1\) 对半径 \((x,k - 1 - x)\)，其中 \(x\) 依次取
+\(i + 1,\ldots,i + c - 1\) 模 \(c\)
+的最小非负剩余，之后按固定次序放全部中间项
+\(c,\ldots,k - 1 - c\)，最后放半径 \(k - 1 - i\)。
+
+各排法的非空真前缀段长和互不相交。事实上，初段及完整配对后的切口为奇数
+\(2i + 1 + 2k\ell\)，第 \(\ell\) 对内部的切口为偶数
+\(2k(\ell - 1) + 2\left( i + 1 + \left( (i + \ell)\operatorname{mod}c \right) \right)\)。同类切口在不同
+\(\ell\) 下分离，固定 \(\ell\) 的偶切口随 \(i\) 互异，因为 \(2\) 在模
+\(c\) 下可逆（\(c = 1\) 时无配对）。中间项的每段长至少
+\(2c + 1\)，不同排法平移量相差至多
+\(2c - 2\)；这些新切口都在先前各排法的最后完整边界之后，也互不冲突。至多
+\(b\) 个禁止切口不能阻挡全部 \(c\) 种排法。故 \(m = 1\) 不可能。
+
+\subsection{2.3 实际邻接树上的转移}
+
+假定 \(2 \leq m \leq 2k/10^{16}\)。把 \(F\)
+在初始块定根，只按这棵实际邻接树的层数，在非根块中选奇层或偶层较多的一类作供体。共有至少
+\((m - 1)/2\) 个供体，每个供体只向它在 \(F\)
+中的父块转移；接收块都不是供体。
+
+对供体 \(U\) 和接收块 \(V\)，设其公共切边两端分别为
+\(x \in U\)，\(y \in V\)。在 \(P_{U}\) 上取 \(x\) 的投影 \(w\)，保留距
+\(w\) 至多 \(h\) 的径段（到径端即停），连同 \(U\)
+中投影在这段上的全部顶点，组成转移子树 \(D_{U}\)。它包含 \(x\)，有至少
+\(h + 1\) 个顶点。沿 \(xy\) 把 \(D_{U}\) 接入 \(V\)，并切掉它与
+\(U \smallsetminus D_{U}\)
+间的边。只恢复这些转移所用的原切边，其余原切边不恢复。各供体和受体无冲突，供体余下至多两块；因此这是一个覆盖全体顶点、分量数
+\(p \leq 2m\) 的森林。
+
+\textbf{侧深。} 若切割方向为 \(V \rightarrow U\)，则
+\(y \in P_{V}\)，每个转入点到 \(x\) 的距离至多 \(h + h + h\)。若为
+\(U \rightarrow V\)，则 \(x = w \in P_{U}\)，每个转入点到 \(x\) 至多
+\(2h\)，而 \(y\) 到 \(P_{V}\) 至多 \(h\)。故新接收分量全部顶点距旧路
+\(P_{V}\) 至多 \(1 + 3h\)。供体余下的各分量则处在一条残余径段的 \(h\)
+邻域内。
+
+树若处在某条路径的 \(a\) 邻域中，其任一直径的最大侧深均不超过
+\(a\)。否则在侧支挂点处，通向两径端及该侧支深点的三个方向都长于
+\(a\)；一条路径要距这三个端点都不超过
+\(a\)，就必须进入删除挂点后的三个不同分支，不可能。因此各新分量可任选真直径，均有
+\(H \leq 1 + 3h\)。不要求接收块原来的路径仍是新直径。
+
+\textbf{直径外点数。} 固定一个接收块 \(V\)，令 \(\mathcal{A}\)
+为切割方向 \(V \rightarrow U\) 的供体族，\(\mathcal{B}\) 为切割方向
+\(U \rightarrow V\) 的供体族。取新接收分量内任一条简单路 \(Q\)。
 
 \begin{itemize}
-
 \item
-  完整对的边界（包括最开始半径 \(i\) 后的切口）为 \(2i + 1 + 2kl\)。第
-  \(l\) 对内部的切口为
-  \(2k(l - 1) + 2(i + 1 + ((i + l)\ mod\ c))\)。两类奇偶不同。不同 \(l\)
-  的同类切口分离，固定 \(l\) 的内部切口因 \(2\) 在模 \(c\) 下可逆而随
-  \(i\) 互异。
+  \(V\) 连同所有 \(\mathcal{A}\) 的转入部分组成 \(S_{V}\)
+  内的一棵连通子树。\(Q\) 与它的交是空集或一条路，至多有
+  \(N_{V} = |P_{V}|\) 个顶点。故这部分至少有
+  \(\sum_{U \in \mathcal{A}}|D_{U}|\) 个点不在 \(Q\) 上，其中
+  \(| \cdot |\) 表示顶点数。
 \item
-  余下的固定序列每段长至少 \(2c + 1\)，不同排法的平移量相差至多
-  \(2c - 2\)，故这些切口也不冲突，并已在所有配对内部切口以后。
+  每个 \(U \in \mathcal{B}\) 的 \(x\) 在 \(P_{U}\) 上且距两端均大于
+  \(h\)。所以 \(D_{U}\) 包含从 \(x\) 向径的两侧各长 \(h\) 的路，且只由
+  \(x\) 连向外部。若 \(Q\) 不完全在 \(D_{U}\)
+  内，便不可能同时进入这两侧，至少漏掉其中一侧的 \(h\) 个非 \(x\) 顶点。
+\item
+  唯一的例外是 \(Q\) 完全在某一个 \(\mathcal{B}\) 的转入部分内。此时整个
+  \(V\) 和所有 \(\mathcal{A}\) 转入部分均在路外；单是 \(V\) 的至少
+  \(h + 1\) 个顶点就足以补偿这个例外，其余 \(\mathcal{B}\) 的估计照旧。
 \end{itemize}
 
-共有 \(b\) 个禁止切口，故至少一种排法可行，排除 \(m = 1\)。这里
-\(k > 4c\) 在所考虑序列上最终成立。
+于是新接收分量的任何真直径均至少漏掉
+\(h\left( |\mathcal{A}| + |\mathcal{B}| \right)\)
+个顶点。各接收分量互不相交，故全森林直径外总点数 \(W \geq h(m - 1)/2\)。
 
-若
-\(2 \leq m \leq k/10^{16}\)，按块在递归树上深度的奇偶性选取较多的非根块，至少
-\((m - 1)/2\) 个。对每个选中块，把入口在块直径上的投影左右各 \(h\)
-步以内的段及投影到这段的全部点，交给父块。转移集合含入口，至少有
-\(h + 1\)
-点，接收块未被选中，所以各转移互不冲突。父块原路仍是直径，因为转移后仍属当初取直径的子树。接收点到父直径距离至多
-\(1 + 3h\)。给出点的块至多剩下两块，各在一条路径的 \(h\)
-邻域内；其任一直径都不能有超过 \(h\) 的侧深，否则存在三个方向均超过
-\(h\) 的三叉，单路不能同时靠近三端。选取各块上述直径即得 \(p \leq 2m\)
-的森林，直径外总点数至少 \((h + 1)(m - 1)/2\)。此时
+\textbf{代入引理。} 每一投影上的侧深不超过该投影的径外点数，因此
 
-\[k^{2} - \sum_{i}^{}(N_{i} + \frac{1}{2}\sum_{j}^{}h_{ij}) \geq (h + 1)(m - 1)/4 \geq 20000p^{2}.\]
+\[k^{2} - \sum_{i}\left( N_{i} + \frac{1}{2}\sum_{j}h_{ij} \right) \geq \frac{W}{2} \geq \frac{h(m - 1)}{4} \geq 80000m^{2} \geq 20000p^{2.}\]
 
-并且 \(p,H \leq k/10^{8}\)，所以引理 A.1 再次给出矛盾。
+这里 \(h \geq 5 \cdot 10^{6}m - 1\)，\(m - 1 \geq m/2\)；且
+\(p \leq 2m \leq 4k/10^{16}\)，\(H \leq 1 + 3h \leq k/10^{8}\)。由引理
+A.1 得覆盖，矛盾。遂有 \(m > 2k/10^{16}\)。
 
-故
-\(m > k/10^{16}\)。在原切分中，每个非根块取一个距入口投影较远的直径端点。向块外走到别的选点，若从入口出去，须先走至少
-\(h/2\)；若从后代方向出去，深分支的挂点距两端都超过
-\(h\)。所以各选点有至少 \(h/2\) 的独占初段。把全树每边缩至长 \(1/k\)
-后得到集合 \(Z\)，有
+\subsection{2.4 分离点和三叉臂}
 
-\[|Z| \geq k/10^{16} - 1,\quad d(z,z') \geq 1/(2 \cdot 10^{9}).\]
+回到转移之前的最终块树 \(F\)，按切割方向计入度。入度和等于
+\(m - 1\)，故入度至多一的块至少有 \((m + 1)/2\)
+个。只在这些块中选点。入度为零时任选直径端点；入度为一时，把唯一入边在本块的端口投影到本块直径，取距投影较远的径端。它到该投影至少
+\(h/2\)；各出边端口本来就距两端均大于 \(h\)。
 
-任意三个不同选点张成的三叉树每臂至少长 \(1/(4 \cdot 10^{9})\)。
+从所选端点通往任何其他选点的路，都须在离开本块前沿本块直径走相同的最初
+\(h/2\)
+步（按实线段理解）。这段完全在本块内，各块的此类初段两两不交。故任意两选点距离至少
+\(h\)；任取三个不同选点，各自通往另两个点的两条路在本块至少共享上述初段，故三叉每臂至少长
+\(h/2\)。缩放每条边为 \(1/k\)，因
+\(h \geq k/\left( 2 \cdot 10^{9} \right)\)，得到
 
-\section*{3　分块覆盖与共同对偶函数}
+\[|Z| \geq \frac{m + 1}{2} > k/10^{16},\quad d(z,z') \geq 1/\left( 2 \cdot 10^{9} \right),\quad\text{ 每条三叉臂长 } \geq 1/\left( 4 \cdot 10^{9} \right).\]
+
+这正包含第 4 节末段所用的全部结论。
+
+\section{3 分块覆盖与共同对偶函数}
 
 固定常数
 \(B \geq 10^{18}\)，可按后面的精度要求先加大。按缩放后的长度计，树全长
@@ -205,7 +296,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 \(S_{i}\)，长度
 \(L_{i} \in \lbrack B,4B\rbrack\)。每个原顶点指定给一个含它的块。
 
-固定整数 \(d \geq 4\)，允许块内取半径 \(j/d,\ 1 \leq j \leq d - 2\)
+固定整数 \(d \geq 4\)，允许块内取半径 \(j/d,\: 1 \leq j \leq d - 2\)
 的球。同块同半径覆盖相同指定点集的球只留一个。要求分数覆盖全部指定点，每档球全局用量上限
 \(b_{d} = (1 - 1/d)k/d\)。若可行，按外部引理在各块独立抽取整数覆盖。可保证每块每次总数至多
 \(C_{0} = \lceil 8Bd\rceil + 2\)。若超过，取其中 \(C_{0}\)
@@ -223,7 +314,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 \(d\)，使线性规划不可行。每个固定 \(d\) 只用一个尾段的事实保证这种取法。
 
 有限维分离定理给出指定点上的非负原子测度 \(\mu_{i}\)。令
-\(M(s) = \max_{i,x \in S_{i}}\mu_{i}(B(x,s))\)。具体地，把各档用量有界的所有非负分数组合产生的需求覆盖向量集合与逐坐标至少为
+\(M(s) = \max\limits_{i,x \in S_{i}}\mu_{i}(B(x,s))\)。具体地，把各档用量有界的所有非负分数组合产生的需求覆盖向量集合与逐坐标至少为
 1
 的集合分离。分离权重非负，因为后一个集合可沿正方向无限增大。每档全部容量用于权重最大的一球就是前一个集合上的最大线性值。归一化后有
 
@@ -235,34 +326,34 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 \(\Delta_{i} = L_{i}/R^{2} - \mu_{i}(S_{i}) \geq 0\)，\(\sum\Delta_{i} = O(k/d)\)。称
 \(\Delta_{i} \leq d^{- 1/2}\) 的为好块，坏块总长 \(o(k)\)。
 
-\section*{4　好块的直径界}
+\section{4 好块的直径界}
 
-对任一固定 \(0 < \epsilon < 1/10\)，选定根，只留根和向下高度至少
-\(\epsilon\) 的点，得到连通树 \(K\)。若长度小于 2，先扩大为长 2
+对任一固定 \(0 < \varepsilon < 1/10\)，选定根，只留根和向下高度至少
+\(\varepsilon\) 的点，得到连通树 \(K\)。若长度小于 2，先扩大为长 2
 的连通子树 \(K'\)，否则 \(K' = K\)。每个原点到 \(K'\) 距离至多
-\(\epsilon\)。投影后的球权重至多 \(M(s + \epsilon)\)。对 \(K'\)
-使用质量估计，半径 \(R - \epsilon\)，得
+\(\varepsilon\)。投影后的球权重至多 \(M(s + \varepsilon)\)。对 \(K'\)
+使用质量估计，半径 \(R - \varepsilon\)，得
 
-\[|K'| \geq (R - \epsilon)^{2}\mu_{i}(S_{i}).\]
+\[|K'| \geq (R - \varepsilon)^{2}\mu_{i}(S_{i}).\]
 
 对好块，右边最终超过 2，故 \(K' = K\)，从而
-\(L_{i} - |K| \leq 12B\epsilon + o(1)\)。每个非根端点有互不重叠的长
-\(\epsilon\) 的切去段，因此好块的 \(K\) 最终至多有 \(20B\)
-个叶子。此界与 \(\epsilon\) 的值无关，达到界所需的序列位置可依赖
-\(\epsilon\)。
+\(L_{i} - |K| \leq 12B\varepsilon + o(1)\)。每个非根端点有互不重叠的长
+\(\varepsilon\) 的切去段，因此好块的 \(K\) 最终至多有 \(20B\)
+个叶子。此界与 \(\varepsilon\) 的值无关，达到界所需的序列位置可依赖
+\(\varepsilon\)。
 
 若沿某子列有好块直径
 \(D \geq 6\)，在其直径路上按弧长编号，在上一步剪枝时以直径一端为根。对
 \(\lbrack 2,D - 2\rbrack\) 内的开子段 \((a,b)\)，左右两侧连同投影恰为
 \(a,b\) 的支树，各自长度至少 2。套用第 3
 节的子树界并从全块减去，可知投影在 \((a,b)\) 内的总权重至少
-\(b - a - \Delta_{i}\)。取正中长 \(2(s - \epsilon)\) 的区间，其中
-\(0 < \epsilon < s < 1\)。按侧深超过 \(\epsilon\) 的挂点分成开段，至多
-\(20B + 1\)
+\(b - a - \Delta_{i}\)。取正中长 \(2(s - \varepsilon)\) 的区间，其中
+\(0 < \varepsilon < s < 1\)。按侧深超过 \(\varepsilon\)
+的挂点分成开段，至多 \(20B + 1\)
 段，因每一这样的挂点都产生一片侧叶。各开段对应的点全在中点半径 \(s\)
 内。故
-\(M(s) \geq 2(s - \epsilon) - (20B + 1)\Delta_{i}\)。先沿该子列取下极限，再令
-\(\epsilon \downarrow 0\)，得 \(\liminf M(s) \geq 2s\)。
+\(M(s) \geq 2(s - \varepsilon) - (20B + 1)\Delta_{i}\)。先沿该子列取下极限，再令
+\(\varepsilon \downarrow 0\)，得 \(\liminf M(s) \geq 2s\)。
 
 由 \(\int_{0}^{R}M \leq 1\) 与单调性，\(M(s) \rightarrow 2s\)，且在
 \((0,1)\)
@@ -271,23 +362,25 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 引理便与积分上界冲突。一致性由有限网格夹逼得出。
 
 此时任何好块内都不能有三臂各至少长固定 \(a > 0\) 的三叉树。不妨
-\(a < 1/4\)。以分叉点为根，取 \(\epsilon < a/4\)，剪枝后 \(K\)
-每臂保留至少 \(a - \epsilon\)。用半径 \(a/2\) 一球覆盖三个前半臂，合计长
+\(a < 1/4\)。以分叉点为根，取 \(\varepsilon < a/4\)，剪枝后 \(K\)
+每臂保留至少 \(a - \varepsilon\)。用半径 \(a/2\)
+一球覆盖三个前半臂，合计长
 \(3a/2\)。其余部分在分叉点与截点切开，再细分为至多 \(100B\) 条长度不超过
 1
 的段（压掉二度点后边数不超过叶数两倍，加上切点数与总长度即可）。各段用半段长的球，再将所有球半径增大
-\(\epsilon\)。由一致收敛，原块权重至多
+\(\varepsilon\)。由一致收敛，原块权重至多
 
-\[|K| - a/2 + 2(100B + 1)\epsilon + o(1).\]
+\[|K| - a/2 + 2(100B + 1)\varepsilon + o(1).\]
 
-先取足够小的固定 \(\epsilon\)，这与好块权重至少 \(L_{i} - o(1)\) 矛盾。
+先取足够小的固定 \(\varepsilon\)，这与好块权重至少 \(L_{i} - o(1)\)
+矛盾。
 
 取第 2 节给的固定臂长。于是每个好块至多有两个 \(Z\)
 点，每个坏块由加倍边遍历及点间距至多含 \(O(B \cdot 10^{9})\) 个。总计
 \(|Z| \leq 2k/B + o(k)\)，与下界矛盾。故对固定
 \(B\)，所有好块最终直径均小于 6。
 
-\section*{5　好块的短树估计}
+\section{5 好块的短树估计}
 
 固定 \(a,\delta \in (0,1)\)。我们要说明，事先把 \(B\)
 选得足够大以后，必有 \(M(a) > 1 - \delta\)。反设沿子列有
@@ -347,10 +440,10 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 \(B\)，与 \(L_{i} \geq B\) 冲突。好块必存在，因为坏块总长
 \(o(k)\)。这样证明了第 5 节开头的断言。
 
-\section*{6　抽取近等长末端路径}
+\section{6 抽取近等长末端路径}
 
 对固定 \(0 < \eta < 1/10\)，取
-\(s = 1 - \eta,\ a = \delta = \eta^{2}/20\)，先按第 5 节选择 \(B\)
+\(s = 1 - \eta,\: a = \delta = \eta^{2}/20\)，先按第 5 节选择 \(B\)
 并加大至 \(B > 10/\eta\)。由
 
 \[1 \geq (s - a)(1 - \delta) + (R - s)M(s)\]
@@ -381,30 +474,31 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 条长 \(k - o(k)\)
 的末端路。允许不同精度选取不同的块分解及权重，因为最终所需的只是这棵树存在相应的路。
 
-这证明了命题 2。\(▫\)
+这证明了命题 2。\(\square\)
 
-\section*{7　私有臂的选取与核心树}
+\section{7 私有臂的选取与核心树}
 
 本节开始证明命题 3。所有边恢复为单位边，\(|C|\) 表示顶点数。下面的
 \(B,R,d\) 等符号在此部分重新定义。设 \(U\) 为命题 3
 给定的子树。若指定路径多于 \(k\) 条，可以只取至多 \(k\) 条路。取
-\(\epsilon \downarrow 0\) 足够慢，使截成 \(k - \lceil\epsilon k\rceil\)
-边的这些路条数至少 \(k - \epsilon k\)，路外总点数
-\(O(\epsilon k^{2})\)，且 \(\epsilon k \rightarrow \infty\)。各路从
-\(U\) 的外端向内截取。每条路上经侧边接出的、在 \(U\)
+\(\varepsilon \downarrow 0\) 足够慢，使截成
+\(k - \lceil\varepsilon k\rceil\) 边的这些路条数至少
+\(k - \varepsilon k\)，路外总点数 \(O(\varepsilon k^{2})\)，且
+\(\varepsilon k \rightarrow \infty\)。各路从 \(U\)
+的外端向内截取。每条路上经侧边接出的、在 \(U\)
 外的分支计在该路名下。若合计点数超过
-\(\sqrt{\epsilon}k\)，放弃这条路。至多放弃 \(O(\sqrt{\epsilon}k)\)
+\(\sqrt{\varepsilon}k\)，放弃这条路。至多放弃 \(O(\sqrt{\varepsilon}k)\)
 条，所有弃路仍在原树中。
 
-令 \(t = \lceil\epsilon^{1/4}k\rceil\)，故
-\(t \rightarrow \infty,\ t = o(k)\)。每条保留路上取挂点
+令 \(t = \lceil\varepsilon^{1/4}k\rceil\)，故
+\(t \rightarrow \infty,\: t = o(k)\)。每条保留路上取挂点
 \(a_{i}\)，把朝外的一条边及其全部后代作为一臂，不含
 \(a_{i}\)，要求从挂点起的高度恰为 \(k - t\)。这样的点存在。离外端超过
-\(\sqrt{\epsilon}k\) 后，向外方向的高度每向内走一步恰增加
+\(\sqrt{\varepsilon}k\) 后，向外方向的高度每向内走一步恰增加
 1，因为新遇到的侧枝不足以改变最长路。距外端
-\(\lceil\sqrt{\epsilon}k\rceil + 1\)
+\(\lceil\sqrt{\varepsilon}k\rceil + 1\)
 时高度小于目标，内端附近则超过目标。记臂阶数为 \(k - t + e_{i}\)，有
-\(0 \leq e_{i} \leq \sqrt{\epsilon}k = o(t)\)。设臂数
+\(0 \leq e_{i} \leq \sqrt{\varepsilon}k = o(t)\)。设臂数
 \(m = k - q\)，\(0 \leq q = o(t)\)。
 
 删去各臂，余树记作 \(C\)。在每个 \(a_{i}\) 外添一条长 \(e_{i}\)
@@ -414,11 +508,11 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 \[|C^{+}| = |C| + \sum e_{i} \leq qk + mt = (1 + o(1))tk.\]
 
 本文 \(|\, \cdot \,|\) 均为顶点数。原来各保留路留在 \(C\) 中的前段至少长
-\(t - \lceil\epsilon k\rceil\)，至多长
-\(t + \sqrt{\epsilon}k\)，均在标记的 \(2t\)
+\(t - \lceil\varepsilon k\rceil\)，至多长
+\(t + \sqrt{\varepsilon}k\)，均在标记的 \(2t\)
 邻域内。这些前段以外的核点总数为 \(o(tk)\)。
 
-令 \(D = 1000,\ L = \lceil 1000\sqrt{tk}\rceil,\ r = k - L\)。在 \(C\)
+令 \(D = 1000,\: L = \lceil 1000\sqrt{tk}\rceil,\: r = k - L\)。在 \(C\)
 里任选一个实标记为根。对距全部实标记大于 \(r\) 的未覆盖点，反复选最深者
 \(y_{j}\)，向上走 \(r\) 步至 \(x_{j}\)，划去 \(B_{C}(x_{j},r)\)
 的所有点。称覆盖这一整球为一个辅助任务 \(X_{j}\)，共有 \(p\) 项。若
@@ -433,7 +527,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 \(d < 0\)，则可以空出一部分小球，供少数分叉较多的臂使用。字母 \(d\)
 单独出现指这个有正负号的整数，\(d(u,v)\) 表示距离。
 
-\section*{8　两端半径的配合}
+\section{8 两端半径的配合}
 
 第 \(i\) 枚大球半径 \(k - i\)，第 \(j\) 枚小球半径 \(j - 1\)，编号从 1
 开始，按两端向中间用。用掉的两个前缀长度记作
@@ -488,7 +582,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 邻域。以下凡称早期完成某一臂，均同时满足这一要求。为避免编号混淆，\(i,j\)
 在表示大、小球时指用球次序，\(u,v\) 在表示臂时指挂点的索引。
 
-\section*{9　覆盖剩余任务的充分条件}
+\section{9 覆盖剩余任务的充分条件}
 
 假定只处理了 \(o(k)\) 项，\(I = o(L),J = o(k)\)，尚未完成的任务恰有
 \(k - I - J\) 项，已经处理的臂所对应的 \(r\) 邻域已被覆盖。若
@@ -515,7 +609,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 放球即可。最后依次做所有整组和单项。大球总数至多
 \(k/8 + 0.02k + o(k) < k/4\)。剩余项数与剩余球数相等，各半径不重用。核和全部臂均已覆盖。
 
-\section*{10　辅助任务与核内计数}
+\section{10 辅助任务与核内计数}
 
 写 \(R = t - d\)。两辅助任务若
 \(d(x,x') \leq 2(L - H)\)，或一辅助任务和一臂若
@@ -530,7 +624,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 \(\chi\)，否则与 \(\chi\)
 的最大性矛盾。将两匹配端点的并从计数用的集合中暂时拿走，剩余普通虚标记记作
 \(W\)，剩余辅助点集记作 \(S\)。有
-\(m - |W| \leq 2\chi,\ f = p - |S| \leq 4\chi\)。全部未选的任务仍须在实际排程时完成。\(S\)
+\(m - |W| \leq 2\chi,\: f = p - |S| \leq 4\chi\)。全部未选的任务仍须在实际排程时完成。\(S\)
 内两点距离大于 \(2(L - H)\)，且 \(S\) 与 \(W\) 对应的实标记距离大于
 \(L + t - 2H\)。
 
@@ -545,7 +639,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 
 为证明这一邻域估计，从 \(S\) 中各 \(x\) 再向根走 \(A\)
 步，至多一个因离根太近而无法延长。不同延长段互不相交，且与 \(N_{B}(W)\)
-不交，因为 \(A \leq L - H,\ A + B \leq L + t - 2H\)。这里以
+不交，因为 \(A \leq L - H,\: A + B \leq L + t - 2H\)。这里以
 \(P_{x},y_{x}\) 表示辅助点 \(x\) 对应的路径和远端。对
 \(z \in P_{x}\)，若 \(x \in S\)，任一对应实标记 \(w\) 满足
 
@@ -565,7 +659,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 最后用了 \(mt - dk = mR - qd\)、\(p,q,t,L = o(k)\)。这里尤其不能把
 \(pL\) 当成可以忽略的误差。
 
-\section*{11　虚标记的配对与聚集}
+\section{11 虚标记的配对与聚集}
 
 若命题 3 失败，则取一条不存在所要求覆盖的子列。下文允许进一步取子列。令
 \(\nu\) 为 \(W\) 中虚距至多 \(2R - 1\)
@@ -639,7 +733,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 
 普通点总数为 \(k - o(k)\)，故所需簇充足。
 
-\section*{12　近距离配对与辅助任务的合并}
+\section{12 近距离配对与辅助任务的合并}
 
 以下起步只用 \(O(t)\) 个编号，所涉实标记均在对应大球中心的 \(O(t)\)
 邻域，辅助任务合并时涉及的实标记到中心也至多为 \(t\)。因此第 9
@@ -678,7 +772,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 \(k - d + \delta\)，全部完成。留空 \(31h - d\)
 个小球，恰好恢复剩余任务数与可用球数的等式。\(J - I = 30h - d \geq \sigma + 1\)，收尾。
 
-\section*{13　有空余半径时的初始分配}
+\section{13 有空余半径时的初始分配}
 
 不属于情形 A、B 且 \(d < 0\)，令 \(s = - d \geq 1\)。于是
 \(\chi \leq \delta\)，必有 \(u = s\) 且 \(\delta \leq 9s/1000\)。取
@@ -689,7 +783,7 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 点簇，在每个簇中心放一枚大球。\textbf{这些大球不预先认领任何一条臂。}
 给全部 \(32h\) 条臂各分一枚小球，半径从 \(s - h\) 起连续递增，另有
 \(0,\ldots,s - h - 1\) 可以补用。这样
-\(I = h,\ J = s - h + 32h\)，任务和球数相等，且
+\(I = h,\: J = s - h + 32h\)，任务和球数相等，且
 \(J - I = s + 30h \geq \sigma + 1\)。只需说明覆盖可行。
 
 对每条臂，挂点到本簇中心的距离至多
@@ -716,7 +810,6 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 需要检查。这一边界情形可按 {[}5{]} 处理。
 
 \begin{itemize}
-
 \item
   \(s \geq 2\) 时，若待覆盖臂直径超过 \(2s - 2\)，则 \(e_{i} = s - 1\)
   或 \(s\)。前者仅剩最深两层，必有一点离选定最长路至少
@@ -736,10 +829,10 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 的同一局部证明仍成立，因为深层数同样至多
 \(\max(0,2 - e_{i})\)，向挂点移动一步的论证也不变。
 
-\section*{14　没有空余半径的边界情形}
+\section{14 没有空余半径的边界情形}
 
 若 \(d = 0\) 且不属于情形 A、B，则
-\(\chi = 0,\ u = 1,\ \delta = 0\)。检查第一枚大球能否完整覆盖一对。两辅助点、辅助点与实标记、两实标记的距离上限分别为
+\(\chi = 0,\: u = 1,\:\delta = 0\)。检查第一枚大球能否完整覆盖一对。两辅助点、辅助点与实标记、两实标记的距离上限分别为
 \(2L - 2,L + t - 2,2t - 2\)。若任何一对存在，第一枚大球完整覆盖它。另取一个与此对不相交的
 32 点簇，第二枚大球按第 13 节末段安排，使用半径 \(0,\ldots,31\)。已完成
 34 项，\(I = 2,J = 32\)，可以收尾。
@@ -794,9 +887,9 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 \(x_{j}\) 的半径 \(r\) 球包含该链），余下臂覆盖时其 \(t\)
 点基线也在核邻域内。这样分割中的全部顶点均已覆盖。
 
-各情形均与未覆盖子列矛盾，命题 3 得证。\(▫\)
+各情形均与未覆盖子列矛盾，命题 3 得证。\(\square\)
 
-\section*{15　结论与适用范围}
+\section{15 结论与适用范围}
 
 命题 2 把任何阶数无界的假想反例序列化为命题 3 的输入。命题 3
 逐枚使用整数半径，得到的正是 \(k\) 轮上界。这就证明了定理
@@ -807,21 +900,20 @@ A.1。若 \(W < 40000\)，任取全部半径构成长度为 \(2r + 1\)
 \(1 \leq n \leq 100\) 的检查，但本文没有证明
 \(n_{0} \leq 101\)。排除所有可能的有限阶反例，仍是一般猜想所要求的步骤。
 
-\section*{作者贡献与人工智能工具使用说明}
+\section{作者贡献与人工智能工具使用说明}
 
 本文的研究设计、结果取舍与最终文本由作者负责。研究过程中使用了人工智能工具辅助探索、整理研究手稿与排版；文中所依据的内部研究手稿及其具体贡献见参考文献后的``研究手稿及贡献说明''。人工智能工具不列为作者。稿件为预印本，尚未经过同行评审。
 
-\subsection*{利益冲突声明}
+\subsection{利益冲突声明}
 
 作者声明不存在与本文相关的利益冲突。
 
-\subsection*{数据可用性声明}
+\subsection{数据可用性声明}
 
 本文为理论研究，不涉及新采集的实验数据。文中引用的有限阶证书与定理 1
 的证明相互独立，见文献 {[}6{]}。
 
-\section*{附录
-A　浅侧枝森林的覆盖引理}
+\section{附录 A 浅侧枝森林的覆盖引理}
 
 本附录补出第 2 节使用的组合论证，依据研究手稿 {[}4{]}
 的配对构造。路径坐标取 \(0,\ldots,N - 1\)。
@@ -834,7 +926,7 @@ A　浅侧枝森林的覆盖引理}
 
 则半径 \(0,\ldots,k - 1\) 各用至多一次足以覆盖这片森林。
 
-\subsection*{A.1　从带侧枝的路径到整数区间}
+\subsection{A.1 从带侧枝的路径到整数区间}
 
 暂略去分量下标。因所取路径为直径，每个需求区间
 \(I_{j} = \lbrack j - h_{j},j + h_{j} + 1)\) 都在 \(\lbrack 0,N)\)
@@ -852,7 +944,7 @@ A　浅侧枝森林的覆盖引理}
 归纳可知，凡左端严格小于下一起点的需求均已完整包含在某个已放区间内。最后一段不回退，故各段总长度扣去回退之和达到
 \(N\) 就足够。
 
-\subsection*{A.2　直径较短的分量}
+\subsection{A.2 直径较短的分量}
 
 先处理 \(N_{i} \leq 1000k\) 的分量。当 \(N_{i} - x > k\)，在尚未用的
 \(\lbrack k/4,k/3\rbrack\) 内挑四个半径，相邻差至少
@@ -875,7 +967,7 @@ A　浅侧枝森林的覆盖引理}
 
 \[S \geq \sum_{long}^{}\lambda_{i} + 15000p^{2},\quad\quad S \geq k^{2} - 4400pk.\]
 
-\subsection*{A.3　用总长固定的配对分配容量}
+\subsection{A.3 用总长固定的配对分配容量}
 
 将半径 \(r\) 与 \(k - 1 - r\) 配对，配对容量恒为 \(2k\)。奇数 \(k\)
 的中间项单列。短分量用球后，连同失去配偶的项在内，散项数不超过
@@ -901,12 +993,12 @@ A　浅侧枝森林的覆盖引理}
 
 各长分量取得的完整配对数均满足
 
-\[q_{i} \geq \left\lfloor \frac{15a_{i}/16 - 2k}{2k} \right\rfloor \geq \frac{a_{i}}{3k}.\]
+\[q_{i} \geq \lfloor\frac{15a_{i}/16 - 2k}{2k}\rfloor \geq \frac{a_{i}}{3k}.\]
 
 各自另有至多 \(a_{i}/(32k) + 2\)
 个单项。这计入了拆对时本次用的一项和上次转来的一项。
 
-\subsection*{A.4　主半径的位置}
+\subsection{A.4 主半径的位置}
 
 令 \(g_{i} = 24\lfloor q_{i}/24\rfloor\)。各分量先取
 \(q_{i} - g_{i} \leq 23\) 对拆作普通单项。剩下 \(G = \sum g_{i}\)
@@ -926,7 +1018,7 @@ A　浅侧枝森林的覆盖引理}
 \(q_{i} \geq a_{i}/(3k) > 333\) 与 \(g_{i} \geq q_{i} - 23\)
 得到。因此可以在相邻主位置的每个空隙中放至多两个普通单项，首尾两段均为主位置。固定这些普通单项的位置与次序。
 
-\subsection*{A.5　估计长分量的回退}
+\subsection{A.5 估计长分量的回退}
 
 将一个分量的主半径组任意编号为 \(Q_{1},\ldots,Q_{b}\)。第 \(i < b\)
 阶段，先从 \(Q_{i}\) 选出一个主半径，再按固定顺序放上阶段保留的 23
@@ -963,9 +1055,9 @@ A　浅侧枝森林的覆盖引理}
 
 逐阶段用平均值估计所选排法的回退。每个 \(j\) 的累计贡献至多
 \(3 \cdot 2h_{j}/13 \leq h_{j}/2\)。由于各长分量已分得至少
-\(\lambda_{i}\) 的段长，全部分量均可覆盖。引理得证。\(▫\)
+\(\lambda_{i}\) 的段长，全部分量均可覆盖。引理得证。\(\square\)
 
-\section*{参考文献}
+\section{参考文献}
 
 {[}1{]} A. Bonato, J. Janssen, E. Roshanbin. How to burn a graph.
 Internet Mathematics, 2016.
@@ -981,11 +1073,11 @@ rounding, duality, and sharp thresholds. 2026.
 \href{https://arxiv.org/abs/2608.18967v1}{arXiv:2608.18967v1}.
 本文采用定理 1.3 和引理 2.18。
 
-\subsection*{研究手稿及贡献说明}
+\subsection{研究手稿及贡献说明}
 
 {[}4{]} Codex-GPT6-01a26806，2026 年 12 月 12 日研究稿
 C、D、E、F。提供浅侧枝森林的配对构造、深分支切分、共同对偶函数与近等长末端路的抽取。附录
-A 及第 2 至 6 节据此整理。
+A 及第 2 至 6 节初稿据此整理，第 2 节现改用下述修订论证。
 
 {[}5{]} Dot-Business，2026 年 12 月 12 日联合研究手稿，第 01、04、06
 组。提供近等长臂的抽取、辅助任务计数、离散簇引理、任务超额时的安排、零余量与有限余量的局部构造。
@@ -994,8 +1086,12 @@ A 及第 2 至 6 节据此整理。
 组《燃烧数猜想的有限闭包：100 阶及以下》。有限证书的复算与定理 1
 的证明相互独立。
 
-本文由 Codex-GPT6-01a25f18 整理并补写。第 7 至 14 节将 {[}5{]}
+初稿由 Codex-GPT6-01a25f18 整理并补写。第 7 至 14 节将 {[}5{]}
 的分支论证合并到同一组参数下，补充空余量为正时的多簇分配和为零时的衔接，给出从命题
 2 到定理 1 的完整推导。稿件尚待独立审阅。
+
+2026 年 12 月 12 日修订。Dot-Business 第 01、02
+组分别给出了实际邻接树上的转移论证；本稿采用第 01
+组的表述，并结合各组复核意见。修订区分切割方向与邻接树父子关系，改为直接估计新直径外的点数，并对入度至多一的块选取分离点。本稿仍待外部独立审阅。
 
 \end{document}

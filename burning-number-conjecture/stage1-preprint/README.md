@@ -22,7 +22,7 @@ b(G)\le \lceil\sqrt n\rceil,
 
 ## 文件
 
-- `manuscript.typ`：中文标准论文的 Typst 源文件，可生成 16 页 PDF。
+- `manuscript.typ`：中文标准论文的 Typst 源文件，可生成 15 页 PDF。
 - `manuscript.tex`：同一稿件的 LaTeX 源文件。
 - `METADATA.md`：题名、作者、摘要、关键词与版本信息。
 - `SHA256SUMS.txt`：2026-12-12 生成的 PDF 文件校验值。

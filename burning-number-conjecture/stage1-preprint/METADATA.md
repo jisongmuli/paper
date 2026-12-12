@@ -12,6 +12,8 @@
 - **Keywords:** 图燃烧；度量树；整数覆盖；分离点；线性规划对偶
 - **MSC 2020:** 05C12, 05C05
 - **Status:** Preprint; not peer reviewed
+- **Zenodo DOI (v1):** 10.5281/zenodo.25113108
+- **Concept DOI:** 10.5281/zenodo.25113107
 
 ## Abstract
 

@@ -1,0 +1,1053 @@
+% !TEX program = pdflatex
+\documentclass[final,onefignum,onetabnum]{siamart250211}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\allowdisplaybreaks
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.9em,itemsep=2pt,topsep=3pt}
+
+% Additional remark environment with proper cleveref hook for TeX Live 2025/2026
+\newsiamremark{remark}{Remark}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+\crefname{appendix}{Appendix}{Appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\AddToHook{cmd/appendix/after}{\crefalias{section}{appendix}}
+
+% Running headers (SIAM house style)
+\headers{Exact Burning-Number Upper Bound for Large Graphs}{Yang Li}
+
+% Macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+
+\title{The Exact Burning-Number Upper Bound for Connected Graphs of Sufficiently Large Order}
+
+\author{Yang Li\thanks{School of Computer Science, Xi'an University of Posts and Telecommunications, Xi'an, Shaanxi, China (\email{li785755@gmail.com}, ORCID: \texttt{0009-0008-1301-0917}).}}
+
+\hypersetup{pdftitle={The Exact Burning-Number Upper Bound for Connected Graphs of Sufficiently Large Order},pdfauthor={Yang Li}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $b(G)$ denote the burning number of a finite simple connected graph $G$, a graph parameter modeling discrete-time contagion and information dissemination in networks. We prove that the Burning Number Conjecture of Bonato, Janssen, and Roshanbin holds exactly for all sufficiently large connected graphs: there exists an absolute constant $n_0 \in \N$ such that $b(G) \le \lceil \sqrt{n} \rceil$ whenever $|V(G)| = n \ge n_0$. The proof consists of two main parts. First, building on the exact random-cover theorem for metric trees and the integrality of tree ball-cover matrices due to Wu and Lu (arXiv:2608.18967v1, Theorem~1.3 and Lemma~2.18, an unrefereed preprint), we combine linear-programming duality, a diameter bound for good blocks, and a short-tree mass estimate to prove that every sequence of counterexample trees of unbounded order contains a family of pairwise vertex-disjoint terminal paths of nearly equal length covering almost all vertices. Second, in a self-contained combinatorial argument, we directly assign pairwise distinct integer radii on any tree possessing such a structure: general regimes are handled via auxiliary-task matchings, core neighborhood counting, and clustering of virtual markers into $32$-point clusters, while the boundary regime with no spare radius is reduced by a tight vertex-counting argument for disjoint neighborhoods to covering equal-order paths and chains. No explicit numerical value of $n_0$ is obtained, and smaller orders are not treated here.
+\end{abstract}
+
+\begin{keywords}
+graph burning, burning number conjecture, network contagion, metric trees, integer covers, separated vertices, linear-programming duality
+\end{keywords}
+
+\begin{MSCcodes}
+05C57, 68R10, 05C12, 05C05
+\end{MSCcodes}
+
+% ==================== Section 1 ====================
+\section{Introduction and main results}\label{sec:intro}
+
+Graph burning is a discrete-time model for the spread of contagion, influence, or broadcast information through a network. An equivalent broadcast process on the hypercube was studied by Alon~\cite{Alon1992}, and the general graph model was introduced and formalized by Bonato, Janssen, and Roshanbin~\cite{BonatoJanssenRoshanbin2016}. On a finite simple connected graph $G$, all vertices are initially unburned. In each round, one unburned vertex is selected as a new source and ignited, while all previously burned vertices simultaneously transmit fire to all of their neighbors. The process terminates once every vertex is burned; the \emph{burning number} $b(G)$ is the minimum number of rounds required.
+
+From an algorithmic perspective, determining $b(G)$ is computationally intractable: Bessy et al.~\cite{BessyHard2017} proved that deciding whether $b(G) \le k$ is $\mathrm{NP}$-complete even when $G$ is restricted to trees of maximum degree $3$, spiders, or path forests. On the extremal side, Bonato, Janssen, and Roshanbin~\cite{BonatoJanssenRoshanbin2016} proved that the $n$-vertex path $P_n$ satisfies $b(P_n) = \lceil \sqrt{n} \rceil$ and posed the \emph{Burning Number Conjecture}: every $n$-vertex connected graph $G$ satisfies
+\[
+  b(G) \le \lceil \sqrt{n} \rceil.
+\]
+Successive improvements established general upper bounds of $2\lceil\sqrt{n}\rceil - 1$~\cite{BonatoJanssenRoshanbin2016}, $\sqrt{12n/7} + 3$~\cite{BessyEtAl2018}, $\lceil(\sqrt{24n+33} - 3)/4\rceil$~\cite{LandLu2016}, and $\sqrt{4n/3} + 1$~\cite{BastideEtAl2023}. In a landmark advance, Norin and Turcotte~\cite{NorinTurcotte2024} passed from discrete trees to metric trees and proved the asymptotically sharp bound $b(G) \le (1 + o(1))\sqrt{n}$.
+
+Building on the metric-tree framework of Norin and Turcotte~\cite{NorinTurcotte2024} and the exact random-cover theorem for metric trees of Wu and Lu~\cite{WuLu2026}, we remove the asymptotic error term entirely and establish the exact upper bound for all connected graphs of sufficiently large order.
+
+\begin{theorem}[Exact upper bound for sufficiently large graphs]\label{thm:main}
+There exists an absolute constant $n_0 \in \N$ such that every finite simple connected graph $G$ on $n \ge n_0$ vertices satisfies
+\[
+  b(G) \le \lceil \sqrt{n} \rceil.
+\]
+\end{theorem}
+
+The bound is tight on paths $P_n$. Indeed, in $k$ rounds a source ignited with $r$ propagation steps remaining covers at most $2r + 1$ vertices on $P_n$, so $k$ rounds burn at most $\sum_{r=0}^{k-1}(2r + 1) = k^2$ vertices, giving $b(P_n) \ge \lceil\sqrt{n}\rceil$. Conversely, partitioning $P_n$ consecutively into segments of lengths $2k - 1, 2k - 3, \dots, 1$ (truncating the last segment if necessary) and igniting their midpoints burns $P_n$ in at most $k = \lceil\sqrt{n}\rceil$ rounds.
+
+For a vertex $x$ and a real number $r \ge 0$, write $B_G(x, r) = \{y \in V(G) : d_G(x, y) \le r\}$ (abbreviated $B(x, r)$ when the host graph or metric tree is clear) for the closed ball of radius $r$ centered at $x$. We first record the standard ball-covering equivalence and spanning-tree reduction.
+
+\begin{lemma}[Covering formulation and spanning-tree reduction]\label{lem:cover-equiv}
+Let $G$ be a connected graph and let $k \in \N$. Then $b(G) \le k$ if and only if $V(G)$ can be covered by closed balls in $G$ whose radii are pairwise distinct elements of $\{0, 1, \dots, k - 1\}$. Moreover, $b(G) \le b(T)$ for every spanning tree $T$ of $G$.
+\end{lemma}
+
+\begin{proof}
+If $G$ is burned in $k' \le k$ rounds with sources $x_1, \dots, x_{k'}$, then by the propagation rule $V(G) = \bigcup_{t=1}^{k'} B_G(x_t, k' - t)$, using distinct radii in $\{0, \dots, k - 1\}$. Conversely, suppose $V(G) = \bigcup_{r \in I} B_G(v_r, r)$ for some subset $I \subseteq \{0, 1, \dots, k - 1\}$ and centers $\{v_r : r \in I\}$. In round $t \in \{1, \dots, k\}$, set $r = k - t$. If all vertices are already burned, terminate early. Otherwise, if $r \in I$ and $v_r$ is unburned, ignite $v_r$; if $r \in I$ and $v_r$ was already burned by some earlier source $u$ ignited in round $t' < t$, then $d_G(u, v_r) \le t - t'$, so by the triangle inequality $B_G(u, k - t') \supseteq B_G(v_r, k - t) = B_G(v_r, r)$, and we ignite any unburned vertex instead; if $r \notin I$, we likewise ignite any unburned vertex. At the end of round $k$, every planned ball $B_G(v_r, r)$ ($r \in I$) is burned, so $b(G) \le k$. Finally, passing to a spanning tree $T \subseteq G$ can only increase pairwise distances, so any cover of $T$ is a cover of $G$, whence $b(G) \le b(T)$.
+\end{proof}
+
+By \cref{lem:cover-equiv}, it suffices to prove the bound for trees. Throughout the paper, for an $n$-vertex tree $T$ we write $k = \lceil\sqrt{n}\rceil$, and we call $T$ a \emph{counterexample tree} if $b(T) > k$.
+
+\begin{definition}[Terminal paths and asymptotic conventions]\label{def:terminal-path}
+In a subtree $U$, a \emph{terminal path} is a path whose outer endpoint is a leaf of $U$ and whose internal vertices all have degree $2$ in $U$. Whenever we speak of \emph{disjoint paths}, we mean pairwise vertex-disjoint paths. In the two propositions below, all asymptotic terms $o(k)$ are taken along the stated sequence of trees as $k \to \infty$, and the length error is uniform across all designated paths of the same tree.
+\end{definition}
+
+The proof of \cref{thm:main} separates into two main intermediate results.
+
+\begin{proposition}[Structure of counterexample trees]\label{prop:structure}
+Let $\{T_s\}_{s \ge 1}$ be a sequence of counterexample trees with $|V(T_s)| \to \infty$, and set $k_s = \lceil \sqrt{|V(T_s)|} \rceil$. Then each $T_s$ contains a connected subtree $U_s$ having $k_s - o(k_s)$ pairwise disjoint terminal paths, each of length (number of edges) at least $k_s - o(k_s)$.
+\end{proposition}
+
+\begin{proposition}[Direct assignment of integer radii]\label{prop:assignment}
+Let $\{T_s\}_{s \ge 1}$ be a sequence of trees with $k_s \to \infty$ and $|V(T_s)| \le k_s^2$ such that each $T_s$ contains a connected subtree $U_s$ with $k_s - o(k_s)$ pairwise disjoint terminal paths, each of length at least $k_s - o(k_s)$ (arbitrary branches attached outside $U_s$ are permitted). Then for all sufficiently large $s$, $V(T_s)$ can be covered by closed balls of radii $0, 1, \dots, k_s - 1$, each used at most once.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Suppose for contradiction that \cref{thm:main} fails. Then there exists a sequence $\{G_s\}_{s \ge 1}$ of connected graphs of strictly increasing orders satisfying $b(G_s) > \lceil \sqrt{|V(G_s)|} \rceil$. Choosing a spanning tree $T_s$ of each $G_s$ yields a sequence of counterexample trees with $|V(T_s)| \le k_s^2$ and $k_s = \lceil \sqrt{|V(T_s)|} \rceil \to \infty$. By \cref{prop:structure}, $\{T_s\}$ satisfies the structural hypotheses of \cref{prop:assignment}; then \cref{prop:assignment} and \cref{lem:cover-equiv} imply $b(T_s) \le k_s$ for all sufficiently large $s$, a contradiction.
+\end{proof}
+
+The remainder of the paper is organized as follows. \Cref{subsec:inputs} records the two metric-tree inputs from~\cite{WuLu2026}. \Cref{sec:separated,sec:block-duality,sec:diameter,sec:short-tree,sec:extract} prove \cref{prop:structure}, invoking in \cref{sec:separated} the shallow-branch forest covering lemma (\cref{lem:forest-cover}) proved in \cref{app:forest}. \Cref{sec:arms,sec:radii-mechanics,sec:finish,sec:aux-counting,sec:pairing-clustering,sec:merging,sec:spare,sec:zero-spare} prove \cref{prop:assignment}. \Cref{sec:conclusion} summarizes the scope and external dependencies of our results.
+
+\subsection{Two inputs on metric trees}\label{subsec:inputs}
+
+Realizing each edge of a finite tree as a real line segment with arc-length distance produces a finite \emph{metric tree}. For a metric tree $S$, $|S|$ denotes its total edge length; for a discrete tree $T$, its vertex count is denoted $|V(T)|$ (in \cref{sec:arms,sec:radii-mechanics,sec:finish,sec:aux-counting,sec:pairing-clustering,sec:merging,sec:spare,sec:zero-spare}, where all edges are restored to unit length, $|C|$ denotes the vertex count of a discrete subtree or subset $C$, as stated explicitly there). The proof of \cref{prop:structure} relies on Theorem~1.3 and Lemma~2.18 of Wu and Lu~\cite{WuLu2026} (currently an unrefereed preprint, \texttt{arXiv:2608.18967v1}), used through the following two statements.
+
+\begin{lemma}[Mass estimate, deduced from~{\cite[Theorem~1.3]{WuLu2026}}]\label{lem:mass-estimate}
+Let $S$ be a finite metric tree of total length $l = |S| \ge 2r > 0$, and let $\mu$ be a nonnegative finite atomic measure on $S$. Then
+\begin{equation}\label{eq:mass-estimate}
+  \mu(S) \le \frac{l}{r^2} \int_0^r \max_{x \in S} \mu\bigl(B_S(x, s)\bigr)\,ds.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\cite[Theorem~1.3]{WuLu2026}, $S$ admits a probability measure $\nu$ on finite closed-ball covers whose expected radius measure $E_\nu$ is dominated on $[0, r]$ by $(l/r)U[0, r]$, i.e., density $(l/r^2)\,ds$. For every cover $\{B_S(x_m, s_m)\}_m$ of $S$, we have
+\[
+  \mu(S) \le \sum_m \mu\bigl(B_S(x_m, s_m)\bigr) \le \sum_m \max_{x \in S} \mu\bigl(B_S(x, s_m)\bigr).
+\]
+Since $s \mapsto \max_{x \in S}\mu(B_S(x, s))$ is nondecreasing and hence Borel measurable, taking expectations with respect to $\nu$ yields~\eqref{eq:mass-estimate} (see also~\cite[Corollary~4.7]{WuLu2026}).
+\end{proof}
+
+\begin{lemma}[Integrality of finite ball covers,~{\cite[Lemma~2.18]{WuLu2026}}]\label{lem:integrality}
+Let $S$ be a finite metric tree. Given finitely many demand points and finitely many candidate closed balls in $S$, let $A$ be their point--ball incidence matrix. Then every extreme point of the set-covering polyhedron $P(A) = \{z \ge 0 : Az \ge \one\}$ is integral. Consequently, every fractional cover $z \in P(A)$ dominates coordinatewise the expectation $\E[Z]$ of a random integer cover $Z$.
+\end{lemma}
+
+\begin{remark}\label{rem:integrality}
+The integrality in \cref{lem:integrality} reflects Tamir's theorem~\cite{Tamir1983} that intersection matrices of neighborhood subtrees of a tree are balanced, together with the ideality of balanced matrices due to Fulkerson, Hoffman, and Oppenheim~\cite{FulkersonHoffmanOppenheim1974} (see also Cornu{\'e}jols~\cite{Cornuejols2001}). Because the pointed polyhedron $P(A)$ is the Minkowski sum of the convex hull of its extreme points and the nonnegative orthant $\R_{\ge 0}^N$, any $z \in P(A)$ dominates $\E[Z]$ for a random integer cover $Z$. We apply \cref{lem:integrality} only to unconstrained single-block covers; global radius quotas are treated separately in \cref{sec:block-duality}.
+\end{remark}
+
+% ==================== Section 2 ====================
+\section{A lower bound on separated endpoints in counterexample trees}\label{sec:separated}
+
+Throughout \cref{sec:separated,sec:block-duality,sec:diameter,sec:short-tree,sec:extract}, fix a sequence of counterexample trees of unbounded order as in \cref{prop:structure}; all asymptotic bounds hold eventually along any subsequence. Write $T$ for an $n$-vertex tree in the sequence and $k = \lceil\sqrt{n}\rceil$. This section uses only \cref{lem:forest-cover} from \cref{app:forest}: if a forest has $p \ge 1$ nonempty components, each component $i$ has a chosen diameter of $N_i$ vertices with maximum side depth $h_{ij}$ at projection vertex $j$ and $H = \max_{i,j} h_{ij}$, and
+\begin{equation}\label{eq:forest-cond}
+  k \ge 10^8 \max(p, H, 1), \qquad
+  \sum_i \left(N_i + \frac{1}{2} \sum_j h_{ij}\right) + 20000 p^2 \le k^2,
+\end{equation}
+then radii $0, 1, \dots, k - 1$ each used at most once cover the forest. If the forest is obtained from $T$ solely by deleting edges, the same cover also covers $T$.
+
+The main result of this section is the following separation lower bound (valid for all $k \ge 2 \cdot 10^9$; except for the final rescaling, all lengths in this section are measured in edge count).
+
+\begin{proposition}[Separated endpoints and tripod arms]\label{prop:separated}
+Suppose $k \ge 2 \cdot 10^9$ and $T$ is an $n$-vertex counterexample tree with $b(T) > k = \lceil \sqrt{n} \rceil$. After scaling every edge of $T$ to length $1/k$, there exists a subset $Z \subseteq V(T)$ of original vertices satisfying
+\[
+  |Z| > \frac{k}{10^{16}}, \qquad
+  d(z, z') \ge \frac{1}{2 \cdot 10^9} \quad (z, z' \in Z,\; z \ne z'),
+\]
+such that every tripod spanned by three distinct vertices of $Z$ has all three arms of length at least $1/(4 \cdot 10^9)$.
+\end{proposition}
+
+\subsection{Recursive cutting and two tree relations}\label{subsec:cutting}
+
+Set $h = \lfloor k / 10^9 \rfloor$ (so $h \ge 2$ and $h \ge k/(2 \cdot 10^9)$ for $k \ge 2 \cdot 10^9$). Recursively decompose $T$ as follows: in the current recursive subtree, choose a diameter $P$; for every side branch attached to $P$ of height strictly greater than $h$ from $P$, delete its first edge incident to $P$ and recurse on that branch. The remaining vertices ($P$ and all side branches of height at most $h$) form a \emph{block}.
+
+Let $m \ge 1$ be the final number of blocks. For each block $V$, let $P_V$ be its chosen diameter and $S_V$ the recursive subtree when $P_V$ was selected (before deleting that round's deep side branches). Then $P_V$ is a diameter of both $V$ and $S_V$, and every vertex of $V$ lies within distance $h$ of $P_V$.
+
+Contracting each final block to a single vertex and keeping each original cut edge between the final blocks containing its two endpoints yields an $m$-vertex tree $F$, the \emph{actual adjacency tree}. Give each cut edge a \emph{cut direction} $V \to U$ from the block $V$ that performed the cut (retaining one endpoint on $P_V$) to the final block $U$ containing the other endpoint.
+
+\begin{lemma}[Properties of blocks and cut directions]\label{lem:cut-props}
+In the recursive cutting above:
+\begin{enumerate}
+  \item If $m > 1$, then every block $V$ has diameter $P_V$ of length at least $h$ (at least $h + 1$ vertices).
+  \item For every directed cut edge $V \to U$, its port in $V$ lies on $P_V$ at distance strictly greater than $h$ from both endpoints of $P_V$; moreover, $U \subset S_V$ and the cut edge belongs to $S_V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any non-initial block $V$, its recursive subtree $S_V$ was cut as a branch of height at least $h + 1$ from a parent diameter; removing the connecting edge leaves a vertex in $S_V$ at distance at least $h$ from the entrance, so $P_V$ has length at least $h$. For any $V \to U$, the port $y \in V(P_V)$ must lie at distance $> h$ from both endpoints of $P_V$, else replacing the shorter end of $P_V$ by the deep branch would strictly lengthen $P_V$ in $S_V$. In particular, when $m > 1$ the initial block cuts at least one deep branch, so its diameter has length at least $2(h + 1) > h$. Finally, the severed branch is a subtree of $S_V$, so the final block $U$ containing its entrance satisfies $U \subset S_V$ and the cut edge lies in $S_V$.
+\end{proof}
+
+Note that the cut direction need not coincide with the parent--child orientation obtained by rooting $F$: a block may receive multiple incoming edges, and a recursive subtree's initial entrance may be separated off by a subsequent cut.
+
+\subsection{Excluding the single-block case}\label{subsec:single-block}
+
+\begin{lemma}\label{lem:single-block}
+The single-block case $m = 1$ cannot occur.
+\end{lemma}
+
+\begin{proof}
+Suppose $m = 1$, so $T$ is a single block with an $N$-vertex diameter $P$ and maximum side depth $H \le h \le k/10^9$. Let $W = n - N$ be the number of vertices outside $P$. Since $\sum_j h_j \le W$, we have $N + \frac{1}{2}\sum_j h_j \le n - W/2 \le k^2 - W/2$. If $W \ge 40000$, \cref{lem:forest-cover} ($p = 1$) immediately covers $T$, a contradiction.
+
+Assume $W < 40000$. Label the vertices of $P$ as $0, 1, \dots, N - 1$. Because $P$ is a diameter, every demand interval $I_j = [j - h_j, j + h_j + 1)$ lies inside $[0, N)$. Represent each radius $r \in \{0, \dots, k - 1\}$ as an integer segment of length $2r + 1$ laid contiguously from $0$ rightward (total length $k^2 \ge N$). If every nonempty proper prefix sum avoids the $2h_j$ interior integer cuts $j - h_j + 1, \dots, j + h_j$ of every $I_j$, then each $I_j$ fits inside some single segment $[a, a + 2r + 1)$, and placing a ball of radius $r$ at $\min(\max(a + r, 0), N - 1)$ covers all vertices projecting to $j$, covering $T$.
+
+Set $b = 2\sum_j h_j \le 2W < 80000$ and $c = b + 1$ (odd), so $k \ge 2 \cdot 10^9 > 4c$. For each $i \in \{0, 1, \dots, c - 1\}$, define the $i$-th ordering of $\{0, \dots, k - 1\}$: first place radius $i$; next place $c - 1$ pairs $(x_\ell, k - 1 - x_\ell)$ for $\ell = 1, \dots, c - 1$, where $x_\ell = (i + \ell) \bmod c \in \{0, \dots, c - 1\}$; then place all middle radii $c, c + 1, \dots, k - 1 - c$ in a fixed order; finally place radius $k - 1 - i$. Because $k > 4c$, every radius in $\{0, \dots, k - 1\}$ is used exactly once.
+
+The nonempty proper prefix sums of these $c$ orderings are pairwise disjoint. Each pair $(x, k - 1 - x)$ has length sum $2k$, giving three classes of proper prefix sums for ordering $i$:
+\begin{enumerate}
+  \item Cuts after the initial segment and after $\ell$ complete pairs ($0 \le \ell \le c - 1$): $O(i, \ell) = 2i + 1 + 2k\ell$ (odd). Since $0 < 2i + 1 \le 2c - 1 < 2k$, distinct $(i, \ell)$ yield distinct cuts.
+  \item Cuts inside the $\ell$-th pair ($1 \le \ell \le c - 1$): $E(i, \ell) = 2k(\ell - 1) + 2\bigl(i + 1 + ((i + \ell) \bmod c)\bigr)$ (even, hence disjoint from the first class). Because $2\bigl(i + 1 + ((i + \ell) \bmod c)\bigr) \in [2, 4c - 2] \subset (0, 2k)$, different $\ell$ are separated; for fixed $\ell$, $E(i, \ell) = E(i', \ell)$ implies $2i + \ell \equiv 2i' + \ell \pmod c$, whence $i = i'$ as $c$ is odd (for $c = 1$, no pairs exist).
+  \item Cuts after the $m$-th middle item ($1 \le m \le k - 2c$): $M(i, m) = 2k(c - 1) + 2i + 1 + S_m$, where $S_m$ is the length sum of the first $m$ middle items. Every middle item has length at least $2c + 1$, so $M(i, 1) \ge 2k(c - 1) + 2c + 2 > \max_{i'} O(i', c - 1)$, separating them from the first two classes; for $m < m'$, $S_{m'} - S_m \ge 2c + 1$ exceeds $|(2i+1) - (2i'+1)| \le 2c - 2$, so all $M(i, m)$ are distinct.
+\end{enumerate}
+At most $b = c - 1$ forbidden cuts cannot block all $c$ orderings, yielding a cover of $T$, a contradiction.
+\end{proof}
+
+\subsection{Transfers on the actual adjacency tree}\label{subsec:transfer}
+
+We record a basic fact on diameter side depths inside path neighborhoods.
+
+\begin{lemma}\label{lem:neighborhood-depth}
+If a tree $T'$ lies in the $a$-neighborhood of some path $P_0 \subseteq T'$, then every diameter $Q$ of $T'$ has maximum side depth at most $a$.
+\end{lemma}
+
+\begin{proof}
+Suppose some vertex $z \in V(T')$ has distance $> a$ from its projection $q \in V(Q)$. Since $Q$ is a diameter, both endpoints $q_1, q_2$ of $Q$ also lie at distance $> a$ from $q$. Deleting $q$ places $q_1, q_2, z$ in three distinct components of $T' - q$, each at distance $> a$ from $q$. A path $P_0$ within distance $a$ of all three vertices would have to enter all three components of $T' - q$, impossible for a simple path in a tree.
+\end{proof}
+
+\begin{lemma}\label{lem:many-blocks}
+In the recursive cutting of \cref{subsec:cutting}, we have $m > 2k / 10^{16}$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:single-block}, $m \ge 2$. Assume for contradiction that $2 \le m \le 2k/10^{16}$. Root $F$ at the initial block, partition the $m - 1$ non-root blocks by depth parity in $F$, and take the larger class as \emph{donors}. There are at least $(m - 1)/2$ donors, each transfers solely to its parent in $F$ (a \emph{receiver}), and no receiver is a donor.
+
+For each donor $U$ and its receiver $V$, let $xy$ be their shared cut edge with $x \in U, y \in V$. Project $x$ to $w \in P_U$, and form the \emph{transfer subtree} $D_U$ from the segment of $P_U$ within distance $h$ of $w$ (stopping at the ends of $P_U$) together with all vertices of $U$ projecting to that segment. Clearly $x \in D_U$; since $|V(P_U)| \ge h + 1$ (\cref{lem:cut-props}), $|V(D_U)| \ge h + 1$, and $U \setminus D_U$ leaves at most two components.
+
+Form a spanning forest of $T$ by restoring only the transfer edges $xy$ (attaching $D_U$ to $V$) while deleting the edges between $D_U$ and $U \setminus D_U$ and keeping all other cut edges cut. Transfers do not conflict, and the forest has $p \le 2m$ components.
+
+\smallskip
+\noindent\textit{Side depth.}
+Fix a new receiving component containing receiver $V$. For each donor $U$ with cut direction $V \to U$, we have $y \in P_V$ (\cref{lem:cut-props}) and every vertex of $D_U$ lies within $3h$ of $x$. For cut direction $U \to V$, $x = w \in P_U$, every vertex of $D_U$ lies within $2h$ of $x$, and $y$ lies within $h$ of $P_V$. Including edge $xy$, the entire new receiving component lies in the $(1 + 3h)$-neighborhood of $P_V$. Remaining components lie in the $h$-neighborhood of their respective diameter segments. By \cref{lem:neighborhood-depth}, picking any true diameter in each component yields maximum side depth $H \le 1 + 3h$.
+
+\smallskip
+\noindent\textit{Vertices outside diameters.}
+Fix a receiver $V$, and let $\cA$ (resp.\ $\cB$) be the donors transferring to $V$ with direction $V \to U$ (resp.\ $U \to V$). Take any simple path $Q$ in the new receiving component:
+\begin{itemize}
+  \item By \cref{lem:cut-props}, $V \cup \bigcup_{U \in \cA} D_U$ is a connected subtree of $S_V$, so its intersection with $Q$ has at most $N_V = |V(P_V)|$ vertices; thus at least $\sum_{U \in \cA} |V(D_U)| \ge (h + 1)|\cA|$ of its vertices lie outside $Q$.
+  \item For each $U \in \cB$, $x \in P_U$ lies at distance $> h$ from both endpoints of $P_U$, so $D_U$ contains two opposite paths of $h$ non-$x$ vertices from $x$ and attaches to the rest of the component only at $x$. If $Q \not\subseteq D_U$, then $Q$ misses at least $h$ vertices on one of these two sides.
+  \item The only exception is $Q \subseteq D_{U^*}$ for one $U^* \in \cB$. Then all of $V$ (at least $h + 1$ vertices), all $D_U$ ($U \in \cA$), and all $D_U$ ($U \in \cB \setminus \{U^*\}$) lie outside $Q$; $V$ alone compensates for $U^*$, still giving at least $(h + 1)(|\cA| + |\cB|)$ vertices outside $Q$.
+\end{itemize}
+Hence every diameter of this receiving component misses at least $h(|\cA| + |\cB|)$ vertices. Summing over all disjoint receiving components gives total non-diameter vertex count $W \ge h(m - 1)/2$.
+
+\smallskip
+\noindent\textit{Applying \cref{lem:forest-cover}.}
+Since $\sum_i N_i = n - W \le k^2 - W$ and $\sum_{i,j} h_{ij} \le W$,
+\[
+  k^2 - \sum_i \left(N_i + \frac{1}{2}\sum_j h_{ij}\right) \ge \frac{W}{2} \ge \frac{h(m - 1)}{4}.
+\]
+Because $2 \le m \le 2k/10^{16}$ and $k \ge 2 \cdot 10^9$, we have $m - 1 \ge m/2$ and $h \ge 5 \cdot 10^6 m - 1 \ge 4.9 \cdot 10^6 m$, giving $h(m - 1)/4 \ge 6 \cdot 10^5 m^2 \ge 80000 m^2 \ge 20000 p^2$. Moreover, $p \le 2m \le 4k/10^{16}$ and $H \le 1 + 3h \le k/10^8$, so~\eqref{eq:forest-cond} holds. \Cref{lem:forest-cover} then covers $T$, a contradiction. Thus $m > 2k/10^{16}$.
+\end{proof}
+
+\subsection{Separated vertices and tripod arms}\label{subsec:tripod}
+
+\begin{proof}[Proof of \cref{prop:separated}]
+In the block tree $F$ prior to transfers, the sum of in-degrees with respect to cut directions is $m - 1$, so at least $(m + 1)/2$ blocks have in-degree at most $1$. In each such block $V$, choose a vertex $z_V \in V(P_V)$: if $V$ has in-degree $0$, pick either endpoint of $P_V$; if $V$ has in-degree $1$, project the unique incoming port onto $P_V$ and pick the farther endpoint of $P_V$. Then $z_V$ lies at distance at least $h/2$ from the incoming port's projection, while every outgoing port lies on $P_V$ at distance $> h$ from both endpoints (\cref{lem:cut-props}).
+
+Hence every path from $z_V$ to any other chosen vertex $z_W$ ($W \ne V$) begins with the same initial segment of length $h/2$ along $P_V$ (as a real line segment) inside $V$. These initial segments are pairwise disjoint across blocks. Thus pairwise distances exceed $h$, and any three distinct chosen vertices span a tripod whose arms each have length at least $h/2$. Let $Z$ be this vertex set; by \cref{lem:many-blocks}, $|Z| \ge (m + 1)/2 > k/10^{16}$. Scaling every edge to length $1/k$ and using $h \ge k/(2 \cdot 10^9)$ completes the proof.
+\end{proof}
+
+% ==================== Section 3 ====================
+\section{Block covers and a common dual profile}\label{sec:block-duality}
+
+Throughout \cref{sec:block-duality,sec:diameter,sec:short-tree,sec:extract}, rescale every edge of $T$ to length $1/k$ and measure distances by arc length, so $|T| = (n - 1)/k \in [k - 2, k)$. Fix a constant $B \ge 10^{18}$ (which may be increased in advance for \cref{sec:short-tree,sec:extract}).
+
+\begin{lemma}[Block decomposition]\label{lem:block-decomp}
+For all sufficiently large $k$, $T$ decomposes into edge-disjoint connected subtrees (\emph{blocks}) $S_1, \dots, S_p$, sharing at most endpoints, such that each block has length $L_i = |S_i| \in [B, 4B]$ and $p \le k/B$.
+\end{lemma}
+
+\begin{proof}
+Root $T$ arbitrarily and merge branches from the leaves upward. Each child passes up a remainder of length $< B$, giving $< B + 1/k$ with its parent edge. Accumulate branches at each vertex and sever a block whenever accumulated length reaches $B$ (yielding length in $[B, 2B + 1/k)$). Finally merge the root remainder (length $< B$) with an adjacent block (existing once $k - 2 > B$), producing length $< 3B + 1/k \le 4B$. Since $\sum_i L_i < k$, we have $p \le k/B$.
+\end{proof}
+
+Assign each original vertex of $T$ to one containing block $S_i$ as its \emph{designated points}. For a fixed integer $d \ge 4$, allow closed balls inside each $S_i$ of radii $j/d$ ($1 \le j \le d - 2$), keeping one representative per distinct covered subset of designated points at the same block and tier $j$. Let $\mathrm{LP}(B, d)$ be the linear program seeking nonnegative fractional weights on candidate balls covering every designated point to weight at least $1$, with global weight cap
+\[
+  b_d = \left(1 - \frac{1}{d}\right)\frac{k}{d}
+\]
+on each tier $j \in \{1, \dots, d - 2\}$.
+
+\begin{lemma}[Eventual LP infeasibility]\label{lem:lp-infeasible}
+For fixed $B \ge 10^{18}$ and $d \ge 4$, $\mathrm{LP}(B, d)$ is infeasible for all sufficiently large $k$ along the counterexample sequence. Hence there exists $d = d(k) \to \infty$ growing sufficiently slowly such that $\mathrm{LP}(B, d)$ is eventually infeasible.
+\end{lemma}
+
+\begin{proof}
+Suppose $\mathrm{LP}(B, d)$ is feasible, restricting to $z^{(i)}$ on $S_i$. By \cref{lem:integrality}, draw independent random integer covers $Z^{(i)}$ of the designated points of each $S_i$ with $\E[Z^{(i)}] \le z^{(i)}$ coordinatewise.
+
+We may enforce that every realization of $Z^{(i)}$ uses at most $C_0 = \lceil 8Bd \rceil + 2$ balls in total: whenever a realization exceeds $C_0$ balls, keep any $C_0$ of them (so no tier count increases), retain their radii ($\ge 1/d$), and place their centers at spacing $1/d$ along an Euler tour of the doubled edges of $S_i$ (length $2L_i \le 8B$, needing at most $\lceil 8Bd \rceil + 1 < C_0$ centers), covering all of $S_i$; replace by equivalent candidate representatives.
+
+Let $N_{i, j}$ be the number of tier-$j$ balls in $S_i$ and $N_j = \sum_{i=1}^p N_{i, j}$. By independence and $0 \le N_{i, j} \le C_0$,
+\[
+  \E[N_j] \le b_d = \frac{k}{d} - \frac{k}{d^2}, \qquad
+  \Var(N_j) \le p C_0^2 \le \frac{k C_0^2}{B}.
+\]
+By Chebyshev's inequality and a union bound over $1 \le j \le d - 2$, for fixed $B, d$ and large $k$ there exists a deterministic integer cover using at most $k/d - 2$ balls per tier $j$.
+
+Assign each ball of tier $j$ (unscaled radius $jk/d$) a distinct integer radius in
+\[
+  I_j = \left[\frac{(j + 1)k}{d},\, \frac{(j + 2)k}{d}\right) \cap \Z,
+  \qquad 1 \le j \le d - 2.
+\]
+The intervals $I_j$ are pairwise disjoint subsets of $\{0, 1, \dots, k - 1\}$, each containing at least $\lfloor k/d \rfloor > k/d - 2$ integers. The radius increase of at least $k/d \ge 1$ (for $k \ge d$) suffices to shift every center to its nearest original vertex (displacement $\le 1/2$), yielding an integer cover of $T$ with radii in $\{0, \dots, k - 1\}$ used at most once, a contradiction.
+
+Thus for every fixed $d \ge 4$ there exists $k_0(B, d)$ making $\mathrm{LP}(B, d)$ infeasible for $k \ge k_0(B, d)$, so choosing $d = d(k) \to \infty$ slowly enough ensures eventual infeasibility.
+\end{proof}
+
+\begin{proposition}[Common dual profile and good blocks]\label{prop:dual-profile}
+With $d = d(k) \to \infty$ from \cref{lem:lp-infeasible}, there exist nonnegative atomic measures $\mu_i$ supported on the designated points of each $S_i$ such that, with $M(s) = \max_{i,\, x \in S_i} \mu_i(B_{S_i}(x, s))$ and $R = 1 - 2/d$:
+\begin{enumerate}
+  \item Normalization and total mass:
+  \begin{equation}\label{eq:dual-norm}
+    \frac{1}{d} \sum_{j=1}^{d-2} M\!\left(\frac{j}{d}\right) = 1, \qquad
+    \sum_{i=1}^p \mu_i(S_i) > \left(1 - \frac{1}{d}\right)k, \qquad
+    \int_0^R M(s)\,ds \le 1.
+  \end{equation}
+  \item Subtree bound: for every closed connected subtree $V \subseteq S_i$ of length $|V| \ge 2R$,
+  \begin{equation}\label{eq:subtree-bound}
+    \mu_i(V) \le \frac{|V|}{R^2}.
+  \end{equation}
+  \item Defects and good blocks: $\Delta_i := L_i/R^2 - \mu_i(S_i) \ge 0$ and $\sum_{i=1}^p \Delta_i = O(k/d)$. Calling $S_i$ \emph{good} if $\Delta_i \le d^{-1/2}$ and \emph{bad} otherwise, the total length of all bad blocks is $o(k)$ for fixed $B$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $V_{\mathrm{des}} = \bigsqcup_i V_i$ be all designated points. The compact convex set $K \subset \R^{V_{\mathrm{des}}}$ of coverage vectors generated by quota-respecting nonnegative fractional assignments is disjoint from the closed convex set $Q = \{y \in \R^{V_{\mathrm{des}}} : y \ge \one\}$. Finite-dimensional hyperplane separation gives $\mu \in \R^{V_{\mathrm{des}}}$ with $\max_{y \in K}\langle \mu, y \rangle < \inf_{w \in Q}\langle \mu, w \rangle$. Since $Q$ is unbounded in every positive coordinate direction, $\mu \ge 0$ and $\inf_{w \in Q}\langle \mu, w \rangle = \sum_i \mu_i(S_i)$. Maximizing $\langle \mu, y \rangle$ over $K$ puts all quota $b_d$ of each tier $j$ on a heaviest ball, giving $\sum_i \mu_i(S_i) > b_d \sum_{j=1}^{d-2} M(j/d)$. Normalizing so that $d^{-1}\sum_{j=1}^{d-2} M(j/d) = 1$ gives the first two inequalities of~\eqref{eq:dual-norm}, and monotonicity of $M$ yields $\int_0^R M \le 1$.
+
+For any closed connected subtree $V \subseteq S_i$ with $|V| \ge 2R$, \cref{lem:mass-estimate} and $B_V(x, s) \subseteq B_{S_i}(x, s)$ yield~\eqref{eq:subtree-bound}. In particular $\Delta_i \ge 0$, and $\sum_i \Delta_i < k/(1 - 2/d)^2 - (1 - 1/d)k = O(k/d)$. Thus there are $O(k/d^{1/2})$ bad blocks, with combined length at most $4B \cdot O(k/d^{1/2}) = o(k)$.
+\end{proof}
+
+% ==================== Section 4 ====================
+\section{A diameter bound for good blocks}\label{sec:diameter}
+
+Keep $B \ge 10^{18}$ fixed throughout this section.
+
+\begin{lemma}[Leaf bound after pruning]\label{lem:pruning}
+Fix $0 < \epsilon < 1/10$. In a good block $S_i$, choose a root and retain only the root and points of downward height at least $\epsilon$, obtaining a closed connected subtree $K$. Eventually (at a position along the sequence possibly depending on $\epsilon$),
+\[
+  L_i - |K| \le 12B\epsilon + o(1),
+\]
+and $K$ has at most $20B$ leaves (independent of $\epsilon$).
+\end{lemma}
+
+\begin{proof}
+If $|K| < 2$, enlarge $K$ continuously in $S_i$ to a closed connected subtree $K'$ of length $2$; else put $K' = K$. Every point of $S_i$ is at distance at most $\epsilon$ from $K'$. Projecting $\mu_i$ onto $K'$ yields $\tilde{\mu}_i$ satisfying $\tilde{\mu}_i(B_{K'}(x, s)) \le M(s + \epsilon)$. Applying \cref{lem:mass-estimate} to $K'$ at radius $R - \epsilon \in (0, 1)$ gives
+\[
+  \mu_i(S_i) = \tilde{\mu}_i(K')
+  \le \frac{|K'|}{(R - \epsilon)^2} \int_0^{R - \epsilon} M(s + \epsilon)\,ds
+  \le \frac{|K'|}{(R - \epsilon)^2},
+\]
+so $|K'| \ge (R - \epsilon)^2 \mu_i(S_i)$. For a good block, $\mu_i(S_i) \ge B - o(1)$, so eventually $|K'| > 2$ and hence $K' = K$, giving
+\[
+  L_i - |K| \le \frac{2\epsilon}{R} L_i + \Delta_i \le 12B\epsilon + o(1)
+\]
+(using $L_i \le 4B$, $R \to 1$, $\Delta_i = o(1)$). Each non-root leaf of $K$ has a disjoint cut-off branch of length $\ge \epsilon$ in $S_i \setminus K$, so $K$ has at most $(L_i - |K|)/\epsilon \le 12B + o(1)/\epsilon$ non-root leaves, hence eventually at most $12B + 2 \le 20B$ leaves total.
+\end{proof}
+
+\begin{lemma}[Large diameter forces a linear limit]\label{lem:linear-limit}
+If along a subsequence there exist good blocks of diameter $D \ge 6$, then $M(s) \to 2s$ along that subsequence, uniformly on every compact subinterval of $(0, 1)$.
+\end{lemma}
+
+\begin{proof}
+Parameterize a diameter of such a good block $S_i$ by $[0, D]$ and root at $0$ in \cref{lem:pruning}. For any open subinterval $(a, b) \subseteq [2, D - 2]$, let $V_L = \operatorname{proj}^{-1}([0, a])$, $V_R = \operatorname{proj}^{-1}([b, D])$, and $V_M = \operatorname{proj}^{-1}((a, b))$. Both $V_L$ and $V_R$ have length $\ge 2 \ge 2R$; subtracting~\eqref{eq:subtree-bound} for $V_L$ and $V_R$ from $\mu_i(S_i) = L_i/R^2 - \Delta_i$ gives $\mu_i(V_M) \ge b - a - \Delta_i$.
+
+For $0 < \epsilon < s < 1$ ($\epsilon < 1/10$), take $(a_0, b_0) = (D/2 - (s - \epsilon),\, D/2 + (s - \epsilon)) \subseteq [2, D - 2]$. Removing all attachment points in $(a_0, b_0)$ carrying side branches of depth $> \epsilon$ (each creates a distinct non-root leaf of $K$, so eventually at most $20B$ points by \cref{lem:pruning}) splits $(a_0, b_0)$ into at most $20B + 1$ open subintervals $(a_r, b_r)$. All points projecting into $\bigcup_r (a_r, b_r)$ lie in $B_{S_i}(D/2, s)$, so
+\[
+  M(s) \ge \sum_r (b_r - a_r - \Delta_i) \ge 2(s - \epsilon) - (20B + 1)\Delta_i.
+\]
+Taking $\liminf$ along the subsequence ($\Delta_i \to 0$) and letting $\epsilon \downarrow 0$ gives $\liminf M(s) \ge 2s$ on $(0, 1)$.
+
+If $M(s_0) \ge 2s_0 + \gamma$ ($\gamma > 0$) along a further subsequence at some $s_0 \in (0, 1)$, monotonicity preserves an excess $\gamma/2$ on $[s_0, s_1]$ for $s_1 \in (s_0, 1)$ with $2(s_1 - s_0) < \gamma/2$, and Fatou's lemma applied to $M\one_{[0, R]}$ contradicts $\int_0^R M \le 1$. Thus $M(s) \to 2s$ pointwise on $(0, 1)$, and monotonicity plus continuity of $2s$ gives uniform convergence on every compact subinterval via finite-grid sandwiching.
+\end{proof}
+
+\begin{lemma}[Exclusion of fixed-arm tripods]\label{lem:no-tripod}
+Along the subsequence of \cref{lem:linear-limit}, for any fixed $a > 0$, no good block eventually contains a tripod whose three arms all have length at least $a$.
+\end{lemma}
+
+\begin{proof}
+Assume $0 < a < 1/4$, and suppose $S_i$ contains a tripod centered at $v$ with arms of length $\ge a$. Root $S_i$ at $v$, fix $0 < \epsilon < \min\bigl(a/4,\, 1/10,\, a/(8(100B+1))\bigr)$, and prune to $K$ via \cref{lem:pruning}; each arm retains length at least $a - \epsilon > a/2$ in $K$.
+
+Cover the three initial half-arms of length $a/2$ (total length $3a/2$) by $B(v, a/2)$. Cutting $K$ at $v$ and the three cut points, suppressing degree-$2$ vertices (at most $40B$ topological edges), and subdividing pieces of length $> 1$ into segments of length $\le 1$ partitions the remainder into at most $40B + 4 + 4B < 100B$ segments of lengths $\ell_r \in (0, 1]$ summing to $|K| - 3a/2$. Cover each segment by a ball of radius $\ell_r/2$, and enlarge all ($\le 100B + 1$) radii by $\epsilon$. All radii lie in $[\epsilon, 0.6] \subset (0, 1)$ and the enlarged balls cover $S_i$. By \cref{lem:linear-limit},
+\[
+  \mu_i(S_i) \le |K| - \frac{a}{2} + 2(100B + 1)\epsilon + o(1) \le L_i - \frac{a}{4} + o(1),
+\]
+contradicting $\mu_i(S_i) \ge L_i - o(1)$.
+\end{proof}
+
+\begin{proposition}[Diameter bound for good blocks]\label{prop:good-diameter}
+For any fixed $B \ge 10^{18}$, every good block eventually has diameter strictly less than $6$.
+\end{proposition}
+
+\begin{proof}
+Suppose good blocks of diameter $\ge 6$ persist along a subsequence. Applying \cref{lem:no-tripod} with $a = 1/(4 \cdot 10^9)$ from \cref{prop:separated}, every good block eventually contains at most $2$ points of $Z$, contributing at most $2k/B$ points. Each bad block (Euler tour length $\le 8B$) contains at most $O(B \cdot 10^9)$ points of $Z$; since bad blocks have total length $o(k)$ ($o(k)/B$ blocks), they contribute $o(k)$ points. Thus $|Z| \le 2k/B + o(k)$, contradicting $|Z| > k/10^{16}$ because $B \ge 10^{18}$.
+\end{proof}
+
+% ==================== Section 5 ====================
+\section{Short-tree estimates for good blocks}\label{sec:short-tree}
+
+\begin{lemma}[Short-tree mass estimate]\label{lem:short-tree}
+Fix $a, \delta \in (0, 1)$, and suppose $M(a) \le 1 - \delta$ along a subsequence. Choose $t$ with
+\[
+  0 < t \le \min\bigl(10^{-4},\; a/100,\; \delta/100\bigr),
+\]
+and assume $1 - R \le t/10$ eventually. Let $T_0$ be a rooted closed connected subtree of length $\ell = |T_0| \le 2$ inside any block $S_i$, and let $A \subseteq T_0$ be positive-mass atoms at distance at least $u = 1 - 2t$ from the root of $T_0$, with total mass $w = \mu_i(A)$. Then $w \le \ell$.
+\end{lemma}
+
+\begin{proof}
+Assume $A \ne \varnothing$, so $\ell \ge u = 1 - 2t$. Let $C_A \subseteq T_0$ be the minimal connected hull of $A$ of length $x = |C_A|$, let $b$ be the distance from the root to $C_A$, and let $p \in C_A$ be the closest point of $C_A$ to the root. Paths from the root to $A$ share the initial length $b$ to $p$. If $p \in A$, then $b \ge u$, giving $b \ge 2u - \ell$ and $x \le \ell - b \le 2(\ell - u)$. If $p \notin A$, at least two branches of $C_A$ leave $p$ toward $A$ of length $\ge u - b$, so $x \ge 2(u - b)$; with $b + x \le \ell$, we again obtain
+\begin{equation}\label{eq:hull-bounds}
+  b \ge 2u - \ell, \qquad x \le \ell - b \le 2(\ell - u).
+\end{equation}
+
+Whenever $0 \le x \le 2R$, we have the \emph{short-tree mass bound}
+\begin{equation}\label{eq:short-mass-bound}
+  1 \ge w\left(R - \frac{x}{4}\right).
+\end{equation}
+For $x = 0$, $A$ is a single point, so $1 \ge \int_0^R M \ge Rw$. For $0 < x \le 2R$, \cref{lem:mass-estimate} applied to $C_A$ at radius $x/2$ yields $\int_0^{x/2} M \ge wx/4$, while one ball of radius $x/2$ covers $C_A$, giving $M(s) \ge w$ on $[x/2, R]$; summing against $\int_0^R M \le 1$ gives~\eqref{eq:short-mass-bound}.
+
+We verify $w \le \ell$ across three cases:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $\ell \le 1 + 20t$, then $x/2 \le \ell - u \le 22t < a$, so $w \le M(a) \le 1 - \delta \le u \le \ell$.
+  \item If $1 + 20t \le \ell \le 2 - 20t$, then $x/2 \le \ell - 1 + 2t < R$, and using $(\ell - 1)(2 - \ell) \ge 20t(1 - 20t)$ and $t \le 10^{-4}$,
+  \[
+    \ell\left(R - \frac{x}{4}\right)
+    \ge 1 + \frac{(\ell - 1)(2 - \ell)}{2} - \ell(t + 1 - R)
+    \ge 1 + 10t(1 - 20t) - 2.2t \ge 1,
+  \]
+  so~\eqref{eq:short-mass-bound} yields $w \le \ell$.
+  \item If $2 - 20t \le \ell \le 2$:
+  \begin{itemize}
+    \item If $b \ge 40t$, then $x \le \ell - b \le 2 - 40t < 2R$, and~\eqref{eq:short-mass-bound} gives $w \le (1/2 + 9.9t)^{-1} \le 2 - 20t \le \ell$.
+    \item If $b < 40t$, then $p \notin A$ and $C_A$ has exactly two branches from $p$ toward $A$ (three would require length $\ge b + 3(u - b) > 2$). Each branch has length at most $1 + 2t$ with atoms at distance $\ge u - b$ from $p$; reapplying~\eqref{eq:hull-bounds} shows each branch's atoms fit in a ball of radius $4t + b < 44t < a$, so $w \le 2(1 - \delta) \le \ell$.
+  \end{itemize}
+\end{enumerate}
+Thus $w \le \ell$ in all cases.
+\end{proof}
+
+\begin{proposition}[Concentration lower bound at small radii]\label{prop:short-tree-conc}
+For any fixed $a, \delta \in (0, 1)$, if $B \ge 10^{18}$ is chosen sufficiently large in advance, then $M(a) > 1 - \delta$ holds eventually.
+\end{proposition}
+
+\begin{proof}
+Choose $t$ as in \cref{lem:short-tree}, set $Q = \lceil 12/t^2 \rceil + 2$, and fix $B > 10^{18}$ satisfying $B > (3/t)Q^{\lceil 12/t \rceil + 1}$. Assume for contradiction that $M(a) \le 1 - \delta$ along a subsequence. Since bad blocks have total length $o(k)$, a good block $S_i$ exists eventually, with $\diam(S_i) < 6$ (\cref{prop:good-diameter}) and $1 - R \le t/10$.
+
+For any $v \in S_i$, atoms within distance $1 - t$ of $v$ have mass at most $M(1 - t) \le 1/(R - 1 + t) \le 2/t$. Excising $B_{S_i}(v, t)$ and closing each remaining component at its cut point gives rooted subtrees $T_\alpha$ whose uncounted atoms lie at distance $\ge 1 - 2t$ from the root. Applying \cref{lem:short-tree} to components of length $\le 2$ and~\eqref{eq:subtree-bound} to those of length $> 2$ gives
+\[
+  \frac{L_i}{R^2} - \Delta_i \le \frac{2}{t} + \frac{L_i - |B_{S_i}(v, t)|}{R^2},
+\]
+whence $|B_{S_i}(v, t)| \le 3/t$ eventually for every $v \in S_i$.
+
+An Euler tour of length $\le 6/t$ covers any $B_{S_i}(c, t)$ with at most $Q$ balls of radius $t/2$. Starting from one ball $B_{S_i}(v_0, t/2)$ and iteratively expanding radius-$t/2$ balls to radius $t$ and subdividing each into at most $Q$ radius-$t/2$ balls pushes coverage outward by $t/2$ per step. Since $\diam(S_i) < 6$, $S_i$ is covered by at most $Q^{\lceil 12/t \rceil}$ balls of radius $t$, giving $L_i \le (3/t)Q^{\lceil 12/t \rceil} < B$, contradicting $L_i \ge B$.
+\end{proof}
+
+% ==================== Section 6 ====================
+\section{Extracting nearly equal terminal paths and proof of \texorpdfstring{\cref{prop:structure}}{Proposition 1.4}}\label{sec:extract}
+
+\begin{lemma}[Extracting well-separated original vertices]\label{lem:large-separation}
+For any fixed $0 < \eta < 1/10$ and $s = 1 - \eta$, the rescaled tree $T$ eventually contains at least $(1 - 2\eta)k$ original vertices at pairwise distance strictly greater than $2s$.
+\end{lemma}
+
+\begin{proof}
+Set $a = \delta = \eta^2 / 20$, choose $B$ via \cref{prop:short-tree-conc}, and enlarge $B$ so that $B > 10/\eta$. Eventually $1 \ge (s - a)(1 - \delta) + (R - s)M(s)$ yields $M(s) \le 1 + \eta$.
+
+In each block $S_i$, discard all atoms within distance $s$ of any shared vertex. If there are $p \le k/B$ blocks, $\sum_{i=1}^p |V(S_i)| = n - 1 + p$, so the multiplicities $m_v$ satisfy $\sum_v (m_v - 1) = p - 1$ and $\sum_{m_v \ge 2} m_v \le 2(p - 1)$. Total discarded mass is at most $2k(1 + \eta)/B$.
+
+Root each block $S_i$ arbitrarily and repeatedly select a deepest remaining atom $v$, walk distance $s$ toward the root to $c$ (or take $c$ to be the root if $d(v, \text{root}) < s$), and remove all remaining atoms in $B_{S_i}(c, s)$. Each step removes mass at most $1 + \eta$. Any two selected vertices in the same block lie at distance $> 2s$ because the later vertex cannot be a descendant of the earlier center $c_1$ (by depth order) and thus the path between them passes through $c_1$; selected vertices in distinct blocks lie at distance $> s$ from their respective shared exit/entry vertices, hence also $> 2s$ apart. Since $B > 10/\eta$, the number of selected vertices is eventually at least
+\[
+  \frac{(1 - 1/d)k - 2k(1 + \eta)/B}{1 + \eta} \ge (1 - 2\eta)k.
+\]
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:structure}]
+Fix $0 < \eta < 1/10$ and $s = 1 - \eta$. Let $X \subseteq V(T)$ be the $\ge (1 - 2\eta)k$ vertices from \cref{lem:large-separation} and let $U$ be their minimal connected hull in $T$. The balls $\{B_U(x, s) : x \in X\}$ are pairwise disjoint, each of length $\ge s$. Putting $e_x = |B_U(x, s)| - s \ge 0$, we have $\sum_{x \in X} e_x < k - |X|s < 3\eta k$, so at most $3\sqrt{\eta}\,k$ balls exceed $s + \sqrt{\eta}$. For each remaining $x \in X$, the paths in $U$ from $x$ to all other points of $X$ share an initial segment of length at least $s - \sqrt{\eta}$ (else two diverging paths inside $B_U(x, s)$ would have union of length $> s + \sqrt{\eta}$). Because $U$ is the minimal hull of $X$, these initial segments are pairwise disjoint terminal paths of $U$.
+
+Restoring unit edge lengths and truncating each to $\lfloor (s - \sqrt{\eta})k \rfloor$ edges yields $\ge (1 - 2\eta - 3\sqrt{\eta})k$ disjoint terminal paths of length $\lfloor (1 - \eta - \sqrt{\eta})k \rfloor$. Taking tails along $\eta_j = 1/(10j) \downarrow 0$ and selecting diagonally (different precisions may employ different block decompositions and dual measures) proves \cref{prop:structure}.
+\end{proof}
+
+
+% ==================== Section 7 ====================
+\section{Private arms, the virtual core, and auxiliary tasks}\label{sec:arms}
+
+We now prove \cref{prop:assignment} across \cref{sec:arms,sec:radii-mechanics,sec:finish,sec:aux-counting,sec:pairing-clustering,sec:merging,sec:spare,sec:zero-spare}. Throughout this part, all edges have unit length and $|C|$ denotes the vertex count of a discrete tree or subset $C$. Symbols such as $B, R, d, p, W, S, a, \delta$ are redefined for this part independently of \cref{sec:separated,sec:block-duality,sec:diameter,sec:short-tree,sec:extract}.
+
+Let $T$ be a tree of order $|V(T)| \le k^2$ ($k \to \infty$) with designated connected subtree $U \subseteq T$ as in \cref{prop:assignment}. If $U$ has more than $k$ designated terminal paths, keep at most $k$. Choose $\epsilon = \epsilon(k) \downarrow 0$ slowly enough that truncating each designated path inward from its outer leaf to length $k - \lceil \epsilon k \rceil$ edges gives at least $k - \epsilon k$ paths, with $O(\epsilon k^2)$ vertices outside them, while $\epsilon k \to \infty$. Assign all branches of $T \setminus U$ attached via side edges to each truncated path to that path (disjoint across paths), and discard any path whose assigned branches outside $U$ exceed $\sqrt{\epsilon}\,k$ vertices in total; at most $O(\sqrt{\epsilon}\,k)$ paths are discarded (all discarded vertices remain in $T$).
+
+\begin{lemma}[Private arms and the virtual core]\label{lem:private-arms}
+Set $t = \lceil \epsilon^{1/4} k \rceil$ (so $t \to \infty$, $t = o(k)$, and $\sqrt{\epsilon}\,k = o(t)$). On each retained truncated path there is a unique attachment vertex $a_i$ whose outward edge together with all its descendants (excluding $a_i$) forms an \emph{arm} of exact height $k - t$ from $a_i$ and order $k - t + e_i$ with $0 \le e_i \le \sqrt{\epsilon}\,k = o(t)$. Let $m = k - q$ be the number of arms; then $0 \le q = O(\sqrt{\epsilon}\,k) = o(t)$.
+
+Deleting all $m$ arms from $T$ yields a connected subtree $C$ (the \emph{real core}). Attaching an independent path of length $e_i$ ($e_i$ new vertices) to each $a_i$ produces the \emph{virtual core} $C^+$; call the outer endpoint $v_i$ a \emph{virtual marker} and $a_i$ a \emph{real marker}. Then:
+\begin{enumerate}
+  \item $|C^+| = |C| + \sum_{i=1}^m e_i \le qk + mt = (1 + o(1))tk$;
+  \item the front segment of each retained truncated path remaining in $C$ has length in $[t - \lceil\epsilon k\rceil,\, t + \sqrt{\epsilon}\,k]$ (within the $2t$-neighborhood of $a_i$), and the number of vertices of $C$ outside these $m$ front segments is $o(tk)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Label the vertices of a retained truncated path from its outer leaf inward as $x_0, x_1, \dots, x_{k - \lceil\epsilon k\rceil}$. For $s \ge 1$, let $M_s$ be the height from $x_s$ into the outward subtree beyond edge $x_s x_{s-1}$. Then
+\[
+  M_{s+1} = \max\Bigl(M_s + 1,\; 1 + \max_{v \text{ attached to } x_s} d(x_s, v)\Bigr).
+\]
+Since $M_s \ge d(x_s, x_0) = s$, for all $s \ge \lceil\sqrt{\epsilon}\,k\rceil + 1$ the side branches at $x_s$ have height $\le \sqrt{\epsilon}\,k < s$, so $M_{s+1} = M_s + 1$. Since $M_{s_1} \le s_1 + \sqrt{\epsilon}\,k \ll k - t$ at $s_1 = \lceil\sqrt{\epsilon}\,k\rceil + 1$ and $M_{s_2} \ge k - \lceil\epsilon k\rceil > k - t$ at $s_2 = k - \lceil\epsilon k\rceil$, there is a unique $s^* \in (s_1, s_2)$ with $M_{s^*} = k - t$. Take $a_i = x_{s^*}$.
+
+The arm contains a root path of $k - t$ vertices, and its order equals $s^*$ plus at most $\sqrt{\epsilon}\,k$ side-branch vertices; since $s^* \le M_{s^*} = k - t$, its order is $k - t + e_i$ with $0 \le e_i \le \sqrt{\epsilon}\,k$. Since $s^* < k - \lceil\epsilon k\rceil$, the arms are pairwise disjoint and $C$ is connected. From $|C| + \sum_{i=1}^m (k - t + e_i) = |V(T)| \le k^2$ and $m = k - q$, we obtain $|C^+| \le qk + mt = (1 + o(1))tk$. Finally, $k - t - \sqrt{\epsilon}\,k \le s^* \le k - t$ gives the front-segment length bounds, and arms plus front segments cover at least $m(k - \lceil\epsilon k\rceil)$ vertices, leaving at most $qk + \lceil\epsilon k\rceil k = o(tk)$ vertices of $C$ outside them.
+\end{proof}
+
+Set
+\[
+  D = 1000, \qquad L = \lceil 1000\sqrt{tk} \rceil, \qquad r = k - L,
+\]
+so that $t = o(L)$ and $L = o(k)$.
+
+\begin{lemma}[Auxiliary tasks]\label{lem:aux-tasks}
+Root $C$ at one of the real markers. While any uncovered vertex of $C$ lies at distance $> r$ from all real markers, repeatedly pick a deepest such vertex $y_j$, walk $r$ steps toward the root to reach $x_j$, and mark all vertices of $B_C(x_j, r)$ covered. Call covering $B_C(x_j, r)$ the $j$-th \emph{auxiliary task} $X_j$, and let $p$ be the total number of auxiliary tasks. Then:
+\begin{enumerate}
+  \item $d(y_j, y_l) > 2r$ for all $1 \le j < l \le p$, and the paths $P_j = [x_j, y_j]$ are pairwise vertex-disjoint;
+  \item $p = o(t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since the root is a real marker, $d(y_j, \text{root}) > r$, so $x_j$ exists. For $j < l$, $y_l$ is not a descendant of $x_j$ (else depth order would place $y_l \in B_C(x_j, r)$). Thus the path $y_j \to y_l$ passes through $x_j$, giving $d(y_j, y_l) > 2r$, which also makes $P_j = [x_j, y_j]$ pairwise disjoint. Every $z \in P_j$ within $2t$ of some real marker $a$ satisfies $d(z, y_j) > r - 2t$, so $d(x_j, z) < 2t$; hence each $P_j$ has at least $r - 2t$ vertices outside the $2t$-neighborhood of all real markers. Disjointness gives $p(r - 2t) = o(tk)$, so $p = o(t)$.
+\end{proof}
+
+A \emph{task} is either covering an arm or covering an auxiliary ball $B_C(x_j, r)$. Covering all $m$ arms, all $r$-neighborhoods $B_C(a_i, r)$ of real markers in $C$, and all $p$ auxiliary balls covers $V(T)$. Set the signed integer
+\[
+  d = p - q = o(t).
+\]
+Total tasks equal $m + p = k + d$. Throughout \cref{sec:arms,sec:radii-mechanics,sec:finish,sec:aux-counting,sec:pairing-clustering,sec:merging,sec:spare,sec:zero-spare}, the standalone letter $d$ denotes $p - q$, while $d(u, v)$ denotes distance.
+
+% ==================== Section 8 ====================
+\section{Coordinating large and small radii}\label{sec:radii-mechanics}
+
+Radii are consumed from both ends of $\{0, 1, \dots, k - 1\}$, indexed starting at $1$: the $i$-th \emph{large ball} has radius $k - i$, and the $j$-th \emph{small ball} has radius $j - 1$. Denote the lengths of the consumed large- and small-ball prefixes by $I, J$ (some radii in the small-ball prefix may be left blank). Throughout, $i, j$ index large and small balls, while $u, v$ index arms.
+
+\begin{lemma}[Diameter bound for bottom $B$ layers]\label{lem:bottom-B}
+Suppose all uncovered vertices of arm $u$ lie in its deepest $B$ layers ($B > 0$). Then their diameter is at most $B - 1 + 2e_u$ (valid even if $B > k - t$). Whenever $B + 2e_u \le 2j - 1$, the $j$-th small ball (radius $j - 1$) placed at the tree center of the minimal connected hull of the uncovered vertices covers them all. When $B \le 0$, no small ball is needed.
+\end{lemma}
+
+\begin{proof}
+Fix a longest root path $P_{\max}$ of length $k - t$ from $a_u$ in arm $u$, leaving $e_u$ vertices outside $P_{\max}$. For any two uncovered vertices $x, y$ with depths $d(x) \le d(y)$ ($d(y) - d(x) \le B - 1$) and lowest common ancestor $w$, at least one of $(w, x]$ and $(w, y]$ is disjoint from $P_{\max}$ (including $w = x$), so $d(x) - d(w) \le e_u$ and
+\[
+  d(x, y) = 2\bigl(d(x) - d(w)\bigr) + \bigl(d(y) - d(x)\bigr) \le B - 1 + 2e_u.
+\]
+If $B + 2e_u \le 2j - 1$, the diameter is at most the even integer $2(j - 1)$, so the tree center (an actual vertex) has eccentricity at most $j - 1$.
+\end{proof}
+
+In a group of arms, designate one arm covered completely by a large ball as the \emph{main arm} $u$. All large balls placed on main arms below satisfy $i \le k/4$.
+
+\begin{lemma}[Main-arm placement rule]\label{lem:main-arm}
+Let $1 \le i \le k/4$ and let $z \in C$ be a target core vertex for main arm $u$. Place the center $c$ of the $i$-th large ball (radius $k - i$) as follows:
+\begin{itemize}
+  \item if $i \le t$, move $t - i$ steps from $a_u$ toward $z$, stopping if $z$ is reached;
+  \item if $i > t$, move $i - t$ steps from $a_u$ down a longest root path $P_{\max}$ of arm $u$.
+\end{itemize}
+In both cases, $B(c, k - i)$ completely covers arm $u$.
+\end{lemma}
+
+\begin{proof}
+If $i \le t$, $d(c, a_u) \le t - i$, so every vertex of arm $u$ lies within $(t - i) + (k - t) = k - i$ of $c$. If $i > t$, vertices below $c$ lie within $(k - t) - (i - t) = k - i$ of $c$, while all other vertices of arm $u$ lie within $(i - t) + e_u < k - i$ of $c$ (since $2i \le k/2 < k + t - e_u$).
+\end{proof}
+
+\begin{lemma}[Pairing two arms]\label{lem:pairing}
+Let $1 \le i \le k/4$ and $j \ge 1$. If two distinct virtual markers $v_u, v_v$ satisfy
+\[
+  d(v_u, v_v) \le 2(t + j - i) - 1,
+\]
+then the $i$-th large ball together with the $j$-th small ball covers both arm $u$ and arm $v$.
+\end{lemma}
+
+\begin{proof}
+Assume $e_u \ge e_v$ and place the $i$-th large ball on main arm $u$ toward $a_v$ (\cref{lem:main-arm}). If $i \le t$ and the center reaches $a_v$, both arms are completely covered. Otherwise $d(c, a_v) = d(a_u, a_v) + i - t$, leaving $B_v \le \max\bigl(0,\, 2(i - t) + d(a_u, a_v)\bigr)$ uncovered layers on arm $v$. When $B_v > 0$, using $d(v_u, v_v) = d(a_u, a_v) + e_u + e_v$ and $e_u \ge e_v$ gives $B_v + 2e_v \le 2(i - t) + d(v_u, v_v) \le 2j - 1$, so \cref{lem:bottom-B} applies.
+\end{proof}
+
+\begin{lemma}[Simultaneous multi-arm cluster covering]\label{lem:cluster-cover}
+A set of virtual markers contained in a closed ball of $C^+$ is a \emph{cluster}, and the ball's radius is the \emph{cluster radius}. If a cluster has radius $t + \sigma$ ($\sigma \in \Z$ with $t + \sigma \ge t - o(t)$) and $1 \le i \le k/4$, then the cluster can be covered by the $i$-th large ball together with one small ball of index $j \ge i + \sigma + 1$ for each remaining arm in the cluster.
+\end{lemma}
+
+\begin{proof}
+If the cluster center $z \in C^+$ lies on the virtual chain of some $a_w$, project $z$ back to $a_w \in C$: distances to $v_x$ ($x \ne w$) strictly decrease, while $d(a_w, v_w) = e_w = o(t) \le t + \sigma$. Thus assume $z \in C$, so $d(z, a_x) + e_x \le t + \sigma$ for every marker in the cluster.
+
+Choose $u$ maximizing $e_u$ as the main arm and place the $i$-th large ball toward $z$ via \cref{lem:main-arm}. For any other arm $v$:
+\begin{itemize}
+  \item if the center does not stop early at $z$, then $B_v \le \max\bigl(0,\, 2(i + \sigma) - e_u - e_v\bigr)$, so $B_v > 0$ implies $B_v + 2e_v \le 2(i + \sigma) \le 2(i + \sigma + 1) - 1$;
+  \item if it stops early at $z$, then $B_v \le \max(0,\, i + \sigma - e_v)$, so $B_v > 0$ implies $e_v \le i + \sigma - 1$ and $B_v + 2e_v \le 2(i + \sigma) - 1 < 2(i + \sigma + 1) - 1$.
+\end{itemize}
+\Cref{lem:bottom-B} finishes the proof.
+\end{proof}
+
+\begin{lemma}[Coarse grouping]\label{lem:coarse-group}
+Suppose $J - I \ge 3Dt$, and consider a group of arms whose real markers lie at pairwise distance at most $Dt$. Placing the large ball $i = I + 1 \le k/4$ on main arm $u$ toward $a_u$ itself (\cref{lem:main-arm}) covers all vertices of $C$ within distance $k - 2i$ of $a_u$, and the other arms in the group can be covered by consecutive small balls starting from $j = J + 1 = i + (J - I)$.
+\end{lemma}
+
+\begin{proof}
+Since $d(c, a_u) = \max(0, i - t) \le i$, the ball reaches at least $k - 2i$ in $C$ from $a_u$. Every other arm $v$ has $d(c, a_v) \le \max(0, i - t) + Dt$, leaving $B_v \le \max(0,\, 2i + Dt - t)$. For every $j \ge i + 3Dt$, $B_v + 2e_v \le 2i + Dt - t + o(t) < 2i + 6Dt - 1 \le 2j - 1$, so \cref{lem:bottom-B} applies.
+\end{proof}
+
+Whenever $i = o(L)$ and all involved real markers lie at distance $o(L)$ from the large-ball center $c$, $B(c, k - i)$ automatically covers their radius-$r$ neighborhoods ($r = k - L$) in $C$. All early arm completions below satisfy this condition.
+
+% ==================== Section 9 ====================
+\section{A sufficient condition for completing remaining tasks}\label{sec:finish}
+
+\begin{proposition}[Completion criterion]\label{prop:finish}
+Suppose at most $o(k)$ tasks have been completed, $I = o(L)$, $J = o(k)$, the number of unfinished tasks equals $k - I - J$, and the radius-$r$ neighborhood in $C$ of every already-processed arm is already covered. Assume either:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $J - I \ge 3Dt$; or
+  \item $J - I \ge \sigma + 1$ for some $\sigma \in \Z$ with $|\sigma| = O(t)$, and among the unprocessed arms there exist at least $c_0 k$ pairwise disjoint $32$-point clusters ($c_0 > 0$ constant) of radius $t + \sigma$.
+\end{enumerate}
+Then the remaining unused radii $\{J, J + 1, \dots, k - I - 1\}$ cover all remaining tasks and the entire core $C$, thereby covering $T$.
+\end{proposition}
+
+\begin{proof}
+If (b) holds with $J - I < 3Dt$, repeatedly cover an unused $32$-point cluster by \cref{lem:cluster-cover} ($1$ large and $31$ small balls, raising $J - I$ by $30$). At most $O(t) = o(L)$ steps achieve $J - I \ge 3Dt$ while maintaining $I = o(L)$, $J = o(k)$, the $r$-neighborhood condition, and remaining tasks $= k - I - J$.
+
+Assume now $J - I \ge 3Dt$. Select a maximal subset of unprocessed real markers at pairwise distance $> L/4$ in $C$ (the \emph{net points}) and set them aside. Along an Euler tour of the doubled edges of $C$ (length $< 2|C|$), consecutive net points are separated by at least $L/4$, so
+\[
+  n_{\mathrm{net}} \le 1 + \frac{8|C|}{L} \le 1 + \frac{8(1 + o(1))tk}{1000\sqrt{tk}} < \frac{L}{50000}.
+\]
+Place all other unprocessed real markers by first-visit position on this tour into windows of length $Dt$ (at most $1 + 2|C|/(Dt)$ windows), and partition each window into \emph{full groups} of $8$ plus at most $7$ \emph{singletons}. Total singletons number at most $7(1 + 2|C|/(Dt)) < 0.02k$, yielding $\Omega(k)$ full groups.
+
+We execute four sequential stages:
+\begin{enumerate}
+  \item Process $g_0 = \lceil (n_{\mathrm{net}} + p)/6 \rceil$ full groups via \cref{lem:coarse-group} ($1$ large and $7$ small balls each), raising $J - I$ to at least $3Dt + n_{\mathrm{net}} + p$.
+  \item Assign one large ball to each of the $n_{\mathrm{net}}$ net-point arms and to each remaining auxiliary task (at most $p$). Now $J - I \ge 3Dt$ still holds, and the large-ball index is at most $o(L) + g_0 + n_{\mathrm{net}} + p < L/8$. Each net-point large ball (\cref{lem:coarse-group}) covers all core vertices within $k - 2i \ge k - L/4$; by maximality of the net, every previously unprocessed real marker lies within $L/4$ of some net point, so its entire $r$-neighborhood ($r = k - L$) is covered. Each remaining auxiliary task $X_j$ gets a ball of radius $> k - L/8 > r$ at $x_j$, covering $B_C(x_j, r)$. Thus all of $C$ is covered.
+  \item Process all remaining full groups via \cref{lem:coarse-group} ($1$ large and $7$ small balls each; $J - I$ increases by $6$ per group and stays $\ge 3Dt$).
+  \item Assign one large ball to each of the at most $0.02k$ leftover singletons via \cref{lem:main-arm} (no small balls used).
+\end{enumerate}
+Total large balls used are at most $L/8 + k/8 + 0.02k + o(k) < k/4$. At termination $I + J = k$, no radius is reused, and all arms and $C$ are covered.
+\end{proof}
+
+% ==================== Section 10 ====================
+\section{Auxiliary-task matchings and core neighborhood counting}\label{sec:aux-counting}
+
+Write $R = t - d = (1 + o(1))t$.
+
+\begin{lemma}[Merging thresholds and auxiliary matchings]\label{lem:aux-matching}
+Let $1 \le H \le t$. Two auxiliary tasks $x, x'$ with $d(x, x') \le 2(L - H)$, or an auxiliary task $x$ and an arm $a$ with $d(x, a) \le L + t - 2H$, can be completed together by a single large ball of index at most $H$; in the latter case $B_C(a, r)$ is also covered.
+
+Consider the matching graph consisting only of edges of these two types, with threshold $H_c = 4(|d| + c + 1)$ for $c \ge 0$. Let $\chi$ be the maximum integer $c \ge 0$ for which a matching of size $c$ exists at threshold $H_c$, fix such a matching $\cE$ of size $\chi$, and let $\cF$ be a maximal matching at threshold $H = H_{\chi + 1}$. Then:
+\begin{enumerate}
+  \item $0 \le \chi \le p$, $|\cF| \le \chi$, and $H_{p+1} = o(t)$;
+  \item removing all endpoints of $\cE \cup \cF$ from the counting sets leaves virtual markers $W$ and auxiliary points $S$ with $m - |W| \le 2\chi$ and $f := p - |S| \le 4\chi$;
+  \item $d(x, x') > 2(L - H)$ for distinct $x, x' \in S$, and $d(x, a_w) > L + t - 2H$ for all $x \in S$ and every real marker $a_w$ corresponding to $w \in W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Midpoint placement on $[x, x']$ gives distance $\le L - H$ to both endpoints, covering both balls of radius $r = k - L$ with radius $k - H$. Walking $\min(t - H,\, d(a, x))$ steps from $a$ toward $x$ gives $d(c, a) \le t - H$ and $d(c, x) \le L - H$, covering the arm, $B_C(x, r)$, and $B_C(a, r)$. Every edge uses an auxiliary point, so $\chi \le p$ and $H_{p+1} = o(t) \le t$; maximality of $\chi$ forces $|\cF| \le \chi$; counting endpoints gives $m - |W| \le 2\chi$ and $f \le 4\chi$; maximality of $\cF$ at threshold $H$ gives the distance lower bounds.
+\end{proof}
+
+All temporarily removed tasks still must be covered during actual scheduling.
+
+\begin{proposition}[Core neighborhood upper bound]\label{prop:core-counting}
+Let $u = \max(1, |d|, \chi)$. For any integer $0 \le \delta \le t/100$, put
+\[
+  B = R + \delta, \qquad A = L - 2H - \delta - |d|,
+\]
+and let $N_B(W) = \{z \in V(C^+) : d(z, W) \le B\}$. Then
+\begin{equation}\label{eq:NB-exact}
+  |N_B(W)| \le |C^+| - p(r + A + 1) + f(2A + B) + A.
+\end{equation}
+Consequently, for any integer $a \ge 0$ with $\delta = O(a + u)$,
+\begin{equation}\label{eq:NB-asymp}
+  |N_B(W)| \le mt - dk + O\bigl(p(u + \delta) + \chi L + L\bigr) \le |W|R + o\bigl((a + u)k\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Note that $A > 0$, $A \le L - H$, and $A + B = L + t - 2H - (|d| + d) \le L + t - 2H$. Write $P_x = [x, y_x]$ ($|P_x| = r + 1$). If $|S| = 0$ ($f = p$), then $d(w, z) > d(x, z)$ for every $z \in P_x$ and real marker $w$ of $W$ (since $d(w, y_x) > r$), so discarding the first $B$ vertices of each $P_x$ yields $p(r + 1 - B) \ge p(r + A + 1) - p(2A + B) - A$ vertices outside $N_B(W)$, proving~\eqref{eq:NB-exact}.
+
+Assume $|S| = p - f \ge 1$. Extend each $x \in S$ upward toward the root by $A$ steps (excluding $x$) to form $E_x$; at most one $x \in S$ lies within $< A$ of the root (else $d(x, x') < 2A \le 2(L - H)$), leaving at least $p - f - 1$ retained extensions $E_x$ ($x \in S'$):
+\begin{enumerate}
+  \item Retained $E_x$ ($x \in S'$) are pairwise disjoint (else $d(x, x') \le 2A \le 2(L - H)$) and disjoint from $N_B(W)$ (since $d(w, z) \ge d(w, x) - A > B$).
+  \item For $z \in P_x$ and real marker $w$ of $W$: if $x \in S$, $2d(w, z) \ge d(w, x) + d(w, y_x) - r > L + t - 2H \ge 2B$, so $P_x \cap N_B(W) = \varnothing$; if $x \notin S$, $d(w, z) > d(x, z)$, so discarding the first $B$ vertices of $P_x$ suffices.
+  \item If a retained $E_x$ meets $P_{x'}$ ($x' \ne x$) at $z$ with $l = d(x', z)$, then \cref{lem:aux-tasks} gives $2r < d(y_x, y_{x'}) \le 2r + d(x, z) - l$, so $l < d(x, z) \le A$. Thus $x' \notin S$ (else $d(x, x') < 2A$), and discarding the first $A$ vertices of $P_{x'}$ removes all overlaps.
+\end{enumerate}
+Discarding the first $\max(A, B) \le A + B$ vertices from each of the $f$ exceptional paths $P_{x'}$ ($x' \notin S$) leaves at least $p(r + 1) + (p - f - 1)A - f(A + B) = p(r + A + 1) - f(2A + B) - A$ pairwise disjoint vertices in $C^+ \setminus N_B(W)$, proving~\eqref{eq:NB-exact}.
+
+Substituting $|C^+| \le qk + mt$, $r + A + 1 = k - 2H - \delta - |d| + 1$, $p - q = d$, $H = O(u)$, $|d| \le u$, and $f \le 4\chi$ gives the first inequality of~\eqref{eq:NB-asymp}; applying $mt - dk = mR - qd$, $m \le |W| + 2\chi$, $p, q, t, L = o(k)$, $\delta = O(a + u)$, and $u \ge 1$ yields the second.
+\end{proof}
+
+% ==================== Section 11 ====================
+\section{Pairing and clustering of virtual markers}\label{sec:pairing-clustering}
+
+Suppose \cref{prop:assignment} fails, and pass to a counterexample subsequence (further subsequences may be extracted below). Let $\nu$ be the maximum number of disjoint pairs in $W$ at virtual distance at most $2R - 1$. Passing to a subsequence, either $\nu \ge ck$ for a fixed constant $c > 0$, or $\nu = o(k)$.
+
+\begin{proposition}[Many-pairs regime]\label{prop:many-pairs}
+If $\nu \ge ck$ for a fixed constant $c > 0$, then a valid cover exists eventually, a contradiction.
+\end{proposition}
+
+\begin{proof}
+Write $d_+ = \max(d, 0)$ and $d_- = \max(-d, 0)$. If $d > 0$, use the first $d$ large balls ($i = 1, \dots, d$) to completely cover $d$ pairs at the midpoints of their real markers (real distance $\le 2R - 1 < 2(t - i)$). If $d \le 0$, leave the smallest $-d$ small balls blank. Now remaining tasks equal $k - I - J$, $J - I = -d$, and each of the $\nu - d_+ = (c - o(1))k$ remaining pairs can be covered by \cref{lem:pairing} (one large and one small ball, preserving $J - I = -d$).
+
+Fix $P > 100/c$ and bucket each remaining pair's main-arm attachment vertex ($e_u \ge e_v$) into windows of length $Pt$ along an Euler tour of $C$ (at most $1 + 2|C|/(Pt) < ck/10$ windows). Pairing pairs inside windows yields $\Omega(k)$ groups of two pairs. Take $g = \lceil (3Dt + d)/2 \rceil = O(t)$ groups and reserve their second pairs.
+
+Cover the first pairs of these $g$ groups by \cref{lem:pairing}, then continue with non-reserved pairs until $N = \lceil 10(P + D + 10)t \rceil$ one-large-one-small steps have been executed (all usages $O(t) = o(k)$, $J - I = -d$ unchanged). Each reserved second pair's real markers lie within $(P + 3)t$ of its first pair's main marker; that first pair's large ball has index $i \le d_+ + g$ and center offset at most $t + d_+ + g$, covering the reserved markers' $r$-neighborhoods and leaving at most
+\[
+  B \le (P + 3)t + 2(d_+ + g) = (P + 3D + 3 + o(1))t
+\]
+uncovered layers on each of the $2g$ reserved arms. Small balls starting at index $j \ge N + 1$ satisfy $B + 2e < 20(P + D + 10)t \le 2j - 1$ and cover all $2g$ arms by \cref{lem:bottom-B}. Now $J - I = 2g - d \ge 3Dt$, so \cref{prop:finish}(a) completes the cover, a contradiction.
+\end{proof}
+
+Assume henceforth that $\nu = o(k)$.
+
+\begin{proposition}[Existence of many $32$-point clusters]\label{prop:clusters-exist}
+Assume $\nu = o(k)$. Let $a \ge 0$ be the largest integer for which $W$ contains $a$ disjoint pairs at virtual distance at most $2(R - a) - 1$, and retain these $a$ \emph{retained pairs}. Put
+\[
+  \delta = \left\lfloor \frac{a + u}{1000} \right\rfloor, \qquad \sigma = \delta - d.
+\]
+Then $a < R$, $\delta \le t/100$, $R + \delta = t + \sigma$, and $W$ contains $\Omega(k)$ pairwise disjoint $32$-point clusters of radius $R + \delta$ sharing no marker with any retained pair (nor with $\cE \cup \cF$).
+\end{proposition}
+
+\begin{proof}
+Since distinct vertices are at distance $\ge 1$, $a < R = (1 + o(1))t$, and $u = o(t)$ implies $\delta \le t/100$, so \cref{prop:core-counting} applies to $B = R + \delta$.
+
+Take a maximal matching in $W$ at threshold $2(R - a - 1) - 1$; by maximality of $a$, it has at most $a$ pairs. Removing all endpoints of this matching and of the $a$ retained pairs discards at most $4a$ markers and leaves $W_1 \subseteq W$ with pairwise distance $\ge 2(R - a - 1)$. Take a maximal matching in $W_1$ at threshold $2R - 1$ with endpoint set $Z$ ($|Z| \le 2\nu$). Call markers in $W_1 \setminus Z$ \emph{ordinary} with baseline $R_i = R$; assign markers in $Z$ baseline $R_i = R - 2(a + 1)$, discarding any with $R_i \le 0$. Let $U_0$ be the remaining index set.
+
+For distinct $i, j \in U_0$, $d(v_i, v_j) \ge R_i + R_j$, and even discarded $v_j \in Z$ satisfy $0 \ge R - 2(a + 1)$, so
+\[
+  \sum_{i \in U_0} R_i \ge |W|R - 4aR - 4\nu(a + 1).
+\]
+Each ball $B(v_i, R_i - 1)$ ($i \in U_0$) has at least $R_i$ vertices, lies in $N_B(W)$, and distinct balls have distance at least $2$ (no edges between them). By~\eqref{eq:NB-asymp},
+\[
+  0 \le E := |N_B(W)| - \sum_{i \in U_0} R_i
+  \le 4aR + 4\nu(a + 1) + o\bigl((a + u)k\bigr)
+  = o\bigl((a + u)k\bigr).
+\]
+
+Take a maximal family of pairwise disjoint $32$-point clusters of radius $R + \delta$ among the ordinary points, and root $C^+$ at one ordinary point $v_{\mathrm{root}}$. For each non-root $v_i$ ($i \in U_0$), let its \emph{baseline} $A_i \subseteq B(v_i, R_i - 1)$ be the first $R_i$ vertices along the path toward $v_{\mathrm{root}}$; for $v_{\mathrm{root}}$, let $A_{\mathrm{root}}$ be the first $R$ vertices toward some other ordinary point. Writing $c_i = |B(v_i, R_i - 1) \setminus A_i|$, we have $\sum_{i \in U_0} c_i \le E$ and $|N_B(W) \setminus \bigcup_{i \in U_0} A_i| = E$.
+
+For each unclustered non-root ordinary point $v_x$, since $d(v_x, v_{\mathrm{root}}) \ge 2R > R + \delta$, let its \emph{extension segment} $S_x \subseteq N_B(W)$ be the $\delta + 1$ vertices at steps $R, \dots, R + \delta$ toward $v_{\mathrm{root}}$. By cluster maximality, each vertex of $C^+$ appears in at most $31$ extension segments. Partition all incidences $\sum_x |S_x|$ into three types:
+\begin{enumerate}
+  \item \textit{Outside all baselines:} at most $31E$ incidences.
+  \item \textit{First entries into baselines:} the initial vertex $p_0$ of $S_x$ (at distance $R$ from $v_x$) lies in no baseline $A_j$ (else $d(v_x, v_j) \le R + R_j - 1$), and distinct baselines are nonadjacent. Thus each first entry into a baseline is immediately preceded by a vertex outside all baselines, contributing at most $31E$ incidences.
+  \item \textit{Continuations inside baselines:} $A_{\mathrm{root}}$ contributes at most $31R$. If $S_x$ first enters a non-root baseline $A_j$ at $z$, then $z$ is the first meeting point of the entire path $v_x \to v_{\mathrm{root}}$ with $A_j$. Setting $l = R_j - 1 - d(v_j, z)$, walking $1, \dots, l$ steps backward along $z \to v_x$ (valid since $d(v_x, z) \ge R \ge R_j > l$) stays inside $B(v_j, R_j - 1) \setminus A_j$, whence $l \le c_j$. Hence every continuation inside $A_j$ lies in the last $c_j$ vertices of $A_j$, contributing at most $31\sum c_j \le 31E$ in total.
+\end{enumerate}
+Therefore the number of unclustered non-root ordinary points is at most $31(3E + R)/(\delta + 1) = o(k)$. Since there are $k - o(k)$ ordinary points, $\Omega(k)$ disjoint $32$-point clusters exist.
+\end{proof}
+
+% ==================== Section 12 ====================
+\section{Merging close pairs and auxiliary tasks}\label{sec:merging}
+
+Throughout \cref{sec:merging,sec:spare,sec:zero-spare}, we work in the regime $\nu = o(k)$ with the $a$ retained pairs and $\Omega(k)$ disjoint $32$-point clusters of radius $R + \delta = t + \sigma$ from \cref{prop:clusters-exist}. Every startup below uses only $O(t) = o(L)$ large-ball indices and $O(t) = o(k)$ clusters, with all involved real markers within $O(t) = o(L)$ of their large-ball centers (at most $t$ for auxiliary merges), so the core-neighborhood and cluster hypotheses of \cref{prop:finish} hold automatically.
+
+\begin{lemma}[Case A: $a \ge 8u$]\label{lem:case-A}
+If $a \ge 8u$, then a valid cover exists, a contradiction.
+\end{lemma}
+
+\begin{proof}
+Put $d_+ = \max(d, 0)$, $d_- = \max(-d, 0)$ (so $a \ge 8u \ge 8|d| \ge d_+$). If $d > 0$, use the first $d$ large balls ($i = 1, \dots, d$) to cover $d$ retained pairs completely at their real-marker midpoints (distance $\le 2(R - a) - 1 < 2(t - i)$); if $d \le 0$, leave the smallest $-d$ small balls blank. This gives $I = d_+$, $J = d_-$, $J - I = -d$, and remaining tasks $= k - I - J$.
+
+Let $b = \lfloor a/4 \rfloor \ge 2u \ge 2$. Take $b$ clusters and use large balls $d_+ + 1, \dots, d_+ + b$ to cover their main arms (\cref{lem:cluster-cover}), deferring their $31b$ remaining arms. Next cover the remaining $a - d_+$ retained pairs via \cref{lem:pairing} (one large and one small ball each; $J - I = -d - b$ stays fixed, and the threshold $2(R - b) - 1 \ge 2(R - a) - 1$ holds). Now $I = a + b$ and $J = a - d$.
+
+Each of the $b$ clusters used a large ball of index $\le d_+ + b$, and the next small ball has index $a - d + 1$. Since $d_+ \le a/8$, $b \le a/4$, and $\delta < a/800$, we have $a \ge d_+ + b + \delta$, i.e., $a - d + 1 \ge d_+ + b + \sigma + 1$. Thus the next $31b$ small balls cover all deferred arms (\cref{lem:cluster-cover}), leaving $J - I = 30b - d \ge \sigma + 1$ and remaining tasks $= k - I - J$. \Cref{prop:finish}(b) yields a contradiction.
+\end{proof}
+
+Assume henceforth that $a < 8u$, whence
+\begin{equation}\label{eq:delta-bound}
+  \delta = \left\lfloor \frac{a + u}{1000} \right\rfloor \le \frac{9u}{1000}.
+\end{equation}
+
+\begin{lemma}[Case B: $\chi \ge d$ and $\chi \ge \delta + 1$]\label{lem:case-B}
+If $a < 8u$, $\chi \ge d$, and $\chi \ge \delta + 1$, then a valid cover exists, a contradiction.
+\end{lemma}
+
+\begin{proof}
+Treating each pair of $\cE$ (size $\chi \ge 1$) as one merged task, leave the smallest $\chi - d \ge 0$ small balls blank ($I = 0$, $J = \chi - d$, $J - I \ge \sigma + 1$). Cover $h = \lceil \chi / 30 \rceil$ clusters with $1$ large and $31$ small balls each (\cref{lem:cluster-cover}), then use the next $\chi$ large balls to complete $\cE$ (maximum index $h + \chi \le 2\chi \le H_\chi$, valid by \cref{lem:aux-matching}). Now remaining tasks $= (k + d) - 32h - 2\chi = k - I - J$ and $J - I = 30h - d \ge \sigma + 1$, so \cref{prop:finish}(b) yields a contradiction.
+\end{proof}
+
+\begin{lemma}[Case C: outside Cases A and B, with $d > 0$]\label{lem:case-C}
+If $a < 8u$, Case B fails, and $d > 0$, then a valid cover exists, a contradiction.
+\end{lemma}
+
+\begin{proof}
+We must have $\chi < d$ (else $u = \chi \ge 1$ and $\delta \le 9\chi/1000$ imply $\chi \ge \delta + 1$, giving Case B); hence $u = d \ge 1$ and $\delta \le 9d/1000$. Take $h = \lceil d/2 \rceil$ clusters, project their centers to $C$, and place one large ball ($i = 1, \dots, h$) at each center. Because $h \le d - \delta$ for all $d \ge 1$, every arm in each cluster lies within distance $(t - d + \delta) + (k - t) = k - d + \delta \le k - h$ of its center, so all $32h$ arms are completely covered. Leaving the smallest $31h - d > 0$ small balls blank gives remaining tasks $= k - I - J$ and $J - I = 30h - d \ge \sigma + 1$. \Cref{prop:finish}(b) yields a contradiction.
+\end{proof}
+
+% ==================== Section 13 ====================
+\section{Initial assignment with spare radii (\texorpdfstring{$d < 0$}{d < 0})}\label{sec:spare}
+
+\begin{proposition}[Spare-radius regime]\label{prop:spare}
+If Cases A and B fail and $d < 0$, then a valid cover exists, a contradiction.
+\end{proposition}
+
+\begin{proof}
+Set $s = -d \ge 1$. Since $\chi \ge 0 > d$ and Case B fails, $\chi \le \delta < u$ by~\eqref{eq:delta-bound}, forcing $u = s$ and $\delta \le 9s/1000$.
+
+Take $h = \lceil (\delta + 1)/30 \rceil \ge 1$ clusters (radius $R + \delta = t + s + \delta$), project their centers to $C$, and place one large ball ($i = 1, \dots, h$) at each center without pre-assigning any main arm. Assign the $32h$ arms consecutive small-ball radii $s - h, \dots, s - h + 32h - 1$, keeping radii $0, \dots, s - h - 1$ as \emph{backup balls}. Covering these $32h$ arms yields $I = h$, $J = s - h + 32h$, remaining tasks $= k - I - J$, and $J - I = s + 30h \ge \sigma + 1$, finishing by \cref{prop:finish}(b).
+
+Each arm $i$ has $d(z, a_i) \le t + s + \delta - e_i$, leaving $B_i \le \max(0,\, s + \delta + h - e_i)$ uncovered layers.
+
+\smallskip
+\noindent\textit{Subcase 1: $\delta \ge 1$.}
+Here $s \ge 112$ and $h \le 1 + \delta/30 \le s/100$, so $s - h \ge 0.99s > 0$. Only arms with $e_i \le 1.02s$ need checking; fix a longest root path $P_{\max}$ in arm $i$.
+\begin{itemize}
+  \item If all side depths off $P_{\max}$ are at most $0.8s$, then in \cref{lem:bottom-B} any two uncovered vertices $x, y$ ($d(x) \le d(y)$) with lowest common ancestor $w$ satisfy $d(x) - d(w) \le \min(e_i, 0.8s)$ (if $w \in P_{\max}$, at least one of $x, y$ projects to $w$; if $w \notin P_{\max}$, $d(x) - d(w) < d(x, P_{\max})$). Thus the uncovered diameter is at most
+  \[
+    (s + \delta + h - e_i - 1) + 2\min(e_i,\, 0.8s) \le 1.82s < 2(s - h),
+  \]
+  covered by the arm's assigned small ball.
+  \item If some side branch off $P_{\max}$ has depth $> 0.8s$ (at most one since $e_i \le 1.02s$), it has at most $1.02s$ vertices and is covered by one backup ball of radius at least $\lceil 0.6s \rceil$. Removing it leaves $< 0.22s$ extra vertices and uncovered diameter at most $1.02s + 0.44s < 2(s - h)$, covered by the assigned small ball. At most $32h \le 0.32s$ backup balls are needed, while $s - h - \lceil 0.6s \rceil \ge 0.39s - 1 > 0.32s$ are available.
+\end{itemize}
+
+\smallskip
+\noindent\textit{Subcase 2: $\delta = 0$.}
+Here $h = 1$, $B_i \le \max(0, s + 1 - e_i)$, and the assigned radii are $s - 1, s, \dots, s + 30$ (backup $0, \dots, s - 2$). Any arm with $B_i > 0$ has $e_i \le s$ and diameter $\le s + e_i \le 2s$, so radii $s, \dots, s + 30$ cover $31$ arms automatically; only the first radius $s - 1$ needs checking.
+\begin{itemize}
+  \item \textit{If $s \ge 2$:} choose any arm for radius $s - 1$. If its uncovered diameter exceeds $2s - 2$, then $e_i \in \{s - 1, s\}$. Fix $P_{\max}$. If $e_i = s - 1$, then $B_i \le 2$, and some uncovered vertex $q$ lies at distance $s - 1$ from $P_{\max}$ (else diameter $\le 1 + 2(s - 2)$), exhausting all extra vertices; $q$ must lie in the penultimate layer (else its distances to the bottom two vertices of $P_{\max}$ are $\le 2s - 2$), so only $q$ and the bottom two vertices of $P_{\max}$ remain uncovered, covered by backup radius $0$ and radius $s - 1$. If $e_i = s$, then $B_i \le 1$, and similarly only one side vertex $q$ at distance $s$ from $P_{\max}$ and the leaf of $P_{\max}$ remain uncovered, covered by radii $0$ and $s - 1$.
+  \item \textit{If $s = 1$:} here $B_i \le \max(0, 2 - e_i)$ and radii are $0, 1, \dots, 31$. Any arm with $e_i \ge 2$ (fully covered) or $e_i = 1$ with a unique deepest leaf (at most $1$ uncovered vertex) can occupy radius $0$. Otherwise every arm is a pure path ($e_i = 0$) or a path ending in two sibling leaves at depth $k - t$ ($e_i = 1$). Pick a designated arm $i^*$ and move $z \in C$ one step toward $a_{i^*}$ to $z'$ (no move if $z = a_{i^*}$). Arm $i^*$ then has at most one uncovered vertex (covered by radius $0$), while every other arm $j \ne i^*$ has $B_j \le 3 - e_j$: at most $3$ vertices for a pure path and at most the final two layers ($K_{1,2}$) for a forked path, all covered by radius $1$.
+\end{itemize}
+Thus all $32h$ arms are covered in every case.
+\end{proof}
+
+\begin{corollary}\label{cor:ball2-cluster}
+The second large ball (radius $k - 2$) together with small balls of radii $0, 1, \dots, 31$ completely covers any $32$-point cluster of radius $t$ (and the $r$-neighborhoods of its real markers in $C$).
+\end{corollary}
+
+\begin{proof}
+After projecting the center to $z \in C$, each arm satisfies $d(z, a_i) \le t - e_i$, so radius $k - 2$ leaves $B_i \le \max(0, 2 - e_i)$ layers, and the one-step shift proof of \cref{prop:spare} ($s = 1$) applies verbatim.
+\end{proof}
+
+% ==================== Section 14 ====================
+\section{The boundary case with no spare radius (\texorpdfstring{$d = 0$}{d = 0}) and proof of \texorpdfstring{\cref{prop:assignment}}{Proposition 1.5}}\label{sec:zero-spare}
+
+Finally, assume Cases A and B fail and $d = 0$. Then $\chi \le \delta < u = \max(1, \chi)$ forces
+\[
+  \chi = 0, \qquad u = 1, \qquad \delta = 0, \qquad p = q, \qquad m = k - p, \qquad R = t, \qquad \sigma = 0,
+\]
+and \cref{prop:clusters-exist} gives $\Omega(k)$ disjoint $32$-point clusters of radius $t$.
+
+First check whether the first large ball (radius $k - 1$) can completely cover any pair of tasks, with distance thresholds $2L - 2$ (aux--aux), $L + t - 2$ (aux--arm), and $2t - 2$ (arm--arm). If any such pair exists, cover it with the first large ball ($2$ tasks), pick a disjoint $32$-point cluster, and cover it by \cref{cor:ball2-cluster} using the second large ball and radii $0, \dots, 31$. This completes $34$ tasks with $I = 2$, $J = 32$, remaining tasks $= k - 34 = k - I - J$, and $J - I = 30 \ge 1 = \sigma + 1$, finishing by \cref{prop:finish}(b).
+
+Assume henceforth that no such pair exists, i.e.,
+\begin{equation}\label{eq:no-pair-d0}
+  d(x_j, x_l) \ge 2L - 1, \qquad
+  d(x_j, a_i) \ge L + t - 1, \qquad
+  d(a_i, a_{i'}) \ge 2t - 1
+\end{equation}
+for all distinct indices.
+
+\begin{lemma}[Exact equal-order path partition]\label{lem:exact-partition}
+Under~\eqref{eq:no-pair-d0}, extend each $P_j = [x_j, y_j]$ ($1 \le j \le p$) upward toward the root by $L - 1$ steps to form a $k$-vertex chain $F_j = [U_j, y_j]$. Then:
+\begin{enumerate}
+  \item $e_i = 0$ for all $1 \le i \le m$, and every real-core \emph{arm ball} $B_C(a_i, t - 1)$ is a $t$-vertex path $[a_i, w_i]$;
+  \item each arm together with its arm ball forms a $k$-vertex pure path starting at $w_i$, and these $m$ paths together with $F_1, \dots, F_p$ partition $V(T)$ (in particular, $|V(T)| = k^2$);
+  \item each arm ball connects externally only via $w_i$; edges between arm balls are of the form $w_i w_l$; any edge from an arm ball to $z \in F_j$ must have $z = U_j$ (inter-chain connections are unrestricted).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because the root of $C$ is a real marker,~\eqref{eq:no-pair-d0} ensures $d(x_j, \text{root}) \ge L + t - 1 > L - 1$, so every $k$-vertex chain $F_j$ is valid. The arm balls $B_C(a_i, t - 1)$ are pairwise disjoint and each has $\ge t$ vertices. Extensions $[U_j, x_j)$ avoid arm balls (distance $\ge t$ to every $a_i$), and for $z \in P_j$ with $l = d(x_j, z)$, every $a_i$ satisfies $d(a_i, z) > l$ and $d(a_i, z) \ge L + t - 1 - l$, ruling out $d(a_i, z) \le t - 1$. Distinct extensions are disjoint (else $d(x_j, x_{j'}) \le 2L - 2$), and as in \cref{prop:core-counting} no extension meets another $P_{j'}$ (else $d(x_j, x_{j'}) < 2(L - 1)$).
+
+Thus all $m$ arm balls and $p$ chains are pairwise disjoint in $C$. By \cref{lem:private-arms} ($q = p$),
+\[
+  mt + pk \le \sum_{i=1}^m |B_C(a_i, t - 1)| + \sum_{j=1}^p |F_j| \le |C| \le mt + pk - \sum_{i=1}^m e_i.
+\]
+Equality forces all $e_i = 0$, every arm ball to be a $t$-vertex path $[a_i, w_i]$, and the $m$ paths and $p$ chains to partition $V(T)$. Any $v \in B_C(a_i, t - 1) \setminus \{w_i\}$ has $d(a_i, v) \le t - 2$, so all its neighbors lie inside $B_C(a_i, t - 1)$; hence external edges leave only at $w_i$. If $w_i$ is adjacent to $z \in F_j$, then $d(a_i, z) = t$: $z \in P_j$ would force $L - 1 \le l \le t - 1$ (impossible), and $z \in [U_j, x_j)$ with $s = d(x_j, z) \le L - 1$ satisfies $L + t - 1 \le t + s$, forcing $s = L - 1$, i.e., $z = U_j$.
+\end{proof}
+
+\begin{lemma}[Auxiliary forest and the distance-$\le 2$ graph $Q$]\label{lem:graph-Q}
+Under \cref{lem:exact-partition} with $p > 0$, let $H_{\mathrm{aux}}$ be the \emph{auxiliary forest} on $\{w_1, \dots, w_m\} \cup \{U_1, \dots, U_p\}$ retaining only edges $w_i w_l$ and $w_i U_j$ of $C$, and let $Q$ be the graph on $W_{\mathrm{end}} = \{w_1, \dots, w_m\}$ joining two vertices whenever their distance in $T$ is at most $2$. Then:
+\begin{enumerate}
+  \item every connected component of $H_{\mathrm{aux}}$ contains at least one vertex $U_j$;
+  \item for every $D \subseteq W_{\mathrm{end}}$ of size $b = |D|$, $Q - D$ has at most $p + b$ connected components.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:exact-partition}(3), a component of $H_{\mathrm{aux}}$ without any $U_j$ would disconnect from $F_1$ in $T$, impossible. Delete $D$ ($|D| = b$) from $H_{\mathrm{aux}}$. Since $H_{\mathrm{aux}}$ has no $U_j U_{j'}$ edges, consecutive $w$-vertices along any path in a residual component of $H_{\mathrm{aux}} - D$ lie at distance $\le 2$ in $T$, so all $w$-vertices within each residual component are connected in $Q - D$. At most $p$ residual components still contain a $U_j$; every residual component containing no $U_j$ is adjacent in $H_{\mathrm{aux}}$ to some $v \in D$ (by part~1), and all such components sharing the same $v \in D$ connect at distance $2$ in $Q - D$, contributing at most $b$ components. Thus $Q - D$ has at most $p + b$ components.
+\end{proof}
+
+\begin{proposition}[Resolution of the zero-spare boundary case]\label{prop:zero-spare}
+Under~\eqref{eq:no-pair-d0}, $T$ can be covered using radii $0, 1, \dots, k - 1$ once each, a contradiction.
+\end{proposition}
+
+\begin{proof}
+\textit{Case 1: $p = 0$.}
+Here $m = k$, and $\{w_1, \dots, w_k\}$ induces a $k$-vertex tree $T_W$. Place the first large ball (radius $k - 1$) at a center (or any vertex) $w_0$ of $T_W$, covering $w_0$'s entire $k$-path. Order the other $k - 1$ vertices $w_1, \dots, w_{k-1}$ by nondecreasing distance from $w_0$. By connectivity, $d(w_0, w_j) \le j$, leaving at most $j$ consecutive uncovered vertices on $w_j$'s path, covered by radius $j - 1$.
+
+\smallskip
+\noindent\textit{Case 2: $p > 0$.}
+Here $m = k - p > p$. By \cref{lem:graph-Q}, some component $K$ of $H_{\mathrm{aux}}$ has at least two $w$-vertices and at least one $U_j$. Pick $w \in K$ adjacent to some $U_j \in K$; since $w$-vertices in $K$ are connected in $Q$, $w$ has a neighbor $w' \in K$ in $Q$ ($d_T(w, w') \le 2$).
+
+Place the first large ball (radius $k - 1$) at $w$: it completely covers $w$'s $k$-path, leaves only the far endpoint $y_j$ of $F_j$ uncovered (covered by radius $0$), and leaves at most the last two vertices of $w'$'s path uncovered (covered by radius $1$). This covers $3$ partition pieces with $I = 1$, $J = 2$ ($J - I = 1$); henceforth it suffices to cover the remaining $m - 2$ paths and $p - 1$ chains (the full auxiliary ball $B_C(x_j, r)$ of $F_j$ is no longer required). Set $D = \{w, w'\}$ ($b = 2$).
+
+For $i = 2, 3, \dots, 3Dt$, as long as $b = O(t)$ we have $m - b > 2(p + b)$. By \cref{lem:graph-Q}, $Q - D$ has at most $p + b$ components, so some component has $\ge 3$ vertices and contains a vertex $w_c$ with two neighbors $w_a, w_b \in Q - D$. Place the $i$-th large ball (radius $k - i$) on $w_c$'s path at distance $i - 1$ from $w_c$ toward its outer end: $w_c$'s path is completely covered, while $w_a$'s and $w_b$'s paths each have at most $2i$ uncovered vertices left. Entering step $i$ we have $I = i - 1$ and $J = 2(i - 1)$, so the two small balls have radii $2i - 2 \ge i$ and $2i - 1$, covering at least $2i + 1 > 2i$ vertices each. Add $\{w_c, w_a, w_b\}$ to $D$.
+
+After $3Dt - 1$ triples ($i = 2, \dots, 3Dt$), we reach $I = 3Dt = o(L)$, $J = 6Dt = o(k)$, $J - I = 3Dt$, and remaining partition pieces $= k - I - J$. Applying \cref{prop:finish}(a), each remaining auxiliary task $X_{j'}$ gets a large ball of radius $> r$ at $x_{j'}$ covering $B_C(x_{j'}, r) \supseteq F_{j'}$, and each remaining arm has its $t$-vertex arm ball $B_C(a_i, t - 1) \subseteq B_C(a_i, r)$ covered by the net-point large balls. Hence all $k^2$ vertices are covered, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:assignment}]
+Combining \cref{prop:many-pairs,prop:spare,prop:zero-spare} with \cref{lem:case-A,lem:case-B,lem:case-C} (together with the first-ball pairing check at the beginning of \cref{sec:zero-spare}) exhausts all branches and contradicts the assumed counterexample subsequence.
+\end{proof}
+
+% ==================== Section 15 ====================
+\section{Concluding remarks and scope}\label{sec:conclusion}
+
+\Cref{prop:structure} reduces any sequence of counterexample trees of unbounded order to the structural input of \cref{prop:assignment}, and \cref{prop:assignment} directly assigns distinct integer radii $0, 1, \dots, k - 1$ on all sufficiently large trees of that form, establishing \cref{thm:main}. In particular, if any counterexample to the Burning Number Conjecture exists, the set of orders of all counterexamples is finite and thus has a maximum element.
+
+We emphasize the exact scope and external dependencies of our proof:
+\begin{enumerate}
+  \item \textit{Non-effective threshold.} Because \cref{sec:short-tree,sec:extract} fix precision parameters prior to selecting the block length $B$ and pass to tails along a hypothetical counterexample sequence, no explicit numerical value of $n_0$ is obtained, and smaller orders $n < n_0$ are not treated in this paper. Determining an effective threshold $n_0$ and eliminating all finite orders below $n_0$ remain open steps toward settling the conjecture for every $n \ge 1$.
+  \item \textit{External dependency.} While \cref{prop:assignment} (\cref{sec:arms,sec:radii-mechanics,sec:finish,sec:aux-counting,sec:pairing-clustering,sec:merging,sec:spare,sec:zero-spare}) and \cref{lem:forest-cover} (\cref{app:forest}) are completely self-contained, \cref{prop:structure} (and hence \cref{thm:main}) relies on Theorem~1.3 and Lemma~2.18 of Wu and Lu~\cite{WuLu2026} (\texttt{arXiv:2608.18967v1}), which is currently an unrefereed preprint. The unconditional validity of \cref{thm:main} is therefore contingent on the peer-reviewed confirmation of those two results.
+\end{enumerate}
+
+% ==================== Appendix A ====================
+\appendix
+\section{A covering lemma for forests with shallow side branches}\label{app:forest}
+
+This appendix proves the combinatorial forest-covering lemma used in \cref{sec:separated}. Path vertices in a component are indexed by $0, 1, \dots, N - 1$.
+
+\begin{lemma}[Shallow-branch forest covering lemma]\label{lem:forest-cover}
+Let a forest have $p \ge 1$ nonempty components. For each component $i$, choose a diameter path of $N_i$ vertices, let $h_{ij}$ be the maximum distance to the path among vertices projecting to its $j$-th vertex, and set $H = \max_{i,j} h_{ij}$ and $\lambda_i = N_i + \frac{1}{2}\sum_j h_{ij}$. If a positive integer $k$ satisfies
+\[
+  k \ge 10^8 \max(p, H, 1), \qquad
+  \sum_{i=1}^p \lambda_i + 20000 p^2 \le k^2,
+\]
+then the forest can be covered using radii $0, 1, \dots, k - 1$ each at most once.
+\end{lemma}
+
+We prove \cref{lem:forest-cover} in five stages.
+
+\subsection{From paths with side branches to integer intervals}\label{app:sub-intervals}
+
+Consider one component and suppress its index. Because the chosen path is a diameter, every demand interval $I_j = [j - h_j,\, j + h_j + 1)$ lies in $[0, N)$. If a segment $[x, x + 2r + 1)$ of length $2r + 1$ starting at integer $x$ contains $I_j$, placing a ball of radius $r$ at $\min(\max(x + r, 0), N - 1)$ covers all vertices projecting to $j$.
+
+Set $e = x + 2r + 1$. For every segment except the last, update the next start $x'$ by setting
+\[
+  x' = \max\!\left(x,\; \min\bigl\{j - h_j : j - h_j < e < j + h_j + 1\bigr\}\right)
+\]
+if $e$ strictly cuts some $I_j$, and $x' = e$ otherwise. Let $\Delta = e - x'$ be the \emph{rollback}. Then
+\begin{equation}\label{eq:rollback-bound}
+  0 \le \Delta \le 2H, \qquad
+  \Delta \le \sum_{j :\, j - h_j < e < j + h_j + 1} 2h_j.
+\end{equation}
+By induction, every $I_j$ whose left endpoint is strictly less than the current start is already contained in a previously placed segment. No rollback occurs after the last segment, so reaching $e_{\mathrm{last}} \ge N$ (total segment length minus total rollback $\ge N$) covers every $I_j \subseteq [0, N)$.
+
+\subsection{Components of shorter diameter}\label{app:sub-short}
+
+First handle components with $N_i \le 1000k$. While $N_i - x > k$, choose four unused radii in $[k/4, k/3] \cap \Z$ with consecutive gaps $\ge \max(H, 1)$, place the one minimizing $\Delta$, and return the other three to the unused pool. Each step advances $x$ by at least $k/2 - 2H > 0.499k$ without crossing $N_i$. When $N_i - x \le k$, finish with the smallest unused radius satisfying $2r + 1 \ge N_i - x$.
+
+Each short component uses $< 2200$ balls, so all short components use $< 2200p < k/100$ balls. Since $k/12 - 2 - 2200p > 4\max(H, 1)$, four spaced candidates always exist, and the final ball wastes at most $1 + 4400p \le 5000p$ length. Within one step, candidate endpoints differ by at least $2H$, so at most one strictly cuts a fixed $I_j$. Across consecutive steps, candidate windows (width $\le k/6 + 1$) are separated by at least $k/3 - 2H - 1 > 2H$. Bounding the minimum rollback by the average of the four candidates via~\eqref{eq:rollback-bound}, each $j$ contributes at most $h_j/2$ to total rollback. Thus each short component consumes length at most $\lambda_i + 5000p$. If long components ($N_i > 1000k$) remain, the remaining unused segment-length sum $S$ satisfies
+\[
+  S \ge \sum_{\text{long}} \lambda_i + 15000 p^2, \qquad
+  S \ge k^2 - 4400 pk.
+\]
+
+\subsection{Capacity allocation via constant-sum pairs}\label{app:sub-pairs}
+
+Pair $r$ with $k - 1 - r$ (combined length $2k$); for odd $k$, $(k - 1)/2$ stands alone. After short components, at most $2200p + 1$ \emph{loose items} exist. Assign each long component $i$ a real target $a_i \ge \lambda_i > 1000k$ with $\sum_{\text{long}} a_i = S - 12000p^2 \ge 0.99k^2$. Distribute all loose items so component $i$ receives at most $\lfloor a_i/(32k) \rfloor$ of them (feasible since $\sum \lfloor a_i/(32k) \rfloor \ge 0.99k/32 - p > 2200p + 1$), of total length at most $a_i/16$.
+
+Allocate long components sequentially, holding the last aside. Subtracting its loose items and any incoming transfer ($< 2k$) from $a_i$ leaves $> 0.93a_i > 0$, written $2kq_i + w_i$ ($0 \le w_i < 2k$). Reserve a quota of $q_i$ intact pairs. If $w_i > 0$, pick from still-intact pairs the shortest single item of length $\ge w_i$, break its pair, and transfer its partner to the next component; if none exists, increment $q_i$ by $1$.
+
+At most $4400p + 1 + 2p < 4500p$ radii are missing from intact pairs, so the overshoot above $a_i$ is $< 2 + 9000p < 10000p$ in either branch. Subtracting actual earlier allocations from $S$ leaves unreserved intact-pair capacity plus future loose/transferred items of at least $\sum_{\text{future}} a_j + 12000p^2 - 10000p(p - 1) > \sum_{\text{future}} a_j + 2000p^2$. Because every future component needs $> 0.93a_j$ after loose/transferred items, all quotas and splits succeed and the final component exceeds its target. Thus every long component obtains
+\[
+  q_i \ge \left\lfloor \frac{15a_i/16 - 2k}{2k} \right\rfloor \ge \frac{a_i}{3k} > 333
+\]
+complete pairs plus at most $a_i/(32k) + 2$ single items.
+
+\subsection{Grouping main radii and spacing slots}\label{app:sub-main}
+
+Set $g_i = 24\lfloor q_i/24 \rfloor$, splitting $q_i - g_i \le 23$ pairs into ordinary single items ($\le 46$). Among the remaining $G = \sum_{\text{long}} g_i$ pairs, call the larger radii \emph{main radii} (segment length $\ge k$) and their partners ordinary single items. At most $2200p + p + 23p + 1 \le 2300p$ upper-half radii are missing, so $0.49k \le G \le k/2$.
+
+Partition the $G$ sorted main radii into $1000$ consecutive blocks of $24s$ items (with $s$ differing by at most $1$), arrange each as a $24 \times s$ matrix, and take each column as a \emph{group} of $24$ main radii. Radii within a group differ by at least $\lfloor G/24000 \rfloor \ge 200\max(H, 1)$, while the group span is at most $23\lceil G/24000 \rceil + 2300p \le k/1000$. Assign $g_i/24$ whole groups and their partners to component $i$ without altering its total length. Component $i$ has at most $g_i + 46 + a_i/(32k) + 2 \le 2(g_i - 1)$ ordinary single items (since $q_i > 333$ and $g_i \ge q_i - 23$); place at most $2$ into each of the $g_i - 1$ gaps between consecutive main positions (so first and last segments are main positions) and fix their order.
+
+\subsection{Stagewise rollback analysis for long components}\label{app:sub-rollback}
+
+Order a long component's groups as $Q_1, \dots, Q_b$ ($b = g_i/24 \ge 1$) into $b$ stages: if $b = 1$, permute $Q_1$ directly; if $b > 1$, stage $i < b$ selects one element of $Q_i$ followed in fixed order by the $23$ retained items from stage $i - 1$ (omitted for $i = 1$), retaining the other $23$ of $Q_i$ for stage $i + 1$, while stage $b$ permutes $Q_b$, placing its first element, the $23$ retained items from stage $b - 1$, and then the remaining $23$ elements of the permutation. Ordinary single items enter the stage of their preceding main position. At the start of each stage, choose an allowed ordering minimizing that stage's total rollback.
+
+Each stage has at most $47$ main positions ($\le 141$ segments). For any globally non-final position $l$, the nominal length sum up to $l$ depends only on an unordered prefix subset of the new group of size $s \in \{1, \dots, 23\}$. Fix $l$ and $j$, assuming $H > 0$. Under a uniform ordering of the stage, if $s \le 12$, reveal a uniform $(s - 1)$-subset of the prefix and draw the $s$-th element uniformly from the remaining $\ge 13$; if $s > 12$, apply the same to the complement ($\ge 14$ choices). Distinct final choices shift the nominal length sum by at least $400H$, while prior rollbacks in the stage total at most $280H$, separating $e_l$ by at least $120H > 2H$ regardless of internal ordering. Since $I_j$ has only $2h_j \le 2H$ interior cuts, the cutting probability is at most $1/13$.
+
+In the actual concatenated sequence $\{e_l\}$, whenever some candidate ordering of $l$'s stage cuts $I_j$ at $l$, the actual endpoint satisfies $|e_l - j| \le 48k/1000 + 281H < k/16$. Every $3$ consecutive positions contain a main position (length $\ge k$), so $e_{l+a} - e_l \ge k - 2aH > k/8$ for $a \in \{3, 4, 5\}$, hence for every integer $a \ge 3$. Thus at most $3$ positions $l$ can be relevant to a fixed $j$. Bounding each stage's minimum rollback by its uniform expectation and summing over all stages, each $j$ contributes at most $3 \cdot 2h_j/13 \le h_j/2$. Since each long component received at least $\lambda_i$ length, all components are covered. \hfill\proofbox
+
+% ==================== Declarations ====================
+\section*{Declarations}\mbox{}\par\smallskip
+
+\noindent\textit{Competing interests.}
+The author declares that there are no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\smallskip
+\noindent\textit{Data availability.}
+This is a theoretical study; no experimental datasets were generated or analyzed.
+
+\smallskip
+\noindent\textit{Acknowledgments.}
+The author thanks researchers in graph burning and metric-tree covering for foundational prior work. % Insert funding information here if applicable.
+
+\smallskip
+\noindent\textit{Use of AI-assisted technologies.}
+The mathematical design, selection of arguments, verification of proofs, and final text of this paper are solely the responsibility of the author. Generative AI tools were used as an auxiliary aid during exploratory investigation, local verification, and manuscript preparation; AI tools are not listed as authors, and the author independently verified all content.
+
+% ==================== References ====================
+\begin{thebibliography}{11}
+
+\bibitem{Alon1992}
+{\sc N.~Alon},
+{\em Transmitting in the $n$-dimensional cube},
+Discrete Appl.\ Math., 37--38 (1992), pp.~9--11.
+
+\bibitem{BastideEtAl2023}
+{\sc P.~Bastide, M.~Bonamy, A.~Bonato, P.~Charbit, S.~Kamali, T.~Pierron, and M.~Rabie},
+{\em Improved pyrotechnics: closer to the burning number conjecture},
+Electron.\ J.\ Combin., 30 (2023), Paper No.~P4.2.
+
+\bibitem{BessyHard2017}
+{\sc S.~Bessy, A.~Bonato, J.~Janssen, D.~Rautenbach, and E.~Roshanbin},
+{\em Burning a graph is hard},
+Discrete Appl.\ Math., 232 (2017), pp.~73--87.
+
+\bibitem{BessyEtAl2018}
+{\sc S.~Bessy, A.~Bonato, J.~Janssen, D.~Rautenbach, and E.~Roshanbin},
+{\em Bounds on the burning number},
+Discrete Appl.\ Math., 235 (2018), pp.~16--22.
+
+\bibitem{BonatoJanssenRoshanbin2016}
+{\sc A.~Bonato, J.~Janssen, and E.~Roshanbin},
+{\em How to burn a graph},
+Internet Math., 12 (2016), pp.~85--100.
+
+\bibitem{Cornuejols2001}
+{\sc G.~Cornu{\'e}jols},
+{\em Combinatorial Optimization: Packing and Covering},
+CBMS--NSF Regional Conf.\ Ser.\ in Appl.\ Math.~74,
+SIAM, Philadelphia, PA, 2001.
+
+\bibitem{FulkersonHoffmanOppenheim1974}
+{\sc D.~R.~Fulkerson, A.~J.~Hoffman, and R.~Oppenheim},
+{\em On balanced matrices},
+in Pivoting and Extensions, M.~L.~Balinski, ed.,
+Math.\ Programming Stud.~1, Springer, Berlin, 1974, pp.~120--132.
+
+\bibitem{LandLu2016}
+{\sc M.~R.~Land and L.~Lu},
+{\em An upper bound on the burning number of graphs},
+in Algorithms and Models for the Web Graph (WAW 2016),
+Lecture Notes in Comput.\ Sci.~10088, Springer, Cham, 2016, pp.~1--8.
+
+\bibitem{NorinTurcotte2024}
+{\sc S.~Norin and J.~Turcotte},
+{\em The burning number conjecture holds asymptotically},
+J.\ Combin.\ Theory Ser.\ B, 168 (2024), pp.~208--235.
+
+\bibitem{Tamir1983}
+{\sc A.~Tamir},
+{\em A class of balanced matrices arising from location problems},
+SIAM J.\ Algebraic Discrete Methods, 4 (1983), pp.~363--370.
+
+\bibitem{WuLu2026}
+{\sc Q.~Wu and Y.~Lu},
+{\em Exact random covers of metric trees: balanced rounding, duality, and sharp thresholds},
+preprint, arXiv:2608.18967v1, 2026.
+
+\end{thebibliography}
+
+\end{document}

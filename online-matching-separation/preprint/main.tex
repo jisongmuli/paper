@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\hypersetup{pdftitle={A Fractional--Integral Separation for Online Bipartite Matching at Every Bounded Online Degree},pdfauthor={Yang Li}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{A Fractional--Integral Separation for Online Bipartite Matching at Every Bounded Online Degree}
+\author{Yang Li\thanks{School of Computer Science, Xi'an University of Posts and Telecommunications, Xi'an, Shaanxi, China (\texttt{li785755@gmail.com}, ORCID: \texttt{0009-0008-1301-0917}).}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bhangale, Chakraborty, and Harsha proved that in unweighted online bipartite matching with maximum online degree two, the optimal deterministic fractional competitive ratio exceeds the optimal randomized integral ratio. They conjectured strict inequality for every degree bound $d\ge 2$. We prove their conjecture using a finite oblivious distribution on instances with perfect matchings. A conditional transition law for the counts of unoccupied vertices makes the expected value independent of a work-conserving online policy's choice among free neighbors. The separation is at least $(1-1/d)^{2d-1}/d^{2}$. For $d=3$, randomized integral matching has ratio below $0.684224533391$, versus the fractional optimum $19/27$. A distribution on nine vertices per side already witnesses strict separation. A correlated-retirement construction establishes that the optimal fractional--integral gap is $\Theta(1/d)$ as $d\to\infty$. The proofs do not rely on computation.
+
+\medskip
+\noindent\textit{Keywords:} online bipartite matching; competitive ratio; fractional relaxation; Ranking; oblivious adversary
+
+\noindent\textit{2020 Mathematics Subject Classification:} 68W27, 05C70, 68Q25
+\end{abstract}
+
+\section{Introduction}
+
+In the vertex-arrival model of online bipartite matching \cite{KVV90}, the offline vertices are known before the first arrival. Each arriving vertex reveals all its neighbors. An integral algorithm can match it to one free neighbor or leave it unmatched; a fractional algorithm can allocate to multiple neighbors, subject to the same unit capacities. The objective is the total amount matched, compared with the largest offline matching OPT. The guarantee of a randomized algorithm is evaluated in expectation on each fixed instance and its fixed arrival order. Write $I(d)$ for the optimal competitive ratio of randomized integral algorithms on unweighted instances of maximum \emph{online} degree at most $d$, and $F(d)$ for the optimal ratio of deterministic fractional algorithms on the same instances. There is no offline degree bound. For unrestricted degree both ratios are $1-1/e$ \cite{KVV90,BJN07,ACR17}. At bounded online degree, the fractional optimum is $F(d)=1-(1-1/d)^{d}$ \cite{BJN07,ACR17}. Bhangale, Chakraborty, and Harsha \cite{BCH25} proved that $I(2)=0.717771\ldots<F(2)=3/4$. Their concluding section conjectures $I(d)<F(d)$ for every $d\ge2$. Their question about the \emph{exact value} of $I(d)$ for $d\ge3$ is separate.
+
+\begin{theorem}[Separation at every degree]
+For every integer $d\ge2$, let $a=1-1/d$ and define
+\[
+q_{0}=1,\qquad q_{i+1}=q_{i}-\frac{1-(1-q_{i})^{d}}{d}\quad (i\ge0).
+\]
+For every integer $t\ge1$,
+\[
+I(d)\le \rho_{d,t}:=1-\sum_{i=1}^{t}\frac{a^{i-1}}{d}\,q_{i}.
+\]
+The upper bound is witnessed by a finite oblivious distribution whose instances have a perfect matching and $d^{t}$ vertices on each side. In particular,
+\[
+F(d)-I(d)\ge \frac{(1-1/d)^{2d-1}}{d^{2}}.
+\]
+\end{theorem}
+
+\paragraph{Relation to prior constructions.}
+Bhangale, Chakraborty, and Harsha's degree-two upper bound uses a layered hard instance \cite[Sec.~4]{BCH25}. Xu \cite[Sec.~8.1.2 and App.~H]{Xu26} obtains the recurrence in Theorem~1 as an upper bound for \emph{Ranking}, within the randomized primal-dual framework of Devanur, Jain, and Kleinberg \cite{DJK13}, with independent rank histories and a predetermined retired root in each group. An upper bound for that algorithm does not, by itself, bound $I(d)$. We use a distribution with hidden uniform retirement and fresh permutations of the live vertices. Given the appropriate counts, the conditional law of future counts is independent of which available vertex an algorithm chooses. This makes the recurrence an upper bound for all randomized integral policies, even policies that know the distribution. The fractional value is prior work; Appendix~A gives a self-contained verification for the precise model used here.
+
+\section{Model and reduction to work-conserving policies}
+
+An input $\sigma$ is a finite sequence of distinct labeled online vertices and their neighborhoods in a known finite offline set. Integral choices are irrevocable, and the labels of the online vertices do not announce their future neighborhoods. We allow algorithms to know the size and order of presentation of the modules in our construction and the distribution from which the input is drawn. We do not reveal any future outcomes of the input's randomness. A randomized integral algorithm $A$ has ratio $\inf_{\sigma:\mathrm{OPT}(\sigma)>0}\mathbb{E}[A(\sigma)]/\mathrm{OPT}(\sigma)$, where $\sigma$ is fixed independently of the algorithm's randomness. The ratio for a deterministic fractional algorithm is defined with no expectation. As usual, the offline fractional optimum equals the offline integral optimum by bipartite matching integrality. In our lower-bound instances both optima equal the number of offline vertices by an explicit matching. Call an integral policy work-conserving if it matches any arriving vertex with a free neighbor. The following elementary domination argument justifies imposing that property when proving an upper bound.
+
+\begin{lemma}[Work-conserving domination]
+Every deterministic integral policy is dominated, on each input sequence, by a deterministic work-conserving policy.
+\end{lemma}
+
+\begin{proof}
+Simulate the given policy as a virtual policy. Maintain a real occupied set containing the virtual occupied set. When the virtual policy matches to a vertex that is free in the real set, use that match. Otherwise, match to any free real neighbor, if one exists. Every vertex newly occupied by the virtual policy is either already real-occupied or becomes real-occupied at that arrival. Thus the inclusion holds throughout. Both matching sizes equal the cardinalities of their occupied sets; the real policy therefore does at least as well, and it never declines an available match.
+\end{proof}
+
+We can first fix the random tape of a randomized policy and apply the lemma. Consequently it suffices to bound the expectation of every deterministic work-conserving policy on one distribution independent of the policy. Averaging over random tapes then gives the same upper bound for randomized policies. We use this argument below, rather than assuming that a randomized policy must obey a particular local tie-breaking rule.
+
+\section{A layered oblivious distribution}
+
+Fix $d\ge2$ and depth $t\ge1$. Set $n=d^{t}$ and identify the offline vertices with the leaves of a complete ordered $d$-ary tree of height $t$. A module is the set of leaves below a node. Bottom-level modules, at level zero, have one vertex, which is initially \emph{live}. At all later stages a live vertex is one that is eligible to appear in a future request, regardless of whether it is occupied by the online policy.
+
+Process the layers $i=1,\ldots,t$ in order. Each level-$i$ module has $d$ child modules, each with precisely $s=(d-1)^{i-1}$ live vertices. Before listing this layer's requests, uniformly and independently permute the $s$ live vertices in each child module. For every position $j\in\{1,\ldots,s\}$, create one request with the $d$ neighbors occupying position $j$ in the $d$ permutations. Independently for each request, choose one of its $d$ neighbors uniformly to \emph{retire} after the layer. Each request in a layer has a disjoint neighborhood from all other requests in that layer. At the end of the layer the retired vertices leave the live sets; each parent then has $(d-1)s$ live vertices. After level $t$, give one singleton request to every remaining live vertex. Within every layer the order is fixed by module and slot numbers. Online labels in the nonsingleton layers are functions of these indices only. We reveal neighborhoods as sets of offline labels; for example, IDs can be listed in sorted order. In particular no ordering within a neighborhood signals which vertex will retire. The singleton requests can be listed in increasing order of their unique neighbors' offline IDs. We can sample all permutations, retirements, and resulting neighborhoods before the policy starts: none depends on the policy's assignments. Conversely, because the random choices are independent as specified, we may analyze this sampling by revealing it in stages.
+
+\begin{lemma}[Degree, size, and offline optimum]
+Every sampled instance has $n$ vertices on both sides, maximum online degree $d$, and $\mathrm{OPT}=n$. At level $i$ there are $na^{i-1}/d$ requests, where $a=(d-1)/d$.
+\end{lemma}
+
+\begin{proof}
+At level $i$ there are $d^{t-i}$ parent modules, each producing $(d-1)^{i-1}$ requests. Each such request has exactly $d$ neighbors and retires a distinct vertex. Match each nonsingleton request to its retired vertex. Match every singleton request to its prescribed remaining live vertex. The assigned vertices are all distinct and together exhaust the $n$ offline vertices. The number of requests is also $n$, since each request is assigned exactly one offline vertex and each offline vertex is assigned once.
+\end{proof}
+
+\section{A strategy-independent transition law}
+
+For a fixed deterministic work-conserving policy, define $C_{i}(M)$ as the number of unoccupied live vertices in level-$i$ module $M$ after the layer. Offline vertices already matched by the policy are \emph{occupied}. We track the counts $C_{i}(M)$, not the labeled occupied sets. The latter can be highly dependent, because the policy may use information from any previously revealed request.
+
+\begin{lemma}[Product transition for counts]
+Given the count vector from the preceding layer, the new counts of distinct level-$i$ parent modules are conditionally independent. The law at a parent depends only on its own child counts and not on the policy. Furthermore $C_{i}(M)$ are independent and identically distributed across level-$i$ modules.
+\end{lemma}
+
+\begin{proof}
+First condition on the full state and history up to the end of level $i-1$, including the live sets, their occupied vertices, and the earlier hidden draws. The new permutations of each live child set are independent. For a child with $c$ unoccupied vertices among $s$ live ones, the locations of its $c$ unoccupied vertices form a uniform $c$-subset of its $s$ slots, irrespective of their names. Thus the joint law of all initial unoccupied-slot patterns is a product across child modules, with factors determined by the preceding counts. Now also condition on every permutation and every action of this layer. These actions may depend on earlier requests in the same layer or in other modules, but they cannot depend on any retirement draw of the present layer, since those draws do not affect this layer's neighborhoods or order. If a request starts with $k$ unoccupied neighbors, exactly $(k-1)_{+}$ of its neighbors are unoccupied after its action. The requests have disjoint neighborhoods within the layer, so this count is also the count just before retirement. Given the conditioned data, its retired neighbor is independently uniform among the $d$ neighbors. It is unoccupied with probability $(k-1)_{+}/d$. The parent's remaining unoccupied count is the sum of the post-action unoccupied counts, less the number of unoccupied retirees in its own groups. Its conditional law depends only on the groups' values of $k$, not on the identities of the neighbors chosen by the policy. The conditional transition therefore factors across parents even after we average over all actions and fresh permutations, given the preceding count vector. This factorization does not require the slots within a child module to be independent. At level zero all counts are one. Inductively, the preceding counts are independent and identically distributed, each parent consumes a disjoint collection of $d$ children, and the parent kernels are identical. This proves the last assertion.
+\end{proof}
+
+\begin{proposition}[Value of the finite distribution]
+Every deterministic work-conserving policy has expected ratio $\rho_{d,t}$ on the distribution of Section~3. No randomized integral policy has a greater expected ratio.
+\end{proposition}
+
+\begin{proof}
+Let $q_{i}$ be the probability that a uniformly chosen live vertex from a given level-$i$ module is unoccupied after that layer. In a fixed position of the next layer's permutations, the $d$ child modules contribute independent Bernoulli variables of parameter $q_{i}$ for whether their vertices are unoccupied. Indeed, conditional on their counts the slot samples are independent and have parameters $C_{i}(M)/s$; by Lemma~4 the counts are also independent across those children. If $K\sim\mathrm{Bin}(d,q_{i})$ counts the unoccupied neighbors, the after-action count is $(K-1)_{+}$, whose mean is $dq_{i}-[1-(1-q_{i})^{d}]$. Conditional on the after-action count, the retired vertex and any uniformly sampled survivor have the same unoccupied probability, namely $(K-1)_{+}/d$. Hence that probability, averaged over the sample, is
+\[
+q_{i+1}=q_{i}-\frac{1-(1-q_{i})^{d}}{d}.
+\]
+For a survivor uniformly selected from all the parent's survivors, each group has the same number $d-1$ of survivors, so the group average is also $q_{i+1}$. The initial $q_{0}$ is one. An offline vertex is never used as a neighbor again after retiring. The singleton tail matches every final live vertex not already occupied. Thus the final matching loses exactly those offline vertices that retired unoccupied. The $na^{i-1}/d$ retirements at level $i$ each contribute an expected loss $q_{i}$. Divide the total expected loss by $\mathrm{OPT}=n$ and subtract from one to obtain $\rho_{d,t}$. Lemma~2 followed by averaging over random tapes completes the argument.
+\end{proof}
+
+\section{Consequences and a finite certificate}
+
+Since $\mathrm{OPT}=n$ for every input in the support, Proposition~5 implies that for each randomized policy some fixed input in that support has expected ratio at most $\rho_{d,t}$. Therefore the same quantity bounds $I(d)$. The sequence of bounds $\rho_{d,t}$ is nonincreasing in $t$, and its limit is also an upper bound on $I(d)$.
+
+\subsection{The strict gap}
+
+Write $\varphi_{d}(q)=q-[1-(1-q)^{d}]/d$. For $0\le q\le1$, $\varphi_{d}(q)\ge q-1/d$, so $q_{i}\ge1-i/d$ for $i\le d$. Also $\varphi_{d}$ is nondecreasing on $[0,1]$, since its derivative is $1-(1-q)^{d-1}$. It follows that
+\[
+q_{d}=\varphi_{d}(q_{d-1})\ge\varphi_{d}(1/d)=a^{d}/d.
+\]
+The elementary identity
+\begin{equation}
+\sum_{i=1}^{d}\frac{a^{i-1}}{d}\left(1-\frac{i}{d}\right)=a^{d}
+\label{eq:charging}
+\end{equation}
+follows by telescoping: the left side is the average loss incurred by charging $1-i/d$ to each retirement at layer $i$ and zero to the final survivors. Algebraically, summation by parts gives $\sum_{i=1}^{d-1}(1-a^{i})/d=(d-1)/d-a(1-a^{d-1})=a^{d}$, using $1-a=1/d$. Using $t=d$, the bound $q_{i}\ge1-i/d$ on all layers, and the extra $a^{d}/d$ at the last layer (where $1-d/d=0$),
+\[
+1-\rho_{d,d}=\sum_{i=1}^{d}\frac{a^{i-1}}{d}q_{i}\ge a^{d}+\frac{a^{2d-1}}{d^{2}}.
+\]
+Because $F(d)=1-a^{d}$, this proves the final claim of Theorem~1. It also gives
+\[
+\liminf_{d\to\infty} d^{2}\bigl(F(d)-I(d)\bigr)\ge e^{-2}.
+\]
+This is a quantitative lower bound on the separation, not an asymptotic equivalence.
+
+\subsection{Degree three: two layers suffice to separate}
+
+Take $d=3$ and $t=2$, and partition the nine offline vertices into three triples. The first three requests are the triples themselves. For each triple, sample a secret uniform permutation: one position retires and the other two are sent to distinct second-layer groups. Each of the two second-layer requests therefore contains one survivor from each first-layer triple. For each second-layer request, retire one uniform neighbor after serving it. Give a separate singleton request to each of the four final survivors. For any work-conserving policy, a first-layer retiree is unoccupied with probability $2/3$. In a fixed second-layer group the number of occupied vertices before its request is $\mathrm{Bin}(3,1/3)$: the group's positions are independent across the three initial triples, and are hidden when each initial choice is made. After the request, the expected unoccupied fraction for its retiree is $(2\cdot8/27+12/27)/3=28/81$. There is no further lost vertex in the singleton tail. The resulting ratio is
+\[
+1-\frac{1}{9}\left(3\cdot\frac{2}{3}+2\cdot\frac{28}{81}\right)=\frac{511}{729}<\frac{513}{729}=\frac{19}{27}.
+\]
+The two second-layer groups do not have to be independent; the calculation only uses the marginal law in each group. The support is represented by $6^{3}\cdot3^{2}=1944$ equally weighted draws. The supplementary material accompanying this preprint contains an exact enumeration of the optimal decision policy on this distribution, including rejection at every step; the optimum equals $511/729$.
+
+\subsection{Some stronger finite bounds}
+
+For $d=3$ the recurrence is $q_{i+1}=q_{i}^{2}-q_{i}^{3}/3$. In Table~1, the displayed decimals are approximations to the exact finite upper bounds, which are obtained by rational evaluation of the recurrence. For example $t=3$ gives $29499799/43046721$, and $t=6$ gives $I(3)\le\rho_{3,6}<0.684224533391$, with the last comparison made by cross multiplication. For $d=2$, the recurrence reads $q_{i+1}=q_{i}^{2}/2$ with $q_{i}=2^{-(2^{i}-1)}$; the limiting upper bound is $1-\sum_{i\ge1}2^{-(2^{i}+i-1)}$, recovering the value of Bhangale, Chakraborty, and Harsha \cite{BCH25}, whose matching algorithm supplies the opposite inequality.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Depth $t$ & Vertices per side & $\rho_{3,t}$ (approximately) \\
+\midrule
+2 & 9   & 0.700960219478738 \\
+3 & 27  & 0.685297237854656 \\
+4 & 81  & 0.684232163542639 \\
+5 & 243 & 0.684224533979794 \\
+6 & 729 & 0.684224533390439 \\
+\bottomrule
+\end{tabular}
+\caption{Finite upper bounds for every randomized integral policy at maximum online degree three.}
+\end{table}
+
+
+\section{The asymptotic order of the separation}
+
+At large degree, a different last phase gives a stronger gap. Its requests reuse the survivors of the preceding request, so their empty slots need not be independent.
+
+\begin{theorem}[Order of the gap]
+In the same oblivious-arrival model,
+\[
+0<\frac{3\log(3/2)-1}{2e}\le\liminf_{d\to\infty} d\bigl(F(d)-I(d)\bigr)\le\limsup_{d\to\infty} d\bigl(F(d)-I(d)\bigr)\le\frac{1}{2e}.
+\]
+Consequently $F(d)-I(d)=\Theta(d^{-1})$. The exact scaled gap is not determined.
+\end{theorem}
+
+\paragraph{The last phase.}
+Take $d$ disjoint depth-$t$ modules from Section~3, processed layer by layer as in Section~3 (equivalently, the first $t$ layers of a depth-$(t+1)$ tree), with the singleton phase postponed. Independently permute the live vertices of each module uniformly and group the resulting slots across modules. Each group starts with $d$ vertices. It presents a request adjacent to the entire group, retires a uniform member, then presents a request adjacent to all remaining members, and repeats to one vertex. That last vertex receives a singleton. The groups and requests are ordered by fixed indices and the retirements are fresh and independent. The labels of upcoming requests do not reveal their neighborhoods in advance. All random choices can therefore be drawn before the algorithm runs. Each realized instance has maximum online degree $d$ and an explicit perfect matching, using the retired vertex for each nonsingleton and the sole neighbor for each singleton.
+
+Write $q_{t}$ for the post-prefix empty fraction from Theorem~1. The conditional count law from Section~4 makes the counts in the disjoint prefix modules independent even when policy actions are not. Each group takes one uniform slot from each module. The number of empty vertices in a given group is therefore $\mathrm{Bin}(d,q_{t})$. Groups need not be mutually independent; we sum expected losses. By Lemma~2 it suffices to analyze work-conserving policies. Conditional on the entire history, including the chosen match, the current retirement is uniform.
+
+\begin{lemma}[Loss in a shrinking group]
+Let the group start with $b$ vertices, with empty count $K\sim\mathrm{Bin}(b,q)$, and let $M_{b}(q)$ denote its expected number of empty retired vertices divided by $b$. Uniformly for $0\le q\le q_{\max}<1$,
+\[
+M_{b}(q)=G(q)+\frac{R(q)}{b}+O(b^{-2}),\qquad
+G(q)=q-1+e^{-q},\qquad R(q)=e^{-q}(1+q)-1.
+\]
+\end{lemma}
+
+\begin{proof}
+At a step with $m\ge2$ vertices and $k\ge1$ empty vertices, the policy fills one. If $Z$ indicates an empty retirement, then $p=\Pr(Z=1\mid m,k)=(k-1)/m$, and the next state is $(m-1,k-1-Z)$. Set $r=k/m$ and let $\Delta=(k-1-Z)/(m-1)-r$. We have
+\[
+\mathbb{E}\Delta=-\frac{1}{m},\qquad
+(m-1)^{2}\mathbb{E}\Delta^{2}=1+r(1-r)+O(m^{-1}),\qquad
+|\Delta|\le\frac{2}{m-1}.
+\]
+Taylor expansion, using $r-G(r)-G'(r)=0$, gives
+\[
+\mathbb{E}\bigl[Z+(m-1)G(r+\Delta)-mG(r)\bigr]=-\frac{e^{-r}(1-r+r^{2})}{2m}+O(m^{-2}).
+\]
+If $J(r)=\int_{0}^{r}e^{-u}(1-u+u^{2})\,du$, then $\mathbb{E}[J(r+\Delta)-J(r)]=-J'(r)/m+O(m^{-2})$. Thus the corrected potential $V(m,k)=mG(k/m)-J(k/m)/2$ has expected change, plus the loss $Z$, of order $O(m^{-2})$.
+
+Choose $\gamma$ with $q_{\max}<\gamma<1$. On $K\le\gamma b$, each active step removes at least one empty vertex, so all active steps satisfy $m\ge(1-\gamma)b$; for $b\ge(1-\gamma)^{-1}$ this keeps $m\ge1$, so the process stops for loss accounting at $k=0$ with zero potential rather than at $(m,k)=(1,1)$. The sum of the drift errors is $O(b^{-1})$ in unnormalized units. The complementary event has probability $O(b^{-2})$ by the binomial fourth central moment; both total loss and initial potential there are $O(b)$. This also covers paths reaching the final singleton with an empty vertex. Consequently the expected total loss is $\mathbb{E}V(b,K)+O(b^{-1})$. The binomial central moments and Taylor's formula give
+\[
+\mathbb{E}G(K/b)=G(q)+\frac{e^{-q}q(1-q)}{2b}+O(b^{-2}),\qquad
+\mathbb{E}J(K/b)=J(q)+O(b^{-1}).
+\]
+Using $J(q)=2-e^{-q}(q^{2}+q+2)$ and dividing by $b$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~6]
+Fix $0<q<1$, let $t=\lfloor(1-q)d\rfloor$, write $a=1-1/d$, and put $\bar q=1-t/d$. For $i\le t$,
+\[
+0\le dq_{i}-(d-i)=\sum_{j<i}(1-q_{j})^{d}\le\sum_{j<i}e^{-(d-j)}\le \frac{1}{e-1}e^{-(d-i)}.
+\]
+Thus $q_{t}=\bar q+O(e^{-qd}/d)$. The difference between the actual normalized prefix loss and its affine counterpart is $O(e^{-qd}/d^{2})$ by summing the geometric bound above. The fractional loss $a^{d}$ equals the full affine loss, obtained by summing $a^{i-1}(1-i/d)/d$ for $1\le i\le d$. Its remaining tail after this prefix, as a fraction of the current live population, is
+\[
+P_{d}(\bar q)=\bar q-1+a^{d\bar q}=G(\bar q)-\frac{\bar q e^{-\bar q}}{2d}+O(d^{-2}).
+\]
+The first identity follows from $P_{d}(0)=0$ and $P_{d}(x)=(x-1/d)/d+aP_{d}(x-1/d)$ at lattice points $x\ge1/d$. Our shrinking-group tail instead incurs $M_{d}(q_{t})=G(\bar q)+R(\bar q)/d+O(d^{-2})$. Multiplying the difference by the live fraction $a^{t}=e^{-(1-q)}+O(d^{-1})$ gives, for the integral upper bound $\rho_{d}$ from this distribution,
+\[
+F(d)-\rho_{d}=\frac{1+3q/2-e^{q}}{ed}+O(d^{-2}).
+\]
+This is maximized to first order at $q=\log(3/2)$. Since $I(d)\le\rho_{d}$, this proves the lower inequality. The classical Ranking guarantee $I(d)\ge1-1/e$ \cite{KVV90} gives $F(d)-I(d)\le e^{-1}-(1-1/d)^{d}=1/(2ed)+O(d^{-2})$, completing the proof.
+\end{proof}
+
+\section{Conclusion}
+
+The correlated final phase determines the asymptotic order of the gap: $\Theta(1/d)$. Determining its leading constant remains open. The recurrence and the finite distributions prove an algorithm-independent separation at every fixed $d\ge2$. In particular, no online randomized rounding can universally match the optimal fractional guarantee in these bounded-degree classes. The construction does not determine whether its upper bound is optimal for any $d\ge3$; improving the worst-case algorithmic guarantee or finding harder distributions remain distinct problems.
+
+\paragraph{Reproducibility.}
+The proofs are analytic. The supplementary programs accompanying this preprint enumerate the nine-vertex-per-side distribution, verify a perfect matching on every draw, recompute the finite bounds with rational arithmetic, and verify the finite decision-tree optimum by conditioning only on observable neighborhoods. No external data or solver is required.
+
+\paragraph{Declarations.}
+The author declares that there are no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. This is a theoretical study; no experimental datasets were generated or analyzed. The mathematical design, selection of arguments, verification of proofs, and final text of this paper are solely the responsibility of the author. Generative AI tools were used as an auxiliary aid during exploratory investigation, local verification, and manuscript preparation; AI tools are not listed as authors, and the author independently verified all content.
+
+\appendix
+\section{Verification of the fractional value}
+
+We include a proof of the known identity $F(d)=1-(1-1/d)^{d}$ for completeness. Fix $d\ge2$, write $a=1-1/d$, and put $\gamma=1-a^{d}$. Define $g(0)=0$, with $g$ continuous and linear of slope $s_{j}=a^{d-j}$ on $[(j-1)/d,j/d]$ for $j=1,\ldots,d$. Thus $g(1)=\gamma$, and
+\begin{equation}
+\gamma-g(j/d)=\sum_{\ell=j+1}^{d}\frac{a^{d-\ell}}{d}=1-s_{j}.
+\label{eq:dualid}
+\end{equation}
+Use Water-Filling: on an arrival, continuously raise the lowest-load unsaturated neighbors at the same rate, until either one unit is distributed or every neighbor is saturated. Assign each offline vertex of current fractional load $x$ dual weight $g(x)$. Assign the arriving vertex dual weight equal to the total fractional allocation on this arrival minus the total increment in its neighbors' dual weights. This weight is nonnegative, because all slopes are at most one. The sum of dual weights equals the algorithm's fractional matching value. If all neighbors finish saturated, the offline dual weights alone cover every new edge by $\gamma$. Otherwise the allocation is one unit. Let $h<1$ be the minimum final neighbor load. A neighbor that received positive allocation finishes exactly at $h$, and every other neighbor finishes at least at $h$, by the rule of Water-Filling. Since at most $d$ neighbors received a total of one with initial loads nonnegative, $h\ge1/d$. Choose $j$ with $h\in[(j-1)/d,j/d]$ (at a breakpoint either incident segment may be used). Each allocated unit contributes at least $1-s_{j}$ to the arriving vertex's dual weight. If $j>1$, at most $d(h-(j-1)/d)$ of the total allocation happens above level $(j-1)/d$; the remaining amount at least $j-dh$ contributes an extra $s_{j}-s_{j-1}=s_{j}/d$ per unit. Hence the arriving vertex has dual weight at least
+\[
+1-s_{j}+s_{j}(j/d-h)=\gamma-g(h),
+\]
+where the identity is \eqref{eq:dualid}. For $j=1$, necessarily $h=1/d$, and the same lower bound follows without the extra term. Adding $g(h)$ verifies every new edge, and the offline dual weights only increase later. Scaling the final dual by $1/\gamma$ gives a feasible dual for maximum bipartite matching. Weak duality yields the guaranteed ratio $\gamma$. For the converse, use the distribution of Section~3 with $t=d$. Under any fractional policy, let $W_{i}$ be the expected mean fractional load among survivors after layer $i$. For each group, the request adds at most one total unit to its $d$ vertices. After the allocation, uniform independent retirement leaves a survivor mean whose conditional expectation is the group's mean after allocation. The retired vertex has that same conditional expected load. These conclusions hold even if actions correlate loads across different groups. Therefore $W_{i}\le W_{i-1}+1/d\le i/d$, and the mean expected load of retirees at level $i$ is also at most $i/d$. The final survivors contribute at most one each. Charging each retirement at level $i$ an expected loss of at least $1-i/d$ and the final survivors zero, Equation~\eqref{eq:charging} then shows an expected loss of at least $na^{d}$ on an instance distribution with $\mathrm{OPT}=n$, proving the upper bound $\gamma$.
+
+\begin{thebibliography}{9}
+
+\bibitem{ACR17}
+Y.~Azar, I.~R. Cohen, and A.~Roytman.
+\newblock Online lower bounds via duality.
+\newblock In \emph{Proceedings of the Twenty-Eighth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)}, pages 1038--1050, 2017. doi:10.1137/1.9781611974782.66.
+
+\bibitem{BCH25}
+A.~Bhangale, A.~Chakraborty, and P.~Harsha.
+\newblock Optimal online bipartite matching in degree-2 graphs.
+\newblock In \emph{ISAAC 2025}, LIPIcs 359, pages 13:1--13:19. doi:10.4230/LIPIcs.ISAAC.2025.13.
+
+\bibitem{BJN07}
+N.~Buchbinder, K.~Jain, and J.~(S.) Naor.
+\newblock Online primal-dual algorithms for maximizing ad-auctions revenue.
+\newblock In \emph{Algorithms -- ESA 2007}, LNCS 4698, pages 253--264, 2007. doi:10.1007/978-3-540-75520-3\_24.
+
+\bibitem{DJK13}
+N.~R. Devanur, K.~Jain, and R.~D. Kleinberg.
+\newblock Randomized primal-dual analysis of Ranking for online bipartite matching.
+\newblock In \emph{Proceedings of the Twenty-Fourth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)}, pages 101--107, 2013. doi:10.1137/1.9781611973105.7.
+
+\bibitem{KVV90}
+R.~M. Karp, U.~V. Vazirani, and V.~V. Vazirani.
+\newblock An optimal algorithm for on-line bipartite matching.
+\newblock In \emph{Proceedings of the Twenty-Second Annual ACM Symposium on Theory of Computing (STOC)}, pages 352--358, 1990. doi:10.1145/100216.100262.
+
+\bibitem{Xu26}
+P.~Xu.
+\newblock Certifying capacity and gaps of the rank-dependent gain-sharing framework for Ranking.
+\newblock Preprint, arXiv:2610.17545v1, 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,36 @@
+== 1. Table 1 finite bounds (d=3) ==
+t=2: rho=0.700960219478738  table=0.700960219478738  match=True
+t=3: rho=0.685297237854656  table=0.685297237854656  match=True
+t=4: rho=0.684232163542639  table=0.684232163542639  match=True
+t=5: rho=0.684224533979794  table=0.684224533979794  match=True
+t=6: rho=0.684224533390439  table=0.684224533390439  match=True
+t=3 fraction: 29499799/43046721 expected 29499799/43046721 -> True
+t=6 < 684224533391/10^12: True
+
+== 2. d=2 limit ==
+1 - sum 2^{-(2^i+i-1)} = 0.7177715301368153  (0.71777153015...)
+
+== 3. Charging identity ==
+d=2: identity holds: True
+d=3: identity holds: True
+d=4: identity holds: True
+d=5: identity holds: True
+d=10: identity holds: True
+
+== 4. d=3,t=2: 1944 draws, perfect matchings, optimal policy DP ==
+draws: 1944 expected 1944: True
+perfect-matching certificate valid on every draw: True
+optimal policy expected matches: 511/81 = ratio 511/729
+equals 511/729: True
+
+== 5. Lemma 7 / Theorem 6 numerics ==
+b=50: M_b=0.07087131  G+R/b=0.07087131  diff=+4.16e-17
+b=100: M_b=0.07150154  G+R/b=0.07150154  diff=+1.39e-17
+b=200: M_b=0.07181666  G+R/b=0.07181666  diff=+4.16e-17
+b=400: M_b=0.07197422  G+R/b=0.07197422  diff=+4.16e-17
+Theorem 6 lower constant (3log(3/2)-1)/(2e) = 0.03980370
+d=100: d*(F-rho_d)=0.040107
+d=200: d*(F-rho_d)=0.039952
+d=400: d*(F-rho_d)=0.039879
+d=800: d*(F-rho_d)=0.039842
+All checks done.
